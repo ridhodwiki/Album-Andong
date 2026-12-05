@@ -1,55 +1,312 @@
 ---
 import mediaData from "../../data/media.json";
-// Bab 00: Pembuka (Hero Editorial di atas Vanta Clouds 3D)
+import { responsiveImage } from "../../lib/media";
+
 const bab = mediaData.find(b => b.id === "pembuka")!;
 const tanggal = (bab as { tanggal?: string | null }).tanggal;
+
+const viewA = responsiveImage("/foto/foto_sabana1.webp");
+const viewB = responsiveImage("/foto/foto_puncak1.webp");
+const viewC = responsiveImage("/foto/foto_sunrise1.webp");
+
+const checkpoints = [
+  { no: "1", pos: "Basecamp Pendem", mdpl: "1.300 m", note: "Hutan malam" },
+  { no: "2", pos: "Pos 1 Kemuning", mdpl: "1.420 m", note: "Langkah awal" },
+  { no: "3", pos: "Pos 2 Dewandaru", mdpl: "1.540 m", note: "Jeda sabana" },
+  { no: "4", pos: "Watu Belah", mdpl: "1.680 m", note: "Tanjakan terjal" },
+  { no: "5", pos: "Puncak Andong", mdpl: "1.726 m", note: "Cahaya pertama", active: true },
+];
 ---
 
 <header
   id="pembuka"
   data-tema="pembuka"
-  class="relative min-h-svh w-full flex flex-col justify-between items-center text-center px-4 py-8 sm:py-12 overflow-hidden select-none bg-transparent"
+  class="tissue-surface relative min-h-svh w-full flex flex-col justify-between px-4 sm:px-8 lg:px-14 pt-[4.5rem] pb-16 lg:pb-8 overflow-hidden bg-[#F4EBD6] text-[#1F1F1F]"
 >
-  <!-- Top Minimalist Meta -->
-  <div class="relative z-10 w-full max-w-5xl flex flex-col sm:flex-row justify-between sm:items-center text-xs font-mono tracking-widest text-sky-950 uppercase pt-14 sm:pt-4 font-semibold text-left sm:text-center">
-    <span class="px-3 py-1 rounded-full bg-white/55 backdrop-blur-xs border border-white/70 shadow-2xs">Gunung Andong • 1.726 mdpl</span>
-    <span class="hidden sm:inline px-3 py-1 rounded-full bg-white/55 backdrop-blur-xs border border-white/70 shadow-2xs">Magelang, Jawa Tengah</span>
+  <!-- Top Pattern Sheet Drafting Rule (Clear of fixed audio tag; Grain Arrow + Place on Fold) -->
+  <div class="relative z-10 w-full max-w-6xl mx-auto">
+    <div class="border-t-2 border-[#1F1F1F] pt-2.5 pb-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-[#1F1F1F] whitespace-nowrap">
+        <span class="px-2 py-0.5 bg-[#1F1F1F] text-[#FAF5E8] font-semibold rounded-[2px]">POLA 1726</span>
+        <span aria-hidden="true" class="opacity-40">|</span>
+        <span class="sm:hidden">VIA PENDEM</span>
+        <span class="hidden sm:inline">ANDONG · VIA PENDEM</span>
+      </div>
+
+      <div class="hidden md:flex items-center gap-6 font-mono text-[11px] tracking-[0.12em] uppercase text-[#433D35]" aria-hidden="true">
+        <span class="inline-flex items-center gap-2">
+          <svg width="56" height="12" viewBox="0 0 56 12" fill="none">
+            <path d="M5 6H51" stroke="currentColor" stroke-width="1.2" />
+            <path d="M9 2.5L4 6L9 9.5" stroke="currentColor" stroke-width="1.2" />
+            <path d="M47 2.5L52 6L47 9.5" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+          GRAIN 1.300–1.726M
+        </span>
+        <span class="inline-flex items-center gap-2">
+          <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+            <path d="M2 10V2H24V10" stroke="currentColor" stroke-width="1.3" />
+          </svg>
+          PLACE ON FOLD
+        </span>
+      </div>
+    </div>
+    <div class="pattern-seam-red w-full" aria-hidden="true"></div>
   </div>
 
-  <!-- Center Editorial Title Hero -->
-  <div class="relative z-10 max-w-3xl mx-auto my-auto py-12 flex flex-col items-center">
-    <span data-i18n="pembuka.subjudul" class="font-mono text-xs md:text-sm tracking-[0.25em] text-sky-950 uppercase mb-3 font-semibold px-3.5 py-1 rounded-full bg-white/50 backdrop-blur-xs border border-white/60">
-      {bab.subjudul}
-    </span>
+  <!-- Main Envelope Front Grid -->
+  <div class="relative z-10 w-full max-w-6xl mx-auto my-auto py-4 sm:py-5 lg:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start">
+    <!-- Left Column: Condensed Display Title, Subtitle, Primary Actions & Pinking-Sheared Pinned Swatch -->
+    <div class="lg:col-span-5 lg:border-r lg:border-[#1F1F1F]/25 lg:pr-8 flex flex-col items-start">
+      <h1
+        id="hero-title"
+        aria-label="Andong, Berdua"
+        class="font-[family-name:var(--font-display)] text-[3.35rem] sm:text-7xl xl:text-[5rem] font-bold uppercase tracking-[-0.02em] leading-[0.95] text-[#1F1F1F]"
+      >
+        Andong, Berdua
+      </h1>
 
-    <h1
-      id="hero-title"
-      aria-label="Andong, Berdua"
-      class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-tight text-slate-900 leading-[1.05] drop-shadow-[0_2px_20px_rgba(255,255,255,0.85)]"
-    >
-      Andong, Berdua
-    </h1>
-
-    <p data-i18n="pembuka.judul" class="font-serif italic text-xl sm:text-2xl md:text-3xl text-sky-950 font-normal mt-4 mb-6 drop-shadow-[0_1px_10px_rgba(255,255,255,0.75)]">
-      {bab.judul}
-    </p>
-
-    <div class="backdrop-blur-md bg-white/65 px-6 py-4 rounded-xl border border-white/80 shadow-sm max-w-xl mx-auto">
-      <p data-i18n="pembuka.kutipan" class="font-sans text-base text-slate-900 font-normal leading-relaxed">
-        {bab.kutipan}
+      <p class="mt-2.5 font-serif italic text-xl sm:text-2xl text-[#433D35]">
+        {bab.judul} — Pendem, Magelang
       </p>
+
+      <div class="w-full max-w-sm border-t border-dashed border-[#1F1F1F]/40 my-3.5 sm:my-4" aria-hidden="true"></div>
+
+      <!-- Primary & Secondary Working Actions -->
+      <div class="flex flex-wrap items-center gap-3 w-full">
+        <button
+          id="btn-hero-music"
+          type="button"
+          class="btn-stitch-red"
+          aria-pressed="false"
+        >
+          <svg id="hero-music-play" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4 2.5v11l9-5.5-9-5.5z" />
+          </svg>
+          <svg id="hero-music-pause" class="hidden" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <rect x="3" y="2.5" width="3.5" height="11" rx="0.5" />
+            <rect x="9.5" y="2.5" width="3.5" height="11" rx="0.5" />
+          </svg>
+          <span id="hero-music-text">Putar Fade Into You</span>
+        </button>
+
+        <a href="#sabana" class="btn-tissue-outline">
+          <span>Buka Lembar Sabana</span>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M8 3v10M4 9l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Difficulty / Elevation Meter Dots (faithful to sewing-hero.webp) -->
+      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-[#433D35] tracking-wider uppercase">
+        <span class="inline-flex items-center gap-2">
+          <span>7 BAB</span>
+          <span class="inline-flex items-center gap-1" aria-hidden="true">
+            <span class="w-2 h-2 rounded-full bg-[#1F1F1F]"></span>
+            <span class="w-2 h-2 rounded-full bg-[#1F1F1F]"></span>
+            <span class="w-2 h-2 rounded-full bg-[#1F1F1F]"></span>
+            <span class="w-2 h-2 rounded-full bg-[#B9312C]"></span>
+            <span class="w-2 h-2 rounded-full border border-[#1F1F1F]"></span>
+          </span>
+        </span>
+        <span aria-hidden="true">·</span>
+        <span class="tabular-nums">1.300 — 1.726 MDPL</span>
+      </div>
+
+      <!-- Pinking-Sheared Pinned Cloth Quote Swatch (true serrated top & bottom edges + SVG dressmaker pin) -->
+      <figure class="mt-4 sm:mt-5 relative max-w-md w-full drop-shadow-[0_6px_14px_rgba(31,31,31,0.12)]">
+        <!-- Top Pinking-Sheared Edge -->
+        <svg class="block w-full h-[7px]" aria-hidden="true" preserveAspectRatio="none">
+          <defs>
+            <pattern id="pink-top" width="12" height="7" patternUnits="userSpaceOnUse">
+              <polygon points="0,7 6,1 12,7" fill="#ECE0C4" />
+              <polyline points="0,7 6,1 12,7" fill="none" stroke="rgba(31,31,31,0.3)" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="7" fill="url(#pink-top)" />
+        </svg>
+        <div class="relative bg-[#ECE0C4] border-x border-[#1F1F1F]/25 px-4 sm:px-5 py-3 sm:py-3.5">
+          <!-- Authored SVG Dressmaker Pin -->
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+            aria-hidden="true"
+            class="absolute -top-4 right-3"
+          >
+            <line x1="8" y1="22" x2="21" y2="7" stroke="#57534E" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="22" cy="6" r="4" fill="#B9312C" stroke="#7F1D1D" stroke-width="1" />
+            <circle cx="21" cy="5" r="1.1" fill="#FAF5E8" opacity="0.8" />
+          </svg>
+          <blockquote class="font-serif italic text-base sm:text-lg leading-snug text-[#1F1F1F] pr-5">
+            “{bab.kutipan}”
+          </blockquote>
+          <figcaption class="mt-1.5 sm:mt-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#433D35]">
+            Soundtrack · Mazzy Star — Fade Into You
+          </figcaption>
+        </div>
+        <!-- Bottom Pinking-Sheared Edge -->
+        <svg class="block w-full h-[7px]" aria-hidden="true" preserveAspectRatio="none">
+          <defs>
+            <pattern id="pink-bot" width="12" height="7" patternUnits="userSpaceOnUse">
+              <polygon points="0,0 6,6 12,0" fill="#ECE0C4" />
+              <polyline points="0,0 6,6 12,0" fill="none" stroke="rgba(31,31,31,0.3)" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="7" fill="url(#pink-bot)" />
+        </svg>
+      </figure>
+
+      {tanggal && <time class="mt-3 text-xs text-[#433D35] font-mono" datetime={tanggal}>{tanggal}</time>}
+    </div>
+
+    <!-- Right Column: Three Lettered Views A, B, C (Real Mountain Photography Leading Viewport One) -->
+    <div class="lg:col-span-7 flex flex-col gap-6">
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4 items-start">
+        <!-- View A: Sabana -->
+        <a
+          href="#sabana"
+          class="group flex flex-col items-center p-2 sm:p-2.5 rounded-sm transition hover:-translate-y-1 focus-visible:outline-[#B9312C]"
+        >
+          <span class="font-serif text-xl sm:text-2xl font-semibold text-[#1F1F1F] mb-1.5 leading-none">A</span>
+          <div class="w-full bg-[#B9C7B0] p-1.5 sm:p-2 border border-[#1F1F1F]/40 shadow-[0_6px_18px_rgba(31,31,31,0.12)]">
+            <div class="aspect-[3/4] overflow-hidden bg-[#FAF5E8]">
+              <img
+                src={viewA.image}
+                srcset={viewA.srcSet}
+                sizes="(max-width: 640px) 30vw, 220px"
+                width="600"
+                height="800"
+                alt="View A: Jeda di jalur sabana Gunung Andong"
+                loading="eager"
+                decoding="async"
+                class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                style="object-position: 50% 82%;"
+              />
+            </div>
+          </div>
+          <span class="mt-2 font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#1F1F1F] text-center">
+            Sabana · 1.540m
+          </span>
+        </a>
+
+        <!-- View B: Puncak (Committed Dressmaker Red Dashed Cutting Frame) -->
+        <a
+          href="#puncak"
+          class="group flex flex-col items-center p-2 sm:p-2.5 rounded-sm border-[1.5px] border-dashed border-[#B9312C] bg-[#FAF5E8]/65 transition hover:-translate-y-1.5 shadow-[0_10px_26px_rgba(185,49,44,0.14)]"
+        >
+          <span class="font-serif text-xl sm:text-2xl font-semibold text-[#9E2521] mb-1.5 leading-none">B</span>
+          <div class="w-full bg-[#E7B4B6] p-1.5 sm:p-2 border border-[#B9312C]/60">
+            <div class="aspect-[3/4] overflow-hidden bg-[#FAF5E8]">
+              <img
+                src={viewB.image}
+                srcset={viewB.srcSet}
+                sizes="(max-width: 640px) 32vw, 240px"
+                width="600"
+                height="800"
+                alt="View B: Berdua di tugu Puncak Alap-Alap Gunung Andong"
+                loading="eager"
+                decoding="async"
+                class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                style="object-position: 50% 72%;"
+              />
+            </div>
+          </div>
+          <span class="mt-2 font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#9E2521] text-center">
+            Puncak · 1.726m
+          </span>
+        </a>
+
+        <!-- View C: Sunrise -->
+        <a
+          href="#sunrise"
+          class="group flex flex-col items-center p-2 sm:p-2.5 rounded-sm transition hover:-translate-y-1 focus-visible:outline-[#B9312C]"
+        >
+          <span class="font-serif text-xl sm:text-2xl font-semibold text-[#1F1F1F] mb-1.5 leading-none">C</span>
+          <div class="w-full bg-[#F2D28A] p-1.5 sm:p-2 border border-[#1F1F1F]/40 shadow-[0_6px_18px_rgba(31,31,31,0.12)]">
+            <div class="aspect-[3/4] overflow-hidden bg-[#FAF5E8]">
+              <img
+                src={viewC.image}
+                srcset={viewC.srcSet}
+                sizes="(max-width: 640px) 30vw, 220px"
+                width="600"
+                height="800"
+                alt="View C: Menyapa matahari terbit pertama di Gunung Andong"
+                loading="eager"
+                decoding="async"
+                class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                style="object-position: 50% 62%;"
+              />
+            </div>
+          </div>
+          <span class="mt-2 font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#1F1F1F] text-center">
+            Sunrise · 1.726m
+          </span>
+        </a>
+      </div>
+
+      <!-- Back-of-Envelope Elevation Yardage Table (Ruled gridlines faithful to sewing-hero.webp; clears fixed bottom pills at 390x844 with zero dead-air band) -->
+      <div class="mt-[4.75rem] sm:mt-4 lg:mt-0 w-full border-[1.5px] border-[#1F1F1F] bg-[#FAF5E8]/85 rounded-sm overflow-hidden">
+        <div class="px-4 py-2 bg-[#1F1F1F] text-[#FAF5E8] flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em]">
+          <span>Tabel Elevasi Jalur · Via Pendem</span>
+          <span>5 Pos · 2,4 km</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse font-mono text-xs">
+            <thead>
+              <tr class="border-b border-[#1F1F1F]/35 bg-[#EFE4CB]/55 text-[#433D35] uppercase text-[10px] tracking-wider">
+                <th class="py-2 px-3 border-r border-[#1F1F1F]/25">Pos</th>
+                <th class="py-2 px-3 border-r border-[#1F1F1F]/25">Titik</th>
+                <th class="py-2 px-3 border-r border-[#1F1F1F]/25 sm:border-r">Ketinggian</th>
+                <th class="py-2 px-3 hidden sm:table-cell">Catatan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#1F1F1F]/20">
+              {checkpoints.map((cp) => (
+                <tr class={cp.active ? "bg-[#F2D28A]/55 font-semibold text-[#1F1F1F]" : "text-[#1F1F1F]"}>
+                  <td class="py-1.5 px-3 border-r border-[#1F1F1F]/20">
+                    <span class={`inline-flex items-center justify-center w-5 h-5 rounded-full border text-[10px] ${cp.active ? "border-[#B9312C] text-[#9E2521]" : "border-[#1F1F1F]/50"}`}>
+                      {cp.no}
+                    </span>
+                  </td>
+                  <td class="py-1.5 px-3 border-r border-[#1F1F1F]/20 font-sans font-medium text-sm">{cp.pos}</td>
+                  <td class="py-1.5 px-3 border-r border-[#1F1F1F]/20 sm:border-r tabular-nums">{cp.mdpl}</td>
+                  <td class="py-1.5 px-3 font-serif italic text-sm text-[#433D35] hidden sm:table-cell">{cp.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 
-  {tanggal && <time class="relative z-10 text-base text-slate-900 font-mono" datetime={tanggal}>{tanggal}</time>}
-
-  <!-- Bottom Scroll Cue -->
-  <div class="relative z-10 flex flex-col items-center gap-2 pb-16 lg:pb-6">
-    <span data-ui="scrollCue" class="font-mono text-xs tracking-widest text-sky-950 uppercase font-semibold px-3 py-1 rounded-full bg-white/50 backdrop-blur-xs">
-      Gulir Untuk Memulai
+  <!-- Bottom Scroll Indicator (clear of desktop bottom-right light-mode tag; wraps cleanly on 390px) -->
+  <div class="relative z-10 w-full max-w-6xl mx-auto pt-3 lg:pr-36 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-dashed border-[#1F1F1F]/35 font-mono text-[11px] uppercase tracking-[0.14em] text-[#433D35]">
+    <span class="inline-flex items-center gap-2">
+      <span id="hero-scroll-dot" class="inline-block w-2 h-2 rounded-full bg-[#B9312C]" aria-hidden="true"></span>
+      Gulir membuka lembar 01–06
     </span>
-    <div class="w-5 h-9 rounded-full border-2 border-sky-900 bg-white/40 backdrop-blur-xs flex items-start justify-center p-1" aria-hidden="true">
-      <div id="hero-scroll-dot" class="w-1.5 h-2 rounded-full bg-sky-900 mt-1"></div>
-    </div>
+    <a href="/rahasia" class="hover:text-[#9E2521] underline">Amplop Pribadi →</a>
   </div>
 </header>
+
+<script>
+  const heroBtn = document.getElementById("btn-hero-music");
+  const heroText = document.getElementById("hero-music-text");
+  const heroPlay = document.getElementById("hero-music-play");
+  const heroPause = document.getElementById("hero-music-pause");
+
+  heroBtn?.addEventListener("click", () => {
+    document.dispatchEvent(new CustomEvent("andong:music-toggle"));
+  });
+
+  document.addEventListener("andong:music-state", ((e: CustomEvent<{ playing: boolean }>) => {
+    const playing = !!e.detail?.playing;
+    heroBtn?.setAttribute("aria-pressed", playing ? "true" : "false");
+    heroPlay?.classList.toggle("hidden", playing);
+    heroPause?.classList.toggle("hidden", !playing);
+    if (heroText) heroText.textContent = playing ? "Jeda Fade Into You" : "Putar Fade Into You";
+  }) as EventListener);
+</script>

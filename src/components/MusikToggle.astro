@@ -6,64 +6,86 @@ interface Props {
 const { audioSrc = "/audio/musik.mp3" } = Astro.props;
 ---
 
-<div class="relative">
+<div class="fixed top-3.5 right-3.5 sm:top-4 sm:right-5 z-50">
   <button
     id="btn-musik-toggle"
     type="button"
-    class="min-h-11 flex items-center gap-2 px-4 py-2.5 rounded-full bg-stone-950/90 hover:bg-stone-950 border border-white/30 text-white text-xs font-sans font-medium tracking-wide shadow-lg transition duration-200 outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+    class="group relative min-h-11 inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-2 rounded-md bg-[#FAF5E8] hover:bg-[#FFFDF8] border-[1.5px] border-[#1F1F1F] text-[#1F1F1F] text-xs font-mono font-medium tracking-wide shadow-[0_6px_18px_rgba(31,31,31,0.16)] transition duration-200 cursor-pointer overflow-hidden data-[playing=true]:bg-[#B9312C] data-[playing=true]:border-[#B9312C] data-[playing=true]:text-[#FAF5E8]"
     aria-pressed="false"
+    data-playing="false"
+    aria-label="Putar atau jeda lagu Mazzy Star — Fade Into You"
   >
-    <!-- Equalizer / Wave Animated Bars -->
-    <span class="flex items-end gap-0.5 h-3.5 w-3.5" aria-hidden="true">
-      <span class="eq-bar w-0.5 h-1.5 bg-amber-300 rounded-full"></span>
-      <span class="eq-bar w-0.5 h-3 bg-amber-300 rounded-full"></span>
-      <span class="eq-bar w-0.5 h-2 bg-amber-300 rounded-full"></span>
+    <!-- Play / Pause SVG Icon -->
+    <span class="relative z-10 inline-flex items-center justify-center w-4 h-4 shrink-0" aria-hidden="true">
+      <svg id="musik-icon-play" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M4 2.5v11l9-5.5-9-5.5z" />
+      </svg>
+      <svg id="musik-icon-pause" class="hidden" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+        <rect x="3" y="2.5" width="3.5" height="11" rx="0.5" />
+        <rect x="9.5" y="2.5" width="3.5" height="11" rx="0.5" />
+      </svg>
     </span>
-    <span id="musik-label">Suara Alam</span>
+
+    <span class="relative z-10 flex flex-col items-start leading-tight text-left">
+      <span id="musik-label" class="font-semibold">Fade Into You</span>
+      <span id="musik-sub" class="text-[10px] opacity-80 hidden sm:inline">Mazzy Star · Putar</span>
+    </span>
+
+    <!-- Subtle Stitch Equalizer Bars -->
+    <span class="relative z-10 flex items-end gap-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true">
+      <span class="eq-bar w-0.5 h-1.5 bg-current rounded-full"></span>
+      <span class="eq-bar w-0.5 h-3 bg-current rounded-full"></span>
+      <span class="eq-bar w-0.5 h-2 bg-current rounded-full"></span>
+    </span>
+
+    <!-- Live Playback Stitch Progress Line -->
+    <span
+      id="musik-progress"
+      aria-hidden="true"
+      class="absolute bottom-0 left-0 h-[2.5px] bg-[#F2D28A] transition-[width] duration-300"
+      style="width: 0%;"
+    ></span>
   </button>
 
-  <audio id="audio-latar" loop preload="none">
+  <audio id="audio-latar" loop preload="metadata">
     <source src={audioSrc} type="audio/mpeg" />
   </audio>
 </div>
 
 <script>
-  import { getLang, UI, type Lang } from "../lib/i18n";
-
   let isPlaying = false;
-  let currentLang: Lang = getLang();
   let audioCtx: AudioContext | null = null;
   let noiseNode: AudioNode | null = null;
 
   const btn = document.getElementById("btn-musik-toggle");
   const audio = document.getElementById("audio-latar") as HTMLAudioElement | null;
   const label = document.getElementById("musik-label");
+  const sub = document.getElementById("musik-sub");
+  const iconPlay = document.getElementById("musik-icon-play");
+  const iconPause = document.getElementById("musik-icon-pause");
+  const progressBar = document.getElementById("musik-progress") as HTMLElement | null;
   const bars = document.querySelectorAll(".eq-bar");
 
-  function syncLabel() {
-    if (label) label.textContent = isPlaying ? UI[currentLang].soundOn : UI[currentLang].soundOff;
+  if (audio) {
+    audio.volume = 0.85;
+    audio.addEventListener("timeupdate", () => {
+      if (progressBar && audio.duration > 0) {
+        progressBar.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+      }
+    });
   }
 
-  document.addEventListener("lang-change", (e: Event) => {
-    currentLang = (e as CustomEvent).detail?.lang === "en" ? "en" : "id";
-    syncLabel();
-  });
-  syncLabel();
-
-  // Fallback gentle procedural mountain wind tone via Web Audio API if mp3 file is absent
   function startProceduralWind() {
     if (!audioCtx) {
       audioCtx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
     }
     if (audioCtx.state === "suspended") {
-      audioCtx.resume();
+      void audioCtx.resume();
     }
-
     const bufferSize = audioCtx.sampleRate * 2;
     const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
     const output = noiseBuffer.getChannelData(0);
     let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-
     for (let i = 0; i < bufferSize; i++) {
       const white = Math.random() * 2 - 1;
       b0 = 0.99886 * b0 + white * 0.0555179;
@@ -75,64 +97,64 @@ const { audioSrc = "/audio/musik.mp3" } = Astro.props;
       output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
       b6 = white * 0.115926;
     }
-
     const whiteNoise = audioCtx.createBufferSource();
     whiteNoise.buffer = noiseBuffer;
     whiteNoise.loop = true;
-
     const filter = audioCtx.createBiquadFilter();
     filter.type = "lowpass";
     filter.frequency.setValueAtTime(380, audioCtx.currentTime);
-
     const gainNode = audioCtx.createGain();
-    gainNode.gain.setValueAtTime(0.35, audioCtx.currentTime);
-
+    gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
     whiteNoise.connect(filter);
     filter.connect(gainNode);
     gainNode.connect(audioCtx.destination);
     whiteNoise.start();
-
     noiseNode = whiteNoise;
   }
 
   function stopProceduralWind() {
     if (noiseNode) {
-      try {
-        (noiseNode as AudioBufferSourceNode).stop();
-      } catch {}
+      try { (noiseNode as AudioBufferSourceNode).stop(); } catch {}
       noiseNode = null;
     }
   }
 
+  function syncUI(playing: boolean) {
+    btn?.setAttribute("aria-pressed", playing ? "true" : "false");
+    btn?.setAttribute("data-playing", playing ? "true" : "false");
+    iconPlay?.classList.toggle("hidden", playing);
+    iconPause?.classList.toggle("hidden", !playing);
+    if (label) label.textContent = "Fade Into You";
+    if (sub) sub.textContent = playing ? "Mazzy Star · Diputar" : "Mazzy Star · Putar";
+    bars.forEach((b, i) => {
+      b.classList.toggle("animate-pulse", playing);
+      if (playing) (b as HTMLElement).style.animationDuration = `${0.6 + i * 0.22}s`;
+    });
+    document.dispatchEvent(new CustomEvent("andong:music-state", { detail: { playing } }));
+  }
+
   function toggleMusic() {
     isPlaying = !isPlaying;
-    btn?.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+    syncUI(isPlaying);
 
     if (isPlaying) {
-      syncLabel();
-      bars.forEach((b, i) => {
-        b.classList.add("animate-pulse");
-        (b as HTMLElement).style.animationDuration = `${0.6 + i * 0.25}s`;
-      });
-
       if (audio) {
         audio.play().catch(() => {
-          // Fallback to procedural wind
           if (isPlaying) startProceduralWind();
         });
       } else {
         startProceduralWind();
       }
     } else {
-      syncLabel();
-      bars.forEach((b) => b.classList.remove("animate-pulse"));
-
-      if (audio) {
-        audio.pause();
-      }
+      audio?.pause();
       stopProceduralWind();
     }
   }
 
   btn?.addEventListener("click", toggleMusic);
+  document.addEventListener("andong:music-toggle", toggleMusic);
+  document.addEventListener("andong:music-duck", ((e: CustomEvent<{ duck: boolean }>) => {
+    if (!audio || !isPlaying) return;
+    audio.volume = e.detail?.duck ? 0.1 : 0.85;
+  }) as EventListener);
 </script>

@@ -50,21 +50,31 @@ export function initScroll() {
         if (titleEl && !titleEl.dataset.split) {
           const text = titleEl.textContent?.trim() || "";
           titleEl.textContent = "";
-          const chars = text.split("").map((ch) => {
-            const span = document.createElement("span");
-            span.textContent = ch === " " ? "\u00A0" : ch;
-            span.style.display = "inline-block";
-            span.setAttribute("aria-hidden", "true");
-            titleEl.appendChild(span);
-            return span;
+          const chars: HTMLSpanElement[] = [];
+          const words = text.split(/\s+/);
+          words.forEach((word, wi) => {
+            const wordSpan = document.createElement("span");
+            wordSpan.style.display = "inline-block";
+            wordSpan.style.whiteSpace = "nowrap";
+            wordSpan.setAttribute("aria-hidden", "true");
+            word.split("").forEach((ch) => {
+              const span = document.createElement("span");
+              span.textContent = ch;
+              span.style.display = "inline-block";
+              wordSpan.appendChild(span);
+              chars.push(span);
+            });
+            titleEl.appendChild(wordSpan);
+            if (wi < words.length - 1) {
+              titleEl.appendChild(document.createTextNode(" "));
+            }
           });
           titleEl.dataset.split = "true";
 
           gsap.from(chars, {
-            opacity: 0,
-            y: 35,
-            duration: 0.8,
-            stagger: { amount: 0.5 },
+            y: 20,
+            duration: 0.7,
+            stagger: { amount: 0.35 },
             ease: "power3.out",
           });
         }
@@ -84,21 +94,20 @@ export function initScroll() {
         });
       }
 
-      // Reveal elemen umum .data-muncul
+      // Reveal elemen umum .data-muncul (always visible by default, subtle lift only)
       const munculElements = document.querySelectorAll<HTMLElement>(".data-muncul:not(.tanpa-dok-line), [data-gallery-card]");
       if (!isCalm) {
         munculElements.forEach((el) => {
           gsap.fromTo(
             el,
-            { opacity: 0, y: 40 },
+            { y: 18 },
             {
-              opacity: 1,
               y: 0,
-              duration: 0.6,
+              duration: 0.55,
               ease: "power2.out",
               scrollTrigger: {
                 trigger: el,
-                start: "top 85%",
+                start: "top 92%",
                 once: true,
               },
             }
@@ -147,8 +156,8 @@ export function initScroll() {
 
       if (!isCalm) {
         gsap.timeline({ scrollTrigger: { trigger: "#tanpa-dokumentasi", start: "top 75%", end: "center center", scrub: true } })
-          .fromTo("#tanpa-dokumentasi", { backgroundColor: "rgba(30, 36, 27, 0.72)" }, { backgroundColor: "rgba(10, 10, 10, 0.82)" })
-          .from(".tanpa-dok-line", { opacity: 0, y: 24, stagger: 0.3 }, 0);
+          .fromTo("#tanpa-dokumentasi", { backgroundColor: "#262522" }, { backgroundColor: "#1A1918" })
+          .from(".tanpa-dok-line", { y: 18, stagger: 0.25 }, 0);
         document.querySelectorAll<SVGPathElement>("[data-trail]").forEach(path => {
           const length = path.getTotalLength();
           gsap.fromTo(path, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: path.closest("section")!, start: "top 85%", end: "center center", scrub: true } });
@@ -195,11 +204,20 @@ export function initScroll() {
         const rail = document.getElementById("rel-ketinggian-mobile");
         if (rail) {
           const base = Number(rail.dataset.base), summit = Number(rail.dataset.summit);
-          ScrollTrigger.create({ trigger: "#pembuka", start: "top top", endTrigger: "#puncak", end: "top top", onUpdate: self => {
-            const label = `${Math.round(base + (summit - base) * self.progress).toLocaleString("id-ID")} mdpl`;
+          const applyElevation = (progress: number) => {
+            const label = `${Math.round(base + (summit - base) * progress).toLocaleString("id-ID")} mdpl`;
             document.querySelectorAll("#live-elevasi-angka, #live-elevasi-mobile").forEach(el => el.textContent = label);
-            gsap.set("#meter-progress-bar", { scaleY: self.progress, transformOrigin: "bottom" });
-          } });
+            gsap.set("#meter-progress-bar", { scaleY: progress, transformOrigin: "bottom" });
+          };
+          applyElevation(0);
+          ScrollTrigger.create({
+            trigger: "#pembuka",
+            start: "top top",
+            endTrigger: "#puncak",
+            end: "top top",
+            onUpdate: self => applyElevation(self.progress),
+            onRefresh: self => applyElevation(self.progress),
+          });
         }
 
         const targetPuncak = document.getElementById("puncak-counter-target");
@@ -215,7 +233,7 @@ export function initScroll() {
               scrub: true,
             },
             onUpdate: () => {
-              targetPuncak.textContent = `${Math.round(counterObj.val)} mdpl ✓`;
+              targetPuncak.textContent = `${Math.round(counterObj.val)} mdpl`;
             },
           });
         }
@@ -243,64 +261,38 @@ export function initScroll() {
             rayTween.paused(!self.isActive || document.hidden);
           },
         });
-
-        gsap.fromTo(
-          "#langit-flare",
-          { xPercent: -20, yPercent: -10 },
-          {
-            xPercent: 20,
-            yPercent: 10,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#langit-cerah",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          }
-        );
       }
 
       if (!isCalm) {
         loop("#langit-cerah [data-gallery-card] img", "#langit-cerah", { y: -5, yoyo: true, repeat: -1, duration: 3.5, ease: "sine.inOut", stagger: 0.3 });
       }
-      // 6. Bab 05: Sunrise (Interpolasi langit gelap -> fajar -> terang keemasan)
+      // 6. Bab 05: Sunrise (Dry-gouache Blush -> Apricot -> Butter dawn transition)
       const sunriseEl = document.getElementById("sunrise");
       if (sunriseEl) {
+        const syncSunriseInk = () => {
+          const color = sunriseText(getComputedStyle(sunriseEl).backgroundColor);
+          ["--teks", "--teks-muted", "--sunrise-ink"].forEach(key => sunriseEl.style.setProperty(key, color));
+        };
+
         if (!isCalm) {
+          gsap.set(sunriseEl, { backgroundColor: "#E7B4B6" });
+
           const sunriseTl = gsap.timeline({
-            onUpdate: () => {
-              const color = sunriseText(getComputedStyle(sunriseEl).backgroundColor);
-              ["--teks", "--teks-muted", "--sunrise-ink"].forEach(key => sunriseEl.style.setProperty(key, color));
-            },
+            onUpdate: syncSunriseInk,
             scrollTrigger: {
               trigger: "#sunrise",
               start: "top bottom",
               end: "bottom top",
               scrub: true,
+              onRefresh: syncSunriseInk,
             },
           });
 
           sunriseTl
-            .fromTo("#sunrise", { backgroundColor: "rgba(43, 34, 80, 0.72)" }, { backgroundColor: "rgba(217, 98, 122, 0.65)" })
-            .to("#sunrise", { backgroundColor: "rgba(255, 217, 160, 0.55)" });
+            .fromTo("#sunrise", { backgroundColor: "#E7B4B6" }, { backgroundColor: "#F0C69A" })
+            .to("#sunrise", { backgroundColor: "#F2D28A" });
 
-          gsap.fromTo(
-            "#sunrise-glow",
-            { y: "40%", opacity: 0.3, scale: 0.8 },
-            {
-              y: "0%",
-              opacity: 0.9,
-              scale: 1.1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: "#sunrise",
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
-              },
-            }
-          );
+          syncSunriseInk();
 
           gsap.fromTo(
             "#sunrise-silhouette",
@@ -317,21 +309,21 @@ export function initScroll() {
             }
           );
         } else {
-          sunriseEl.style.backgroundColor = "#FFD9A0";
+          sunriseEl.style.backgroundColor = "#F2D28A";
+          syncSunriseInk();
         }
       }
 
-      // 7. Bab 06: Penutup
+      // 7. Bab 06: Penutup (keep content visible by default)
       if (!isCalm) {
         gsap.from(".penutup-stagger", {
-          opacity: 0,
-          y: 25,
-          stagger: 0.15,
-          duration: 0.8,
+          y: 18,
+          stagger: 0.12,
+          duration: 0.65,
           ease: "power2.out",
           scrollTrigger: {
             trigger: "#penutup",
-            start: "top 75%",
+            start: "top 90%",
             once: true,
           },
         });

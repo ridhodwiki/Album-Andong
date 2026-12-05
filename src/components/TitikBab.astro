@@ -1,32 +1,37 @@
 ---
 const babList = [
-  { id: "pembuka", label: "00. Pembuka", uiKey: "navPembuka" },
-  { id: "sabana", label: "01. Sabana", uiKey: "navSabana" },
-  { id: "tanpa-dokumentasi", label: "02. Jalur Gelap", uiKey: "navTanpaDok" },
-  { id: "puncak", label: "03. Puncak", uiKey: "navPuncak" },
-  { id: "langit-cerah", label: "04. Langit Cerah", uiKey: "navLangit" },
-  { id: "sunrise", label: "05. Sunrise", uiKey: "navSunrise" },
-  { id: "penutup", label: "06. Penutup", uiKey: "navPenutup" },
+  { id: "pembuka", num: "0", label: "Sampul Pola" },
+  { id: "sabana", num: "1", label: "Sabana" },
+  { id: "tanpa-dokumentasi", num: "2", label: "Jalur Gelap" },
+  { id: "puncak", num: "3", label: "Puncak" },
+  { id: "langit-cerah", num: "4", label: "Langit Cerah" },
+  { id: "sunrise", num: "5", label: "Sunrise" },
+  { id: "penutup", num: "6", label: "Penutup" },
 ];
 ---
 
 <nav
-  class="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-end gap-3 select-none"
-  data-ui-aria="chapterNavAria"
+  class="fixed right-5 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-end gap-2 select-none"
   aria-label="Daftar Bab Pendakian"
 >
   {babList.map((bab) => (
     <a
       href={`#${bab.id}`}
-      class="nav-dot-item group flex items-center gap-2.5 py-1 px-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded"
+      class="nav-dot-item group flex items-center gap-2 py-0.5 px-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B9312C]"
       data-target={bab.id}
-      data-ui-aria={bab.uiKey}
-      aria-label={bab.label}
+      aria-label={`${bab.num}. ${bab.label}`}
     >
-      <span aria-hidden="true" data-ui={bab.uiKey} class="text-xs font-sans font-medium px-2 py-0.5 rounded bg-stone-950/90 text-amber-100 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all duration-200 tracking-wide translate-x-1 group-hover:translate-x-0">
+      <span
+        aria-hidden="true"
+        class="text-xs font-mono font-medium px-2 py-0.5 rounded bg-[#1F1F1F] text-[#FAF5E8] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all duration-150 translate-x-1 group-hover:translate-x-0"
+      >
         {bab.label}
       </span>
-      <span class="dot-indicator w-3 h-3 rounded-full bg-stone-950/70 border border-amber-200/80 transition-all duration-300 group-hover:scale-125 group-hover:bg-amber-300"></span>
+      <span
+        class="dot-indicator w-7 h-7 rounded-full bg-[#FAF5E8] border-[1.5px] border-[#1F1F1F] text-[#1F1F1F] font-mono text-[11px] font-semibold inline-flex items-center justify-center transition-all duration-200 group-hover:border-[#B9312C] group-hover:text-[#9E2521] shadow-xs"
+      >
+        {bab.num}
+      </span>
     </a>
   ))}
 </nav>
@@ -48,9 +53,9 @@ const babList = [
       const dot = dots[idx]?.querySelector(".dot-indicator");
 
       if (scrollY >= top && scrollY < bottom) {
-        dot?.classList.add("!bg-amber-400", "!border-amber-200", "!scale-125", "!w-3", "!h-3");
+        dot?.classList.add("!bg-[#B9312C]", "!border-[#B9312C]", "!text-[#FAF5E8]", "!scale-110");
       } else {
-        dot?.classList.remove("!bg-amber-400", "!border-amber-200", "!scale-125", "!w-3", "!h-3");
+        dot?.classList.remove("!bg-[#B9312C]", "!border-[#B9312C]", "!text-[#FAF5E8]", "!scale-110");
       }
     });
   }

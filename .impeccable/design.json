@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T01:22:00+07:00",
+  "title": "Design System: Andong, Berdua",
+  "extensions": {
+    "colorMeta": {
+      "dressmaker-red": {
+        "role": "primary",
+        "displayName": "Dressmaker Red",
+        "canonical": "#B9312C",
+        "tonalRamp": ["#3B0D0B", "#5E1614", "#821D1A", "#9E2521", "#B9312C", "#D45C57", "#EBA09D", "#FBE4E3"]
+      },
+      "dressmaker-deep": {
+        "role": "primary",
+        "displayName": "Dressmaker Deep",
+        "canonical": "#9E2521",
+        "tonalRamp": ["#320B09", "#521210", "#761A17", "#9E2521", "#B9312C", "#D66560", "#EEA7A4", "#FCE8E7"]
+      },
+      "dressmaker-bright": {
+        "role": "primary",
+        "displayName": "Dressmaker Bright",
+        "canonical": "#D23F3A",
+        "tonalRamp": ["#45100E", "#6E1A17", "#982521", "#B9312C", "#D23F3A", "#E26D69", "#F2ACA9", "#FDE8E7"]
+      },
+      "manila-tissue": {
+        "role": "neutral",
+        "displayName": "Manila Tissue",
+        "canonical": "#F4EBD6",
+        "tonalRamp": ["#332D22", "#544B3A", "#7A6E57", "#A3957A", "#C7B99D", "#E3D7BC", "#F4EBD6", "#FAF5E8"]
+      },
+      "tissue-bright": {
+        "role": "neutral",
+        "displayName": "Bright Tissue",
+        "canonical": "#FAF5E8",
+        "tonalRamp": ["#36322A", "#575144", "#7D7565", "#A69D8B", "#CBC2B0", "#E7DFCE", "#F4EBD6", "#FAF5E8"]
+      },
+      "swatch-linen": {
+        "role": "neutral",
+        "displayName": "Swatch Linen",
+        "canonical": "#ECE0C4",
+        "tonalRamp": ["#302A1E", "#524835", "#766950", "#9E8F70", "#C4B493", "#DDD0B3", "#ECE0C4", "#F8F3E6"]
+      },
+      "drafting-ink": {
+        "role": "neutral",
+        "displayName": "Drafting Ink",
+        "canonical": "#1F1F1F",
+        "tonalRamp": ["#111111", "#1F1F1F", "#353432", "#52504D", "#74716D", "#9B9892", "#C7C4BE", "#EFECE6"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#433D35",
+        "tonalRamp": ["#1C1915", "#2E2A24", "#433D35", "#60584E", "#82786B", "#A99F91", "#D1C9BE", "#F1EDE6"]
+      },
+      "carbon-paper": {
+        "role": "neutral",
+        "displayName": "Carbon Paper",
+        "canonical": "#1A1918",
+        "tonalRamp": ["#0E0D0C", "#1A1918", "#2E2C2A", "#4A4744", "#6E6A65", "#96918B", "#C4BFB8", "#ECE8E1"]
+      },
+      "sage-wash": {
+        "role": "secondary",
+        "displayName": "Dry-Gouache Sage",
+        "canonical": "#C5D2BC",
+        "tonalRamp": ["#182216", "#2D4429", "#466341", "#688662", "#91AC8B", "#B9C7B0", "#C5D2BC", "#EBF0E7"]
+      },
+      "sage-ink": {
+        "role": "secondary",
+        "displayName": "Sage Ink",
+        "canonical": "#2D4429",
+        "tonalRamp": ["#141F12", "#20331D", "#2D4429", "#44623F", "#64835E", "#8EA889", "#BCCEB8", "#E7EFE5"]
+      },
+      "periwinkle-wash": {
+        "role": "secondary",
+        "displayName": "Periwinkle Wash",
+        "canonical": "#AFC4DD",
+        "tonalRamp": ["#13202E", "#1E3E61", "#335C87", "#537EA9", "#7B9FC4", "#9DB7D6", "#AFC4DD", "#E6EEF7"]
+      },
+      "periwinkle-light": {
+        "role": "secondary",
+        "displayName": "Light Periwinkle",
+        "canonical": "#C4D5E8",
+        "tonalRamp": ["#13202D", "#1C4266", "#35608A", "#5782AD", "#82A5C9", "#A8C2DE", "#C4D5E8", "#ECF2F9"]
+      },
+      "periwinkle-ink": {
+        "role": "secondary",
+        "displayName": "Alpine Navy Ink",
+        "canonical": "#1E3E61",
+        "tonalRamp": ["#0F1F33", "#162F4A", "#1E3E61", "#325A85", "#527BA6", "#7E9FC2", "#B2C8DF", "#E7EFF8"]
+      },
+      "blush-wash": {
+        "role": "tertiary",
+        "displayName": "Dawn Blush",
+        "canonical": "#E7B4B6",
+        "tonalRamp": ["#381A1C", "#5E2D30", "#874549", "#AF6569", "#CE8C90", "#DFAAAC", "#E7B4B6", "#F9EBEB"]
+      },
+      "apricot-wash": {
+        "role": "tertiary",
+        "displayName": "Warm Apricot",
+        "canonical": "#F0C69A",
+        "tonalRamp": ["#3B2410", "#663E1C", "#945D2E", "#BE814B", "#D9A270", "#E8BA8E", "#F0C69A", "#FCF0E3"]
+      },
+      "butter-wash": {
+        "role": "tertiary",
+        "displayName": "Butter Gouache",
+        "canonical": "#F2D28A",
+        "tonalRamp": ["#3A2C0E", "#634C18", "#8F6E24", "#BA933A", "#D9B45D", "#E8C677", "#F2D28A", "#FCF4E0"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Envelope Display", "purpose": "Hero title (Andong, Berdua) with zero eyebrow above." },
+      "headline": { "displayName": "Chapter Headline", "purpose": "Uppercase chapter headings paired inline with circled piece numbers." },
+      "title": { "displayName": "Editorial Serif", "purpose": "Italic quotes, hero subtitle, view letters A/B/C, and photo plate titles." },
+      "body": { "displayName": "Drafting Prose", "purpose": "Photo captions, narrative paragraphs, form helper copy, and button labels." },
+      "label": { "displayName": "Pattern Telemetry", "purpose": "Pattern codes, elevation readouts, reverse-video seam stamps, and yardage tables." }
+    },
+    "shadows": [
+      { "name": "plate-rest", "value": "0 4px 14px rgba(31, 31, 31, 0.10)", "purpose": "Grounded paper elevation on mounted grid plates." },
+      { "name": "plate-hover", "value": "0 14px 28px rgba(31, 31, 31, 0.18)", "purpose": "Lifted state on interactive pattern plates." },
+      { "name": "instrument-tag", "value": "0 6px 18px rgba(31, 31, 31, 0.16)", "purpose": "Floating audio, elevation, and light-mode tags." },
+      { "name": "polaroid-hanging", "value": "0 2px 6px rgba(31, 31, 31, 0.12), 0 16px 28px -12px rgba(31, 31, 31, 0.35)", "purpose": "Suspended polaroids along the clothesline." },
+      { "name": "envelope-modal", "value": "0 24px 60px rgba(0, 0, 0, 0.45)", "purpose": "Manila card depth on dark carbon chapters and /rahasia." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Polaroid hover lift, sheen pass, and spring-like settle without bounce." },
+      { "name": "button-transition", "value": "180ms ease", "purpose": "Crisp color, stitch-border, and lift transitions on controls." },
+      { "name": "scroll-scrub", "value": "GSAP ScrollTrigger + Lenis (1.1s smoothWheel)", "purpose": "Elevation gauge climb, dry-gouache dawn shift, and parallax contours; disabled in calm mode." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Stitched Red Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary Dressmaker Red action with inset dashed stitch frame for soundtrack playback and secret unlock.",
+      "html": "<button type=\"button\" class=\"ds-btn-stitch\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4 2.5v11l9-5.5-9-5.5z\"/></svg><span>Putar Fade Into You</span></button>",
+      "css": ".ds-btn-stitch { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 22px; background: var(--dressmaker, #B9312C); color: var(--tissue-bright, #FAF5E8); border: 1.5px solid var(--dressmaker, #B9312C); border-radius: 5px; font-family: 'Source Sans 3', system-ui, sans-serif; font-weight: 600; font-size: 15px; cursor: pointer; transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease; } .ds-btn-stitch::after { content: ''; position: absolute; inset: 3px; border: 1px dashed rgba(250, 245, 232, 0.72); border-radius: 3px; pointer-events: none; } .ds-btn-stitch:hover { background: #9E2521; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(185, 49, 44, 0.24); } .ds-btn-stitch:focus-visible { outline: 2px dashed #B9312C; outline-offset: 3px; }"
+    },
+    {
+      "name": "Tissue Outline Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary navigation or gallery expansion control that shifts from solid drafting ink to dashed Dressmaker Red on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-tissue\"><span>Buka Lembar Sabana</span><svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M8 3v10M4 9l4 4 4-4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>",
+      "css": ".ds-btn-tissue { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 21px; background: var(--tissue-bright, #FAF5E8); color: var(--ink, #1F1F1F); border: 1.5px solid var(--ink, #1F1F1F); border-radius: 5px; font-family: 'Source Sans 3', system-ui, sans-serif; font-weight: 600; font-size: 15px; cursor: pointer; transition: border-color 160ms ease, color 160ms ease, background 160ms ease, transform 160ms ease; } .ds-btn-tissue:hover { border-style: dashed; border-color: #B9312C; color: #9E2521; background: #FFFDF8; transform: translateY(-1px); } .ds-btn-tissue:focus-visible { outline: 2px dashed #B9312C; outline-offset: 3px; }"
+    },
+    {
+      "name": "Audio Pattern Tag",
+      "kind": "chip",
+      "refersTo": "tag-audio",
+      "description": "Fixed top-right soundtrack tag for Mazzy Star — Fade Into You with equalizer stitch bars and active red flip.",
+      "html": "<button type=\"button\" class=\"ds-audio-tag\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4 2.5v11l9-5.5-9-5.5z\"/></svg><span class=\"ds-audio-text\"><strong>Fade Into You</strong><small>Mazzy Star · Putar</small></span><span class=\"ds-eq\" aria-hidden=\"true\"><i></i><i></i><i></i></span></button>",
+      "css": ".ds-audio-tag { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; background: #FAF5E8; color: #1F1F1F; border: 1.5px solid #1F1F1F; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; box-shadow: 0 6px 18px rgba(31, 31, 31, 0.16); cursor: pointer; transition: background 200ms ease, color 200ms ease, border-color 200ms ease; } .ds-audio-text { display: flex; flex-direction: column; text-align: left; line-height: 1.2; } .ds-audio-text small { font-size: 10px; opacity: 0.8; } .ds-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; } .ds-eq i { width: 2px; background: currentColor; border-radius: 99px; } .ds-eq i:nth-child(1) { height: 6px; } .ds-eq i:nth-child(2) { height: 12px; } .ds-eq i:nth-child(3) { height: 8px; } .ds-audio-tag:hover { background: #B9312C; border-color: #B9312C; color: #FAF5E8; } .ds-audio-tag:focus-visible { outline: 2px dashed #B9312C; outline-offset: 3px; }"
+    },
+    {
+      "name": "Mounted Pattern Plate Card",
+      "kind": "card",
+      "refersTo": "card-plate",
+      "description": "Gallery photograph card mounted on Bright Tissue with circled piece index and dashed crimson hover seam.",
+      "html": "<button type=\"button\" class=\"ds-plate\"><div class=\"ds-plate-well\"><span class=\"ds-piece\">1</span><div class=\"ds-plate-art\"></div></div><span class=\"ds-plate-title\">Jeda di Punggungan</span><span class=\"ds-plate-cap\">Berhenti sebentar di jalur sabana Pendem.</span></button>",
+      "css": ".ds-plate { display: block; width: 220px; text-align: left; background: #FAF5E8; border: 1.5px solid rgba(31, 31, 31, 0.30); border-radius: 2px; padding: 12px 12px 16px; box-shadow: 0 4px 14px rgba(31, 31, 31, 0.10); cursor: pointer; transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 240ms ease; } .ds-plate-well { position: relative; aspect-ratio: 4 / 5; background: #C5D2BC; border-radius: 1px; overflow: hidden; } .ds-plate-art { width: 100%; height: 100%; background: linear-gradient(180deg, #AFC4DD 0%, #C5D2BC 65%, #2D4429 100%); } .ds-piece { position: absolute; top: 10px; left: 10px; width: 24px; height: 24px; border-radius: 9999px; background: #FAF5E8; border: 1.5px solid #1F1F1F; color: #1F1F1F; font: 600 11px/1 'JetBrains Mono', monospace; display: inline-flex; align-items: center; justify-content: center; } .ds-plate-title { display: block; margin-top: 12px; text-align: center; font: italic 600 18px/1.25 'EB Garamond', Georgia, serif; color: #1F1F1F; } .ds-plate-cap { display: block; margin-top: 4px; text-align: center; font: 400 13px/1.45 'Source Sans 3', sans-serif; color: #433D35; } .ds-plate:hover { border-style: dashed; border-color: #B9312C; transform: translateY(-5px) rotate(-0.75deg); box-shadow: 0 14px 28px rgba(31, 31, 31, 0.18); } .ds-plate:hover .ds-piece { border-color: #B9312C; color: #9E2521; } .ds-plate:hover .ds-plate-title { color: #9E2521; } .ds-plate:focus-visible { outline: 2px dashed #B9312C; outline-offset: 3px; }"
+    },
+    {
+      "name": "Sealed Envelope Password Input",
+      "kind": "input",
+      "refersTo": "input-envelope",
+      "description": "High-contrast tissue form input used on /rahasia for local AES-GCM decryption.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-pass\">Kata Sandi Rahasia</label><input id=\"ds-pass\" type=\"password\" class=\"ds-input\" placeholder=\"Masukkan kata sandi...\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; width: 280px; } .ds-label { font: 600 12px/1.2 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; color: #1F1F1F; } .ds-input { min-height: 44px; padding: 10px 16px; background: #FAF5E8; border: 1.5px solid #1F1F1F; border-radius: 2px; color: #1F1F1F; font: 400 14px/1.4 'Source Sans 3', sans-serif; transition: border-color 160ms ease; } .ds-input::placeholder { color: #433D35; opacity: 1; } .ds-input:focus { outline: none; border-color: #B9312C; box-shadow: 0 0 0 2px rgba(185, 49, 44, 0.18); }"
+    },
+    {
+      "name": "Circled Piece Chapter Navigation",
+      "kind": "nav",
+      "refersTo": "nav-pieces",
+      "description": "Right-edge vertical chapter markers styled as circled pattern piece numbers with active red highlight.",
+      "html": "<nav class=\"ds-piece-nav\" aria-label=\"Daftar Bab\"><a href=\"#\" class=\"ds-piece-dot ds-active\">0</a><a href=\"#\" class=\"ds-piece-dot\">1</a><a href=\"#\" class=\"ds-piece-dot\">2</a><a href=\"#\" class=\"ds-piece-dot\">3</a></nav>",
+      "css": ".ds-piece-nav { display: inline-flex; flex-direction: column; gap: 8px; } .ds-piece-dot { width: 28px; height: 28px; border-radius: 9999px; background: #FAF5E8; border: 1.5px solid #1F1F1F; color: #1F1F1F; font: 600 11px/1 'JetBrains Mono', monospace; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: all 180ms ease; } .ds-piece-dot:hover { border-color: #B9312C; color: #9E2521; } .ds-piece-dot.ds-active { background: #B9312C; border-color: #B9312C; color: #FAF5E8; transform: scale(1.1); } .ds-piece-dot:focus-visible { outline: 2px dashed #B9312C; outline-offset: 2px; }"
+    },
+    {
+      "name": "Pinking-Sheared Quote Swatch",
+      "kind": "custom",
+      "refersTo": "card-plate",
+      "description": "Serrated woven-linen quote swatch pinned with an authored red-headed SVG dressmaker pin.",
+      "html": "<figure class=\"ds-swatch\"><svg class=\"ds-saw\" height=\"7\" width=\"100%\" aria-hidden=\"true\"><defs><pattern id=\"ds-pt\" width=\"12\" height=\"7\" patternUnits=\"userSpaceOnUse\"><polygon points=\"0,7 6,1 12,7\" fill=\"#ECE0C4\"/><polyline points=\"0,7 6,1 12,7\" fill=\"none\" stroke=\"rgba(31,31,31,0.3)\" stroke-width=\"1\"/></pattern></defs><rect width=\"100%\" height=\"7\" fill=\"url(#ds-pt)\"/></svg><div class=\"ds-swatch-body\"><svg class=\"ds-pin\" width=\"26\" height=\"26\" viewBox=\"0 0 28 28\" fill=\"none\" aria-hidden=\"true\"><line x1=\"8\" y1=\"22\" x2=\"21\" y2=\"7\" stroke=\"#57534E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><circle cx=\"22\" cy=\"6\" r=\"4\" fill=\"#B9312C\" stroke=\"#7F1D1D\" stroke-width=\"1\"/></svg><blockquote>“Mungkin selalu ada angin, tapi tidak selalu ada kamu di Andong berdua.”</blockquote><figcaption>Soundtrack · Mazzy Star — Fade Into You</figcaption></div><svg class=\"ds-saw\" height=\"7\" width=\"100%\" aria-hidden=\"true\"><defs><pattern id=\"ds-pb\" width=\"12\" height=\"7\" patternUnits=\"userSpaceOnUse\"><polygon points=\"0,0 6,6 12,0\" fill=\"#ECE0C4\"/><polyline points=\"0,0 6,6 12,0\" fill=\"none\" stroke=\"rgba(31,31,31,0.3)\" stroke-width=\"1\"/></pattern></defs><rect width=\"100%\" height=\"7\" fill=\"url(#ds-pb)\"/></svg></figure>",
+      "css": ".ds-swatch { margin: 0; max-width: 340px; filter: drop-shadow(0 6px 14px rgba(31, 31, 31, 0.12)); } .ds-saw { display: block; } .ds-swatch-body { position: relative; background: #ECE0C4; border-left: 1px solid rgba(31, 31, 31, 0.25); border-right: 1px solid rgba(31, 31, 31, 0.25); padding: 14px 20px; } .ds-pin { position: absolute; top: -14px; right: 12px; } .ds-swatch-body blockquote { margin: 0; padding-right: 18px; font: italic 400 17px/1.35 'EB Garamond', Georgia, serif; color: #1F1F1F; } .ds-swatch-body figcaption { margin-top: 8px; font: 600 11px/1.2 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; color: #433D35; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Folded Pattern Envelope",
+    "overview": "Andong, Berdua treats a digital mountain-climbing album like a vintage home sewing pattern envelope and its folded manila tissue inserts. Instead of generic travel-blog banners, translucent frosted glass, or glowing ambient orbs, every chapter unfolds as a ruled drafting sheet carrying dry-gouache elevation washes, dashed cutting seams with dressmaker scissors and notch marks, circled piece numbers, and real mountain photographs mounted on warm tissue plates. The aesthetic balances nostalgic paper tactility with disciplined technical drafting. Condensed uppercase headings command the envelope front and chapter boundaries, italic serif voice carries intimate climbing quotes and photo titles, clean humanist sans handles reading prose, and tabular monospace delivers honest Pendem-to-Puncak elevation telemetry (1.300–1.726 mdpl) without invented fitness metrics.",
+    "keyCharacteristics": [
+      "Warm manila pattern tissue (#F4EBD6) and crisp charcoal drafting ink (#1F1F1F) anchored by tactile SVG paper grain and hairline column rules.",
+      "Dry-gouache chapter color progression (Sage, Carbon Tracing Paper, Periwinkle, Blush-to-Butter Dawn, and Dark Sealed Envelope) with every surface verified above WCAG AA 4.5:1.",
+      "Dressmaker Red (#B9312C) reserved strictly for cutting lines, stitched primary actions, active audio playback, and the highlighted focal view (View B).",
+      "Physical sewing-pattern marks—scissors, diamond/triangle notches, grain arrows, PLACE ON FOLD brackets, pinking-sheared serrated cloth swatches, and wooden-pegged polaroid threads."
+    ],
+    "rules": [
+      {
+        "name": "The Dressmaker Thread Rule",
+        "body": "Dressmaker Red (#B9312C) marks only primary actions, active states, cutting lines, and focal emphasis; never wash entire sections in red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dry-Gouache Floor Rule",
+        "body": "Chapter backgrounds stay flat matte paper washes with >=4.5:1 ink contrast (>=7:1 for circled piece marks and headlines). Never overlay CSS blur-2xl/blur-3xl radial light orbs onto paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Zero-Eyebrow Rule",
+        "body": "Never stack a small uppercase kicker or eyebrow above an h1 or h2. Pattern stamps (LEMBAR 01) live inside the top cutting seam divider; elevation metadata sits inline on the header baseline.",
+        "section": "typography"
+      },
+      {
+        "name": "The Honest Layering Rule",
+        "body": "Never declare unlayered element font-size overrides (main p { ... }) outside @layer base; let Tailwind v4 utility scales govern every typographic step cleanly.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper-Not-Glass Rule",
+        "body": "Floating chrome uses opaque Bright Tissue (#FAF5E8) with 1.5px solid #1F1F1F borders and sharp paper drop shadows—never backdrop-blur glass pills.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep all four typography roles self-hosted (Oswald, EB Garamond, Source Sans 3, JetBrains Mono) via @font-face in public/fonts/.",
+      "Do use flat dry-gouache paper washes, dashed seams, scissors/notch drafting marks, and ruled tables for spatial structure.",
+      "Do preserve portrait-safe aspect ratios (aspect-[3/4] / aspect-[4/5]) with focal points (object-position) and zero-orphan initial counts (INITIAL_GRID_COUNT = 5, with 3-item chapters spanning 1+1+1 on desktop).",
+      "Do duck background audio (andong:music-duck) whenever a .webm video plays inside the fullscreen Lightbox, and honor prefers-reduced-motion / ?ringan=1.",
+      "Do verify >=4.5:1 WCAG AA contrast across every ground, circled piece mark, counter numeral, and input placeholder."
+    ],
+    "donts": [
+      "Don't add eyebrows/kickers above h1/h2, decorative emoji glyphs standing in for SVG icons, or generic SaaS glassmorphism (backdrop-blur).",
+      "Don't inject synthetic blur-2xl/blur-3xl radial light orbs or unlayered main p font-size overrides that collapse Tailwind v4 utility typography.",
+      "Don't use bounce easing (cubic-bezier overshoots > 1) or hide below-the-fold content at opacity: 0 before scroll triggers fire.",
+      "Don't fabricate fitness metrics, sensor readouts, or English lang=\"en\" attributes on Indonesian copy."
+    ]
+  }
+}

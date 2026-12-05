@@ -31,7 +31,7 @@ it("renders video items in both the clothesline carousel and the gallery grid", 
     { jenis: "video", videoSrc: "/video/video_sabana1.webm", title: "Video Sabana", tampil: "keduanya" },
   ] }));
   expect(html).toContain('<video src="/video/video_sabana1.webm"');
-  expect(html).toContain('▶ Video');
+  expect(html).toContain('Video');
 });
 
 it("restores focus without scrolling when closing the lightbox", () => {

@@ -15,37 +15,37 @@ const bab = mediaData.find(b => b.id === "sabana")!;
 <Bab
   id="sabana"
   nomor="01"
-  nama={bab.nama}
+  nama="Sabana"
   subjudul={bab.subjudul}
   elevasi="1.540 mdpl"
   tema="sabana"
   className="relative"
 >
-  <!-- 3 Decorative Grass Parallax Layers (PRD §7: Sabana parallax 3 lapis rumput) -->
+  <!-- 3-Layer Drafting Contour & Grass Hatch Lines (Print Engraving Technique, GSAP Parallax) -->
   <div class="pointer-events-none absolute inset-x-0 bottom-0 h-44 overflow-hidden z-0" aria-hidden="true">
-    <!-- Lapis 1 (Jauh - lambat) -->
-    <svg id="sabana-rumput-1" viewBox="0 0 1200 120" preserveAspectRatio="none" class="absolute bottom-0 inset-x-0 w-full h-24 fill-[#2D522A]/20">
-      <path d="M0,120 L0,80 Q150,40 300,70 T600,50 T900,75 T1200,60 L1200,120 Z"></path>
+    <svg id="sabana-rumput-1" viewBox="0 0 1200 120" preserveAspectRatio="none" class="absolute bottom-0 inset-x-0 w-full h-24 text-[#3B5436]/30">
+      <path d="M0,80 Q150,42 300,70 T600,52 T900,74 T1200,58" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4" />
+      <path d="M0,120 L0,80 Q150,42 300,70 T600,52 T900,74 T1200,58 L1200,120 Z" fill="#B9C7B0" fill-opacity="0.35" />
     </svg>
-    <!-- Lapis 2 (Tengah - sedang) -->
-    <svg id="sabana-rumput-2" viewBox="0 0 1200 120" preserveAspectRatio="none" class="absolute bottom-0 inset-x-0 w-full h-20 fill-[#2D522A]/35">
-      <path d="M0,120 L0,90 Q200,60 400,85 T800,65 T1200,80 L1200,120 Z"></path>
+    <svg id="sabana-rumput-2" viewBox="0 0 1200 120" preserveAspectRatio="none" class="absolute bottom-0 inset-x-0 w-full h-20 text-[#2E462B]/40">
+      <path d="M0,90 Q200,62 400,84 T800,66 T1200,80" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="M0,120 L0,90 Q200,62 400,84 T800,66 T1200,80 L1200,120 Z" fill="#B9C7B0" fill-opacity="0.45" />
     </svg>
-    <!-- Lapis 3 (Dekat - cepat) -->
-    <svg id="sabana-rumput-3" viewBox="0 0 1200 120" preserveAspectRatio="none" class="absolute bottom-0 inset-x-0 w-full h-16 fill-[#1E2B1C]/45">
-      <path d="M0,120 L0,95 Q100,75 250,90 T550,80 T850,95 T1200,85 L1200,120 Z"></path>
+    <svg id="sabana-rumput-3" viewBox="0 0 1200 120" preserveAspectRatio="none" class="absolute bottom-0 inset-x-0 w-full h-16 text-[#1C261A]/35">
+      <path d="M0,96 Q100,76 250,90 T550,80 T850,95 T1200,84" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" />
     </svg>
   </div>
 
   <div class="relative z-10 w-full flex flex-col items-center">
-    <!-- Chapter Narrative Intro -->
-    <blockquote data-i18n="sabana.kutipan" class="text-center font-serif italic text-lg sm:text-xl text-[var(--teks)] max-w-xl mx-auto mb-8 font-light">{bab.kutipan}</blockquote>
+    <blockquote class="text-center font-serif italic text-xl sm:text-2xl text-[var(--teks)] max-w-xl mx-auto mb-8">
+      “{bab.kutipan}”
+    </blockquote>
 
-    <!-- Trail Elevation SVG Curve -->
-    <div class="w-full max-w-md mx-auto mb-10 flex items-center justify-between text-base font-mono text-[#1E2B1C]" aria-hidden="true">
+    <!-- Pattern Drafting Trail Stitch Line -->
+    <div class="w-full max-w-md mx-auto mb-8 px-4 py-2.5 bg-[#FAF5E8]/85 border border-[#1C261A]/35 rounded-sm flex items-center justify-between text-xs font-mono text-[#1C261A] uppercase tracking-wider" aria-hidden="true">
       <span class="font-semibold">Pos 2 Dewandaru</span>
       <svg class="flex-1 mx-4 h-4 overflow-visible" viewBox="0 0 100 10" preserveAspectRatio="none">
-        <path d="M 0 8 Q 50 -2 100 6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" />
+        <path d="M 0 8 Q 50 -2 100 6" fill="none" stroke="#B9312C" stroke-width="1.6" stroke-dasharray="5 3" />
       </svg>
       <span class="font-semibold">Sabana Atas</span>
     </div>
@@ -53,13 +53,12 @@ const bab = mediaData.find(b => b.id === "sabana")!;
     <!-- Interactive React Island Galeri -->
     <div class="w-full">
       <Galeri
-        client:visible
-        babId="sabana"
+        client:load
         slides={slides}
         tampil="keduanya"
         background="transparent"
-        ink="#1E2B1C"
-        string="#2D522A"
+        ink="#1C261A"
+        string="#B9312C"
         ariaLabel="Galeri Foto Sabana Gunung Andong"
       />
     </div>

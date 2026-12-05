@@ -3,8 +3,6 @@ import "../styles/global.css";
 import RelKetinggian from "../components/RelKetinggian.astro";
 import TitikBab from "../components/TitikBab.astro";
 import MusikToggle from "../components/MusikToggle.astro";
-import VantaCloudsGlobal from "../components/VantaCloudsGlobal.astro";
-import BahasaToggle from "../components/BahasaToggle.astro";
 
 interface Props {
   title?: string;
@@ -14,9 +12,9 @@ interface Props {
 }
 
 const {
-  title = "Andong, Berdua | Album Pendakian",
-  description = "Catatan dan foto pendakian Gunung Andong 1.726 mdpl lewat Basecamp Pendem.",
-  image = "/foto/pembuka-hero.jpg",
+  title = "Andong, Berdua — Pola Kenangan Pendakian 1.726 mdpl",
+  description = "Album digital kenangan pendakian Gunung Andong via Pendem (1.300–1.726 mdpl). Dirangkai seperti lembar pola kenangan, diiringi Mazzy Star — Fade Into You.",
+  image = "/foto/foto_puncak1.webp",
   noindex = false,
 } = Astro.props;
 ---
@@ -48,29 +46,28 @@ const {
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={image} />
   </head>
-  <body class="bg-transparent text-slate-900 antialiased selection:bg-amber-400 selection:text-stone-950 min-h-screen relative">
-    <!-- 3D Vanta Clouds Background (Global Deploy Look) -->
-    <VantaCloudsGlobal />
-
-    <div class="fixed top-4 right-4 sm:top-5 sm:right-5 z-50 flex items-center gap-2">
-      <BahasaToggle />
-      <MusikToggle />
-    </div>
-
-    <div class="fixed bottom-4 right-4 z-40">
-      <a id="mode-link" href="?ringan=1" class="h-11 inline-flex items-center justify-center rounded-full bg-stone-950/90 hover:bg-stone-950 border border-white/25 px-4 text-xs font-mono font-medium leading-none text-white shadow-xl backdrop-blur-md transition">Versi ringan</a>
-    </div>
-
+  <body class="bg-[#F4EBD6] text-[#1F1F1F] antialiased min-h-screen relative">
     <!-- Accessible Skip to Content -->
     <a
       href="#konten-utama"
-      data-ui="skipToMain"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-amber-400 focus:text-stone-900 focus:rounded-md focus:font-medium"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-[#B9312C] focus:text-[#FAF5E8] focus:rounded focus:font-semibold"
     >
       Lewati ke konten utama
     </a>
 
-    <!-- Global Floating Mountain Elements -->
+    <!-- Light Mode Toggle (Pattern Tissue Tag aligned with mobile elevation pill) -->
+    <div class="fixed bottom-4 right-4 z-40">
+      <a
+        id="mode-link"
+        href="?ringan=1"
+        class="h-11 inline-flex items-center justify-center rounded-md bg-[#FAF5E8] hover:bg-[#FFFDF8] border-[1.5px] border-[#1F1F1F] hover:border-dashed hover:border-[#B9312C] px-3.5 text-xs font-mono font-medium leading-none text-[#1F1F1F] hover:text-[#9E2521] shadow-[0_6px_18px_rgba(31,31,31,0.16)] transition"
+      >
+        Versi ringan
+      </a>
+    </div>
+
+    <!-- Global Pattern-World Floating Instruments -->
+    <MusikToggle />
     {Astro.url.pathname === "/" && <><RelKetinggian /><TitikBab /></>}
 
     <main id="konten-utama" class="relative z-10">
@@ -79,61 +76,6 @@ const {
 
     <script>
       import { isLightMode } from "../lib/gerak";
-      import { applyUiLang, getLang, UI, type Lang } from "../lib/i18n";
-
-      // I18n Logic
-      let currentLang: Lang = getLang();
-      let translations: Record<string, any> = {};
-
-      function syncModeLink() {
-        const calm = isLightMode();
-        const link = document.getElementById("mode-link") as HTMLAnchorElement | null;
-        if (link) {
-          link.href = calm ? "?ringan=0" : "?ringan=1";
-          link.textContent = calm ? UI[currentLang].normalMode : UI[currentLang].lightMode;
-        }
-      }
-
-      async function loadTranslations(lang: Lang) {
-        applyUiLang(lang);
-        syncModeLink();
-        try {
-          const res = await fetch(`/data/media.${lang}.json`);
-          const data = await res.json();
-          translations = data.reduce((acc: any, bab: any) => {
-            acc[bab.id] = bab;
-            return acc;
-          }, {});
-          updateUI();
-        } catch (e) {
-          console.error("Failed to load translations", e);
-        }
-      }
-
-      function updateUI() {
-        (window as any).__andongTranslations = translations;
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const parts = (el as HTMLElement).dataset.i18n?.split(".") || [];
-          let val: any = translations;
-          for (const part of parts) {
-            if (val == null) break;
-            val = Array.isArray(val) ? val[parseInt(part, 10)] : val[part];
-          }
-          if (typeof val === "string") el.textContent = val;
-        });
-
-        // Update items in galleries (handled by React)
-        document.dispatchEvent(new CustomEvent("lang-data-ready", { detail: { translations } }));
-      }
-
-      document.addEventListener("lang-change", (e: any) => {
-        currentLang = e.detail?.lang === "en" ? "en" : "id";
-        void loadTranslations(currentLang);
-      });
-
-      // Init
-      void loadTranslations(currentLang);
-
       const preference = matchMedia("(prefers-reduced-motion: reduce)");
       let dispose: (() => void) | undefined;
       let loading = false;
@@ -141,7 +83,8 @@ const {
         const calm = isLightMode();
         document.documentElement.dataset.ringan = String(calm);
         document.documentElement.dataset.motion = calm ? "calm" : "full";
-        syncModeLink();
+        const link = document.getElementById("mode-link") as HTMLAnchorElement | null;
+        if (link) { link.href = calm ? "?ringan=0" : "?ringan=1"; link.textContent = calm ? "Versi normal" : "Versi ringan"; }
         if (calm || dispose || loading || !document.getElementById("pembuka")) return;
         loading = true;
         try { const { initScroll } = await import("../lib/scroll"); if (!isLightMode()) dispose = initScroll(); }

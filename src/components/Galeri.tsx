@@ -3,10 +3,8 @@ import { motion } from "motion/react";
 import PolaroidLineCarousel, { type Slide } from "./ui/polaroid-line-carousel";
 import Lightbox from "./Lightbox";
 import { isLightMode } from "../lib/gerak";
-import { getLang, UI, type Lang } from "../lib/i18n";
 
 export type GaleriProps = {
-  babId?: string;
   slides: Slide[];
   tampil?: "carousel" | "grid" | "keduanya";
   background?: string;
@@ -15,48 +13,21 @@ export type GaleriProps = {
   ariaLabel?: string;
 };
 
-const INITIAL_GRID_COUNT = 6;
+const INITIAL_GRID_COUNT = 5;
 const MAX_CAROUSEL_COUNT = 20;
 
 export default function Galeri({
-  babId,
-  slides: initialSlides = [],
+  slides = [],
   tampil = "keduanya",
   background = "transparent",
   ink = "currentColor",
-  string = "#8a7f72",
+  string = "#B9312C",
   ariaLabel = "Galeri Kenangan",
 }: GaleriProps) {
-  const [slides, setSlides] = React.useState<Slide[]>(initialSlides);
-  const [lang, setLang] = React.useState<Lang>("id");
   const [lightboxOpen, setLightboxOpen] = React.useState(false);
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [animated, setAnimated] = React.useState(false);
   const [expanded, setExpanded] = React.useState(false);
-
-  React.useEffect(() => {
-    setLang(getLang());
-    const onLang = (e: Event) => setLang((e as CustomEvent).detail?.lang === "en" ? "en" : "id");
-    document.addEventListener("lang-change", onLang);
-    return () => document.removeEventListener("lang-change", onLang);
-  }, []);
-
-  React.useEffect(() => {
-    if (!babId) return;
-    const applyTranslations = (translations?: Record<string, { items?: Array<{ id: string; judul?: string; caption?: string; alt?: string }> }>) => {
-      const items = translations?.[babId]?.items;
-      if (!items) return;
-      const byId = new Map(items.map((item) => [item.id, item]));
-      setSlides(initialSlides.map((s) => {
-        const t = s.id ? byId.get(s.id) : undefined;
-        return t ? { ...s, title: t.judul || t.caption || s.title, caption: t.caption || s.caption, alt: t.alt || s.alt } : s;
-      }));
-    };
-    applyTranslations((window as unknown as { __andongTranslations?: Record<string, { items?: Array<{ id: string; judul?: string; caption?: string; alt?: string }> }> }).__andongTranslations);
-    const onReady = (e: Event) => applyTranslations((e as CustomEvent).detail?.translations);
-    document.addEventListener("lang-data-ready", onReady);
-    return () => document.removeEventListener("lang-data-ready", onReady);
-  }, [babId, initialSlides]);
 
   React.useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -68,7 +39,7 @@ export default function Galeri({
 
   React.useEffect(() => {
     document.dispatchEvent(new Event("galeri-ready"));
-  }, []);
+  }, [animated, expanded]);
 
   const handleOpen = (_: Slide, index: number) => {
     setActiveIndex(index);
@@ -93,8 +64,8 @@ export default function Galeri({
   };
 
   return (
-    <div className="w-full flex flex-col items-center gap-10 my-6">
-      {/* 1. Carousel Mode */}
+    <div className="w-full flex flex-col items-center gap-10 my-4">
+      {/* 1. Carousel Mode (Pinned Tissue Clothesline) */}
       {(tampil === "carousel" || tampil === "keduanya") && carouselSlides.length > 0 && (
         <div className="carousel-slot w-full relative flex flex-col items-center">
           {animated && (
@@ -108,91 +79,107 @@ export default function Galeri({
             />
           )}
           <p
-            className="mt-3 text-base font-mono tracking-wider opacity-100 text-center select-none"
+            className="mt-2 text-[11px] sm:text-xs font-mono uppercase tracking-[0.08em] sm:tracking-[0.12em] opacity-90 text-center select-none px-2"
             style={{ color: ink }}
           >
-            {UI[lang].galleryHint}
+            Geser benang · Ketuk foto untuk penuh
           </p>
         </div>
       )}
 
-      {/* 2. Asymmetric Grid Mode */}
+      {/* 2. Asymmetric Pattern-Plate Grid Mode (Portrait-safe aspect ratios) */}
       {slides.length > 0 && (
-        <div className="w-full max-w-6xl px-4 md:px-8 mt-4">
-          <div className="grid grid-cols-1 min-[600px]:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-start">
+        <div className="w-full max-w-6xl px-0.5 sm:px-4 md:px-6 mt-1">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 md:gap-7 items-start">
             {visibleGridSlides.map((s, idx) => {
+              const isMobileFeatured = idx === 0 && tampil === "keduanya";
+              const isDesktopFeatured = isMobileFeatured && visibleGridSlides.length !== 3;
               const isLandscape = s.jenis !== "video" && !!s.width && !!s.height && s.width > s.height;
               const aspectClass = isLandscape
                 ? "aspect-[4/3]"
-                : "aspect-[3/4] sm:aspect-[4/5]";
+                : isMobileFeatured
+                  ? "aspect-[4/5]"
+                  : "aspect-[3/4] sm:aspect-[4/5]";
               return (
-              <motion.button
-                initial={idx >= INITIAL_GRID_COUNT && animated ? { opacity: 0, scale: 0.9, y: 20 } : false}
-                animate={idx >= INITIAL_GRID_COUNT && animated ? { opacity: 1, scale: 1, y: 0 } : undefined}
-                whileHover={animated ? { y: -6, rotate: -1, scale: 1.02 } : undefined}
-                whileTap={animated ? { scale: 0.96 } : undefined}
-                transition={{ type: "spring", stiffness: 320, damping: 22 }}
-                type="button"
-                key={idx}
-                onClick={() => handleOpen(s, idx)}
-                data-gallery-card
-                className={`group cursor-pointer bg-[#fbfaf7] p-3 pb-4 rounded-sm shadow-[0_4px_16px_rgba(0,0,0,0.12)] hover:shadow-[0_12px_28px_rgba(0,0,0,0.22)] ${
-                  idx === 0 && tampil === "keduanya" ? "min-[600px]:col-span-2 lg:col-span-2" : ""
-                }`}
-              >
-                <div className={`relative ${aspectClass} overflow-hidden bg-stone-200 rounded-[1px]`}>
-                  {s.jenis === "video" && s.videoSrc ? (
-                    <>
-                      <video
-                        src={s.videoSrc}
-                        poster={s.image}
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        aria-label={s.alt || s.title || ""}
-                        onMouseEnter={(e) => {
-                          void e.currentTarget.play().catch(() => {});
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.pause();
-                          e.currentTarget.currentTime = 0;
-                        }}
-                        className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-                        style={{ objectPosition: s.fokus || "center" }}
-                      />
-                      <span className="pointer-events-none absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-stone-950/80 text-amber-200 font-mono text-xs flex items-center gap-1.5 shadow-md">
-                        ▶ Video
-                      </span>
-                    </>
-                  ) : (
-                    s.image && (
-                      <img
-                        src={s.image}
-                        srcSet={s.srcSet}
-                        sizes="(max-width: 599px) 90vw, (max-width: 1023px) 45vw, 600px"
-                        width={600}
-                        height={600}
-                        alt={s.alt || s.title || ""}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-                        style={{ objectPosition: s.fokus || "center" }}
-                      />
-                    )
+                <motion.button
+                  initial={idx >= INITIAL_GRID_COUNT && animated ? { opacity: 0, scale: 0.94, y: 18 } : false}
+                  animate={idx >= INITIAL_GRID_COUNT && animated ? { opacity: 1, scale: 1, y: 0 } : undefined}
+                  whileHover={animated ? { y: -5, rotate: -0.75, scale: 1.015 } : undefined}
+                  whileTap={animated ? { scale: 0.98 } : undefined}
+                  transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                  type="button"
+                  key={idx}
+                  onClick={() => handleOpen(s, idx)}
+                  data-gallery-card
+                  className={`group cursor-pointer text-left bg-[#FAF5E8] border-[1.5px] border-[#1F1F1F]/30 hover:border-dashed hover:border-[#B9312C] p-2 sm:p-3 pb-3 sm:pb-4 rounded-sm shadow-[0_4px_14px_rgba(31,31,31,0.1)] hover:shadow-[0_14px_28px_rgba(31,31,31,0.18)] transition-colors ${
+                    isMobileFeatured ? (isDesktopFeatured ? "col-span-2 lg:col-span-2" : "col-span-2 lg:col-span-1") : ""
+                  }`}
+                >
+                  <div className={`relative ${aspectClass} overflow-hidden bg-[#E7DEC9] rounded-[1px]`}>
+                    {/* Circled Pattern Piece Number */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-2.5 left-2.5 z-10 w-6 h-6 rounded-full bg-[#FAF5E8] border-[1.5px] border-[#1F1F1F] group-hover:border-[#B9312C] text-[#1F1F1F] group-hover:text-[#9E2521] font-mono text-[11px] font-semibold inline-flex items-center justify-center"
+                    >
+                      {idx + 1}
+                    </span>
+
+                    {s.jenis === "video" && s.videoSrc ? (
+                      <>
+                        <video
+                          src={s.videoSrc}
+                          poster={s.image}
+                          muted
+                          loop
+                          playsInline
+                          preload="metadata"
+                          aria-label={s.alt || s.title || ""}
+                          onMouseEnter={(e) => {
+                            void e.currentTarget.play().catch(() => {});
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.pause();
+                            e.currentTarget.currentTime = 0;
+                          }}
+                          className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                          style={{ objectPosition: s.fokus || "center" }}
+                        />
+                        <span className="pointer-events-none absolute top-2.5 right-2.5 px-2.5 py-1 rounded-sm bg-[#B9312C] text-[#FAF5E8] font-mono text-[11px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm">
+                          <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                            <path d="M2.5 1.5v9l7.5-4.5-7.5-4.5z" />
+                          </svg>
+                          Video
+                        </span>
+                      </>
+                    ) : (
+                      s.image && (
+                        <img
+                          src={s.image}
+                          srcSet={s.srcSet}
+                          sizes="(max-width: 599px) 90vw, (max-width: 1023px) 45vw, 600px"
+                          width={600}
+                          height={800}
+                          alt={s.alt || s.title || ""}
+                          loading={idx < INITIAL_GRID_COUNT ? "eager" : "lazy"}
+                          decoding={idx < INITIAL_GRID_COUNT ? "sync" : "async"}
+                          className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                          style={{ objectPosition: s.fokus || "center" }}
+                        />
+                      )
+                    )}
+                  </div>
+
+                  {s.title && (
+                    <p className="mt-2.5 sm:mt-3 text-center font-serif italic font-semibold text-sm sm:text-lg text-[#1F1F1F] group-hover:text-[#9E2521] tracking-wide transition-colors leading-snug">
+                      {s.title}
+                    </p>
                   )}
-                </div>
-                {s.title && (
-                  <p className="mt-3 text-center font-serif italic text-base text-stone-800 tracking-wide">
-                    {s.title}
-                  </p>
-                )}
-                {s.caption && (
-                  <p className="mt-1 text-center font-sans text-base text-stone-700 px-2">
-                    {s.caption}
-                  </p>
-                )}
-              </motion.button>
+                  {s.caption && (
+                    <p className="mt-1 text-center font-sans text-xs sm:text-sm md:text-base text-[#433D35] px-0.5 sm:px-1 leading-snug sm:leading-relaxed">
+                      {s.caption}
+                    </p>
+                  )}
+                </motion.button>
               );
             })}
           </div>
@@ -202,11 +189,11 @@ export default function Galeri({
               <button
                 type="button"
                 onClick={() => setExpanded((prev) => !prev)}
-                className="min-h-11 px-6 py-3 rounded-full bg-[#fbfaf7]/90 hover:bg-[#fbfaf7] text-stone-900 border border-stone-300 shadow-md hover:shadow-lg font-mono text-sm tracking-wide transition cursor-pointer"
+                className="btn-tissue-outline"
               >
                 {expanded
-                  ? UI[lang].galleryHide
-                  : `${UI[lang].galleryShowMorePrefix}${hiddenCount}${UI[lang].galleryShowMoreSuffix}`}
+                  ? "Sembunyikan sebagian pelat"
+                  : `Buka ${hiddenCount} pelat kenangan lainnya`}
               </button>
             </div>
           )}
@@ -218,7 +205,6 @@ export default function Galeri({
         isOpen={lightboxOpen}
         slides={slides}
         currentIndex={activeIndex}
-        lang={lang}
         onClose={handleClose}
         onIndexChange={setActiveIndex}
       />
