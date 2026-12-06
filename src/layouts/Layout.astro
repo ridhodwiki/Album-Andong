@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import AmplopIntro from "../components/AmplopIntro.astro";
 import RelKetinggian from "../components/RelKetinggian.astro";
 import TitikBab from "../components/TitikBab.astro";
 import MusikToggle from "../components/MusikToggle.astro";
@@ -75,6 +76,9 @@ const {
         ></div>
       </div>
     )}
+
+    <!-- Opening Envelope Curtain in root stacking context (above floating z-40/z-50 tags) -->
+    {Astro.url.pathname === "/" && <AmplopIntro />}
 
     <!-- Global Pattern-World Floating Instruments -->
     <MusikToggle />
