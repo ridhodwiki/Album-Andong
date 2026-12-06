@@ -21,19 +21,31 @@ const bab = mediaData.find(b => b.id === "sabana")!;
   tema="sabana"
   className="relative"
 >
-  <!-- 3-Layer Drafting Contour & Grass Hatch Lines (Print Engraving Technique, GSAP Parallax) -->
-  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-44 overflow-hidden z-0" aria-hidden="true">
-    <svg id="sabana-rumput-1" viewBox="0 0 1200 120" preserveAspectRatio="none" class="absolute bottom-0 inset-x-0 w-full h-24 text-[#3B5436]/30">
-      <path d="M0,80 Q150,42 300,70 T600,52 T900,74 T1200,58" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4" />
-      <path d="M0,120 L0,80 Q150,42 300,70 T600,52 T900,74 T1200,58 L1200,120 Z" fill="#B9C7B0" fill-opacity="0.35" />
-    </svg>
-    <svg id="sabana-rumput-2" viewBox="0 0 1200 120" preserveAspectRatio="none" class="absolute bottom-0 inset-x-0 w-full h-20 text-[#2E462B]/40">
-      <path d="M0,90 Q200,62 400,84 T800,66 T1200,80" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <path d="M0,120 L0,90 Q200,62 400,84 T800,66 T1200,80 L1200,120 Z" fill="#B9C7B0" fill-opacity="0.45" />
-    </svg>
-    <svg id="sabana-rumput-3" viewBox="0 0 1200 120" preserveAspectRatio="none" class="absolute bottom-0 inset-x-0 w-full h-16 text-[#1C261A]/35">
-      <path d="M0,96 Q100,76 250,90 T550,80 T850,95 T1200,84" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" />
-    </svg>
+  <!-- Full-Bleed Meadow Breeze Contours & 3-Layer Grass Hatch Lines -->
+  <div slot="bg" class="pointer-events-none absolute inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute inset-x-0 top-14 h-56 overflow-hidden">
+      <svg id="sabana-breeze-1" viewBox="0 0 1440 160" preserveAspectRatio="none" class="w-[112%] -ml-[6%] h-32 text-[#2D4429]/22">
+        <path d="M0,78 Q220,38 460,72 T960,54 T1440,80" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="8 6" />
+        <path d="M60,114 Q300,82 580,108 T1080,86 T1440,112" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 7" />
+      </svg>
+      <svg id="sabana-breeze-2" viewBox="0 0 1440 120" preserveAspectRatio="none" class="w-[112%] -ml-[6%] h-24 text-[#182216]/16 -mt-8">
+        <path d="M0,56 Q280,92 600,48 T1140,78 T1440,42" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="6 8" />
+      </svg>
+    </div>
+
+    <div class="absolute inset-x-0 bottom-0 h-44 overflow-hidden">
+      <svg id="sabana-rumput-1" viewBox="0 0 1200 120" preserveAspectRatio="none" class="absolute bottom-0 -inset-x-[4%] w-[108%] h-24 text-[#2D4429]/30">
+        <path d="M0,80 Q150,42 300,70 T600,52 T900,74 T1200,58" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4" />
+        <path d="M0,120 L0,80 Q150,42 300,70 T600,52 T900,74 T1200,58 L1200,120 Z" fill="#B9C7B0" fill-opacity="0.35" />
+      </svg>
+      <svg id="sabana-rumput-2" viewBox="0 0 1200 120" preserveAspectRatio="none" class="absolute bottom-0 -inset-x-[4%] w-[108%] h-20 text-[#2D4429]/40">
+        <path d="M0,90 Q200,62 400,84 T800,66 T1200,80" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M0,120 L0,90 Q200,62 400,84 T800,66 T1200,80 L1200,120 Z" fill="#B9C7B0" fill-opacity="0.45" />
+      </svg>
+      <svg id="sabana-rumput-3" viewBox="0 0 1200 120" preserveAspectRatio="none" class="absolute bottom-0 -inset-x-[4%] w-[108%] h-16 text-[#182216]/35">
+        <path d="M0,96 Q100,76 250,90 T550,80 T850,95 T1200,84" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" />
+      </svg>
+    </div>
   </div>
 
   <div class="relative z-10 w-full flex flex-col items-center">

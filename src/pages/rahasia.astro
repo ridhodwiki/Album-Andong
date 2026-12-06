@@ -33,15 +33,15 @@ import Layout from "../layouts/Layout.astro";
       <div class="pattern-seam-red w-full" aria-hidden="true"></div>
     </div>
 
-    <!-- Subtle Envelope Flap V-Fold Drafting Lines -->
+    <!-- Subtle Envelope Flap V-Fold Drafting Lines (Single Entrance Stitch Reveal, Static in Reduced Motion) -->
     <svg
       aria-hidden="true"
       viewBox="0 0 1200 700"
       preserveAspectRatio="none"
-      class="pointer-events-none absolute inset-0 w-full h-full z-0 text-[#F4EBD6]/14"
+      class="envelope-stitch-in pointer-events-none absolute inset-0 w-full h-full z-0 text-[#F4EBD6]/16"
     >
-      <polyline points="0,0 600,320 1200,0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 6" />
-      <line x1="600" y1="320" x2="600" y2="700" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
+      <path d="M 0 0 L 600 320 L 1200 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 6" />
+      <path d="M 600 320 L 600 700" fill="none" stroke="#F2D28A" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="5 7" />
     </svg>
 
     <!-- 1. Sealed Pattern Envelope Password Box -->

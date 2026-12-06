@@ -23,6 +23,21 @@ const checkpoints = [
   data-tema="pembuka"
   class="tissue-surface relative min-h-svh w-full flex flex-col justify-between px-4 sm:px-8 lg:px-14 pt-[4.5rem] pb-16 lg:pb-8 overflow-hidden bg-[#F4EBD6] text-[#1F1F1F]"
 >
+  <!-- Pattern Tissue Drafting Underlay (Corner Fold Marks & Grain Guide, calm scroll parallax) -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+    <svg
+      id="pembuka-draft-bg"
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="none"
+      class="w-full h-full text-[#1F1F1F]/[0.08]"
+    >
+      <path id="pembuka-fold-line" d="M 0 860 L 1440 120" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="10 8" />
+      <path d="M 48 90 L 48 820 M 1392 90 L 1392 820" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 9" />
+      <circle cx="48" cy="450" r="14" fill="none" stroke="currentColor" stroke-width="1" />
+      <circle cx="1392" cy="450" r="14" fill="none" stroke="currentColor" stroke-width="1" />
+    </svg>
+  </div>
+
   <!-- Top Pattern Sheet Drafting Rule (Clear of fixed audio tag; Grain Arrow + Place on Fold) -->
   <div class="relative z-10 w-full max-w-6xl mx-auto">
     <div class="border-t-2 border-[#1F1F1F] pt-2.5 pb-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -34,7 +49,7 @@ const checkpoints = [
       </div>
 
       <div class="hidden md:flex items-center gap-6 font-mono text-[11px] tracking-[0.12em] uppercase text-[#433D35]" aria-hidden="true">
-        <span class="inline-flex items-center gap-2">
+        <span id="pembuka-grain-mark" class="inline-flex items-center gap-2">
           <svg width="56" height="12" viewBox="0 0 56 12" fill="none">
             <path d="M5 6H51" stroke="currentColor" stroke-width="1.2" />
             <path d="M9 2.5L4 6L9 9.5" stroke="currentColor" stroke-width="1.2" />
@@ -50,7 +65,9 @@ const checkpoints = [
         </span>
       </div>
     </div>
-    <div class="pattern-seam-red w-full" aria-hidden="true"></div>
+    <svg id="pembuka-seam-svg" aria-hidden="true" class="block w-full h-[3px] overflow-visible" viewBox="0 0 1200 3" preserveAspectRatio="none">
+      <line id="pembuka-seam-path" x1="0" y1="1.5" x2="1200" y2="1.5" stroke="#B9312C" stroke-width="1.8" stroke-dasharray="7 5" />
+    </svg>
   </div>
 
   <!-- Main Envelope Front Grid -->

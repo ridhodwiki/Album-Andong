@@ -63,6 +63,8 @@ const showSubjudul = !!subjudul && subjudul.trim().toLowerCase() !== (elevasi ||
     <div class={`flex-1 border-t-[1.5px] border-dashed ${isAdaptive ? "border-current/40" : isDark ? "border-[#F4EBD6]/40" : "border-[#1F1F1F]/40"}`}></div>
   </div>
 
+  <slot name="bg" />
+
   <div class="relative z-10 max-w-6xl mx-auto flex flex-col items-center">
     <!-- Chapter Header (No kicker/eyebrow above heading; piece numeral & elevation sit inline) -->
     {(nama || subjudul) && (

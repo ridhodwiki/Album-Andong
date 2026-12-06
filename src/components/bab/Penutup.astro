@@ -17,7 +17,15 @@ const imgProps = cover ? responsiveImage(cover.berkas) : null;
   tema="penutup"
   className="flex flex-col justify-between"
 >
-  <div class="w-full max-w-3xl mx-auto text-center my-auto flex flex-col items-center p-6 sm:p-10 rounded-sm bg-[#161514] border-[1.5px] border-dashed border-[#F4EBD6]/40 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+  <!-- Sealed Envelope V-Fold Seam Underlay (Full-Bleed Scroll-Scrubbed Reveal Once, Silent After) -->
+  <div slot="bg" aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+    <svg id="penutup-flap-svg" viewBox="0 0 1200 760" preserveAspectRatio="none" class="w-full h-full text-[#F4EBD6]/16">
+      <path id="penutup-flap-path" d="M 0 0 L 600 340 L 1200 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 6" />
+      <path id="penutup-center-seam" d="M 600 340 L 600 760" fill="none" stroke="#F2D28A" stroke-opacity="0.3" stroke-width="1.2" stroke-dasharray="5 7" />
+    </svg>
+  </div>
+
+  <div class="relative z-10 w-full max-w-3xl mx-auto text-center my-auto flex flex-col items-center p-6 sm:p-10 rounded-sm bg-[#161514] border-[1.5px] border-dashed border-[#F4EBD6]/40 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
     <h3 class="penutup-stagger font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-semibold uppercase text-[#F4EBD6] tracking-tight mb-3">
       {bab.judul}
     </h3>

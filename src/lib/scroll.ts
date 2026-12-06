@@ -38,7 +38,11 @@ export function initScroll() {
       let tick: ((time: number) => void) | null = null;
 
       if (!isCalm) {
-        lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+        lenis = new Lenis({ duration: 1.1, smoothWheel: true, anchors: true });
+        if (location.hash) {
+          const hashTarget = document.querySelector(location.hash) as HTMLElement | null;
+          if (hashTarget) lenis.scrollTo(hashTarget, { immediate: true });
+        }
         tick = (time: number) => lenis?.raf(time * 1000);
         lenis.on("scroll", ScrollTrigger.update);
         gsap.ticker.add(tick);
@@ -80,10 +84,21 @@ export function initScroll() {
         }
 
         gsap.fromTo(
-          "#hero-bg",
-          { scale: 1.06, opacity: 0.2 },
-          { scale: 1, opacity: 0.35, duration: 1.4, ease: "power2.out" }
+          "#pembuka-seam-svg",
+          { clipPath: "inset(0 100% 0 0)" },
+          { clipPath: "inset(0 0% 0 0)", duration: 0.72, ease: "power3.out" }
         );
+
+        gsap.to("#pembuka-draft-bg", {
+          yPercent: 6,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#pembuka",
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.3,
+          },
+        });
 
         loop("#hero-scroll-dot", "#pembuka", {
           y: 8,
@@ -120,7 +135,7 @@ export function initScroll() {
         });
       }
 
-      // 2. Bab 01: Sabana (Parallax rumput 3 lapis)
+      // 2. Bab 01: Sabana (Parallax rumput 3 lapis + hembusan kontur angin offscreen-paused)
       if (!isCalm) {
         gsap.to("#sabana-rumput-1", {
           yPercent: -10,
@@ -152,12 +167,50 @@ export function initScroll() {
             scrub: 0.1,
           },
         });
+
+        loop("#sabana-breeze-1", "#sabana", {
+          xPercent: 3.5,
+          duration: 7.5,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+        loop("#sabana-breeze-2", "#sabana", {
+          xPercent: -3,
+          duration: 9,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+        loop("#sabana-rumput-1, #sabana-rumput-3", "#sabana", {
+          xPercent: 1.8,
+          skewX: 1.2,
+          duration: 6,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          stagger: 0.8,
+        });
       }
 
       if (!isCalm) {
         gsap.timeline({ scrollTrigger: { trigger: "#tanpa-dokumentasi", start: "top 75%", end: "center center", scrub: true } })
           .fromTo("#tanpa-dokumentasi", { backgroundColor: "#262522" }, { backgroundColor: "#1A1918" })
           .from(".tanpa-dok-line", { y: 18, stagger: 0.25 }, 0);
+        gsap.fromTo(
+          "#tanpa-topo-svg",
+          { clipPath: "inset(0 75% 0 0)" },
+          {
+            clipPath: "inset(0 0% 0 0)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#tanpa-dokumentasi",
+              start: "top 88%",
+              end: "center 40%",
+              scrub: true,
+            },
+          }
+        );
         document.querySelectorAll<SVGPathElement>("[data-trail]").forEach(path => {
           const length = path.getTotalLength();
           gsap.fromTo(path, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: path.closest("section")!, start: "top 85%", end: "center center", scrub: true } });
@@ -237,36 +290,54 @@ export function initScroll() {
             },
           });
         }
-      }
 
-      // 5. Bab 04: Langit Cerah (Sinar berputar loop, jeda saat offscreen)
-      const raysEl = document.getElementById("langit-sun-rays");
-      if (raysEl && !isCalm) {
-        const rayTween = gsap.to(raysEl, {
-          rotation: 360,
-          transformOrigin: "center center",
+        // Engraved cloud ribbons & ridge silhouette drift (paused offscreen)
+        loop("#puncak-cloud-1", "#puncak", {
+          xPercent: 4,
+          duration: 14,
           repeat: -1,
-          duration: 35,
-          ease: "none",
-          paused: true,
+          yoyo: true,
+          ease: "sine.inOut",
         });
-
-        loops.push(rayTween);
-        ScrollTrigger.create({
-          trigger: "#langit-cerah",
-          start: "top bottom",
-          end: "bottom top",
-          onToggle: (self) => {
-            if (self.isActive) visibleLoops.add(rayTween); else visibleLoops.delete(rayTween);
-            rayTween.paused(!self.isActive || document.hidden);
-          },
+        loop("#puncak-cloud-2", "#puncak", {
+          xPercent: -2.5,
+          duration: 16,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
         });
       }
 
+      // 5. Bab 04: Langit Cerah (Kompas matahari + cincin derajat berlawanan arah + busur angin)
       if (!isCalm) {
+        if (document.getElementById("langit-sun-rays")) {
+          loop("#langit-sun-rays", "#langit-cerah", {
+            rotation: 360,
+            transformOrigin: "center center",
+            repeat: -1,
+            duration: 38,
+            ease: "none",
+          });
+        }
+        if (document.getElementById("langit-compass-ring")) {
+          loop("#langit-compass-ring", "#langit-cerah", {
+            rotation: -360,
+            transformOrigin: "center center",
+            repeat: -1,
+            duration: 58,
+            ease: "none",
+          });
+        }
+        loop("#langit-wind-arcs", "#langit-cerah", {
+          xPercent: 3,
+          duration: 11,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
         loop("#langit-cerah [data-gallery-card] img", "#langit-cerah", { y: -5, yoyo: true, repeat: -1, duration: 3.5, ease: "sine.inOut", stagger: 0.3 });
       }
-      // 6. Bab 05: Sunrise (Dry-gouache Blush -> Apricot -> Butter dawn transition)
+      // 6. Bab 05: Sunrise (Dry-gouache Blush -> Apricot -> Butter + busur matahari terbit ikut scroll)
       const sunriseEl = document.getElementById("sunrise");
       if (sunriseEl) {
         const syncSunriseInk = () => {
@@ -295,10 +366,26 @@ export function initScroll() {
           syncSunriseInk();
 
           gsap.fromTo(
-            "#sunrise-silhouette",
-            { x: -20 },
+            "#sunrise-arcs",
+            { yPercent: 34, scale: 0.9, transformOrigin: "50% 100%" },
             {
-              x: 20,
+              yPercent: -4,
+              scale: 1.06,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "#sunrise",
+                start: "top bottom",
+                end: "bottom 75%",
+                scrub: true,
+              },
+            }
+          );
+
+          gsap.fromTo(
+            "#sunrise-silhouette",
+            { xPercent: -2 },
+            {
+              xPercent: 2,
               ease: "none",
               scrollTrigger: {
                 trigger: "#sunrise",
@@ -314,8 +401,23 @@ export function initScroll() {
         }
       }
 
-      // 7. Bab 06: Penutup (keep content visible by default)
+      // 7. Bab 06: Penutup (V-fold seam reveal sekali + stagger konten tetap terlihat)
       if (!isCalm) {
+        gsap.fromTo(
+          "#penutup-flap-svg",
+          { clipPath: "inset(0 0 65% 0)" },
+          {
+            clipPath: "inset(0 0 0% 0)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#penutup",
+              start: "top 85%",
+              end: "top 25%",
+              scrub: true,
+            },
+          }
+        );
+
         gsap.from(".penutup-stagger", {
           y: 18,
           stagger: 0.12,
@@ -338,7 +440,10 @@ export function initScroll() {
       }
 
       // Cleanup function saat matchMedia berganti atau di-revert
-      const refresh = () => ScrollTrigger.refresh();
+      const refresh = () => {
+        lenis?.resize();
+        ScrollTrigger.refresh();
+      };
       document.addEventListener("galeri-ready", refresh);
       return () => {
         if (tick) gsap.ticker.remove(tick);

@@ -122,7 +122,7 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     background-color: var(--tissue);
     color: var(--ink);
     font-family: var(--font-sans);
@@ -343,6 +343,31 @@
 .pl-sub { font-size: 1rem; color: var(--pl-ink); }
 .pl-btn { flex-shrink: 0; }
 
+@keyframes envelope-stitch-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+.envelope-stitch-in {
+  animation: envelope-stitch-reveal 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+html[data-ringan="true"] .envelope-stitch-in {
+  animation: none;
+  clip-path: none;
+}
+
+html[data-ringan="true"] [data-tema="sunrise"] {
+  background-color: #F2D28A;
+  --teks: #231926;
+  --teks-muted: #3A2738;
+  --sunrise-ink: #231926;
+}
+
 html[data-ringan="true"] *, html[data-ringan="true"] *::before, html[data-ringan="true"] *::after {
   animation: none !important;
   transition: none !important;
@@ -352,6 +377,13 @@ html[data-ringan="true"] { scroll-behavior: auto; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .data-muncul { opacity: 1 !important; transform: none !important; }
+  .envelope-stitch-in { clip-path: none !important; }
+  [data-tema="sunrise"] {
+    background-color: #F2D28A;
+    --teks: #231926;
+    --teks-muted: #3A2738;
+    --sunrise-ink: #231926;
+  }
 }
 
 /* Reserve the enhanced carousel before hydration; no-JS keeps the complete grid. */

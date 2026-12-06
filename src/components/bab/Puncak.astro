@@ -20,8 +20,20 @@ const bab = mediaData.find(b => b.id === "puncak")!;
   elevasi="1.726 mdpl"
   tema="puncak"
 >
+  <!-- Engraved High-Altitude Cloud Ribbons & Ridge Contours (Full-Bleed Flat SVG, Offscreen-Paused Drift) -->
+  <div slot="bg" aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+    <svg id="puncak-cloud-1" viewBox="0 0 1440 160" preserveAspectRatio="none" class="absolute top-12 -left-[6%] w-[112%] h-28 text-[#1E3E61]/22">
+      <path d="M 40 90 C 160 52, 290 52, 410 82 C 520 56, 650 64, 760 88 C 900 46, 1080 56, 1220 84 C 1300 66, 1380 70, 1440 86" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="9 5" />
+      <path d="M 0 118 C 200 94, 420 114, 660 96 C 900 78, 1140 108, 1440 92" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 7" />
+    </svg>
+    <svg id="puncak-cloud-2" viewBox="0 0 1440 180" preserveAspectRatio="none" class="absolute bottom-0 -left-[6%] w-[112%] h-36 text-[#13202E]/22">
+      <path d="M 0 112 L 240 62 L 480 96 L 740 34 L 1020 88 L 1260 54 L 1440 98" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="7 5" />
+      <path d="M 0 180 L 0 112 L 240 62 L 480 96 L 740 34 L 1020 88 L 1260 54 L 1440 98 L 1440 180 Z" fill="#1E3E61" fill-opacity="0.08" />
+    </svg>
+  </div>
+
   <!-- Ruled Trail Station Strip -->
-  <div class="w-full max-w-4xl mx-auto text-center mb-10">
+  <div class="relative z-10 w-full max-w-4xl mx-auto text-center mb-10">
     <blockquote class="font-serif italic text-xl sm:text-2xl text-[var(--teks)] max-w-xl mx-auto mb-8">
       “{bab.kutipan}”
     </blockquote>
