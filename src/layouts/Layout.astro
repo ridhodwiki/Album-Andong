@@ -66,6 +66,17 @@ const {
       </a>
     </div>
 
+    <!-- Top Red Stitched Scroll Progress Bar (GPU scaleX, hidden in calm/reduced mode) -->
+    {Astro.url.pathname === "/" && (
+      <div aria-hidden="true" class="fixed top-0 inset-x-0 z-50 h-[3px] pointer-events-none">
+        <div
+          id="scroll-stitch-bar"
+          class="h-full w-full bg-[#B9312C] origin-left will-change-transform"
+          style="transform: scaleX(0);"
+        ></div>
+      </div>
+    )}
+
     <!-- Global Pattern-World Floating Instruments -->
     <MusikToggle />
     {Astro.url.pathname === "/" && <><RelKetinggian /><TitikBab /></>}

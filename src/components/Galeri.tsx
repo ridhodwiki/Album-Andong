@@ -111,6 +111,8 @@ export default function Galeri({
                   key={idx}
                   onClick={() => handleOpen(s, idx)}
                   data-gallery-card
+                  data-col={idx % 3}
+                  data-featured={isDesktopFeatured ? "true" : "false"}
                   className={`group cursor-pointer text-left bg-[#FAF5E8] border-[1.5px] border-[#1F1F1F]/30 hover:border-dashed hover:border-[#B9312C] p-2 sm:p-3 pb-3 sm:pb-4 rounded-sm shadow-[0_4px_14px_rgba(31,31,31,0.1)] hover:shadow-[0_14px_28px_rgba(31,31,31,0.18)] transition-colors ${
                     isMobileFeatured ? (isDesktopFeatured ? "col-span-2 lg:col-span-2" : "col-span-2 lg:col-span-1") : ""
                   }`}

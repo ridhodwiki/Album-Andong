@@ -36,18 +36,19 @@ const showSubjudul = !!subjudul && subjudul.trim().toLowerCase() !== (elevasi ||
     aria-hidden="true"
     class="absolute top-0 inset-x-0 flex items-center gap-2.5 px-4 sm:px-10 pt-2.5 pointer-events-none z-10"
   >
-    <!-- Authored Dressmaker Scissors SVG -->
-    <svg width="18" height="14" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.35" class="shrink-0 opacity-80">
+    <!-- Authored Dressmaker Scissors SVG (scroll-linked glide) -->
+    <svg data-seam-scissors width="18" height="14" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.35" class="shrink-0 opacity-80">
       <circle cx="4.5" cy="4.2" r="2.6" />
       <circle cx="4.5" cy="11.8" r="2.6" />
       <path d="M6.8 5.4L18.5 11.2M6.8 10.6L18.5 4.8" stroke-linecap="round" />
     </svg>
-    <div class={`flex-1 border-t-[1.5px] border-dashed ${isAdaptive ? "border-current/40" : isDark ? "border-[#F4EBD6]/40" : "border-[#1F1F1F]/40"}`}></div>
+    <div data-seam-line class={`flex-1 border-t-[1.5px] border-dashed ${isAdaptive ? "border-current/40" : isDark ? "border-[#F4EBD6]/40" : "border-[#1F1F1F]/40"}`}></div>
     <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" class="shrink-0 opacity-75">
       <polygon points="5,1 9,5 5,9 1,5" />
     </svg>
     {nomor && (
       <span
+        data-seam-stamp
         class={`px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] rounded-[2px] shrink-0 ${
           isDark
             ? "bg-[#F4EBD6] text-[#1A1918]"
@@ -60,7 +61,7 @@ const showSubjudul = !!subjudul && subjudul.trim().toLowerCase() !== (elevasi ||
     <svg width="12" height="9" viewBox="0 0 12 9" fill="currentColor" class="shrink-0 opacity-75">
       <polygon points="6,8 1,1 11,1" />
     </svg>
-    <div class={`flex-1 border-t-[1.5px] border-dashed ${isAdaptive ? "border-current/40" : isDark ? "border-[#F4EBD6]/40" : "border-[#1F1F1F]/40"}`}></div>
+    <div data-seam-line class={`flex-1 border-t-[1.5px] border-dashed ${isAdaptive ? "border-current/40" : isDark ? "border-[#F4EBD6]/40" : "border-[#1F1F1F]/40"}`}></div>
   </div>
 
   <slot name="bg" />
@@ -68,7 +69,7 @@ const showSubjudul = !!subjudul && subjudul.trim().toLowerCase() !== (elevasi ||
   <div class="relative z-10 max-w-6xl mx-auto flex flex-col items-center">
     <!-- Chapter Header (No kicker/eyebrow above heading; piece numeral & elevation sit inline) -->
     {(nama || subjudul) && (
-      <header class="w-full max-w-4xl mx-auto mb-9 md:mb-12 data-muncul">
+      <header data-chapter-header class="w-full max-w-4xl mx-auto mb-9 md:mb-12">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b-[1.5px] border-current/35">
           <div class="flex items-center gap-3.5">
             {pieceNum && (
