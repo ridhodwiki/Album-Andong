@@ -13,13 +13,30 @@ const bab = mediaData.find(b => b.id === "tanpa-dokumentasi")!;
   tema="gelap"
   className="flex flex-col justify-center"
 >
-  <!-- Carbon Tracing Paper Diagonal Topographic Contour Lines (Full-Bleed Scroll-Scrubbed Reveal) -->
+  <!-- Carbon Tracing Paper Diagonal Topographic Contours & Calm Pre-Dawn Stars -->
   <div slot="bg" aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-0">
     <svg id="tanpa-topo-svg" viewBox="0 0 1440 760" preserveAspectRatio="none" class="w-full h-full text-[#F4EBD6]/16">
       <path data-topo-contour d="M -40 690 C 260 610, 560 440, 880 300 S 1260 110, 1480 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="8 6" />
       <path data-topo-contour d="M -40 570 C 280 490, 540 350, 840 220 S 1220 75, 1480 -10" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="5 7" />
       <path data-topo-contour d="M 140 780 C 460 660, 740 510, 1040 380 S 1320 220, 1480 150" fill="none" stroke="#F2D28A" stroke-opacity="0.28" stroke-width="1.3" stroke-dasharray="10 6" />
       <path data-topo-contour d="M 340 790 C 660 680, 920 560, 1180 450 S 1370 330, 1480 265" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 8" />
+    </svg>
+    <!-- Pre-Dawn Paper Cross Stars (slow 5-8s twinkle, WCAG 2.3.1 compliant) -->
+    <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full">
+      <g class="bg-ambient bg-star-twinkle" style="--bg-dur: 5.8s; --bg-delay: 0s;" stroke="#F2D28A" stroke-width="1.3" stroke-linecap="round">
+        <line x1="120" y1="114" x2="120" y2="126" /><line x1="114" y1="120" x2="126" y2="120" />
+      </g>
+      <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 6.6s; --bg-delay: 1.4s;" cx="260" cy="210" r="1.8" fill="#F4EBD6" />
+      <g class="bg-ambient bg-star-twinkle" style="--bg-dur: 7.2s; --bg-delay: 2.3s;" stroke="#F4EBD6" stroke-width="1.2" stroke-linecap="round">
+        <line x1="1040" y1="145" x2="1040" y2="155" /><line x1="1035" y1="150" x2="1045" y2="150" />
+      </g>
+      <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 5.4s; --bg-delay: 0.8s;" cx="930" cy="96" r="2" fill="#F2D28A" />
+      <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 6.9s; --bg-delay: 3.1s;" cx="150" cy="540" r="1.9" fill="#F2D28A" />
+      <g class="bg-ambient bg-star-twinkle" style="--bg-dur: 6.2s; --bg-delay: 1.9s;" stroke="#F2D28A" stroke-width="1.2" stroke-linecap="round">
+        <line x1="1080" y1="515" x2="1080" y2="525" /><line x1="1075" y1="520" x2="1085" y2="520" />
+      </g>
+      <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 7.8s; --bg-delay: 2.7s;" cx="340" cy="620" r="1.7" fill="#F4EBD6" />
+      <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 6.1s; --bg-delay: 0.4s;" cx="870" cy="600" r="1.8" fill="#F4EBD6" />
     </svg>
   </div>
 

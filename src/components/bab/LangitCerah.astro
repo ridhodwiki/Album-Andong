@@ -21,8 +21,19 @@ const bab = mediaData.find(b => b.id === "langit-cerah")!;
   tema="langit"
   className="relative"
 >
-  <!-- Drafting Sun-Compass & Counter-Rotating Degree Ring + Wind Arcs (Full-Bleed Flat Line Engraving) -->
+  <!-- Crisp Alpine Bright Sky: Sun-Compass, Matte Sunbeams, Drifting Cumulus/Cirrus Clouds & Horizon Ridge -->
   <div slot="bg" class="pointer-events-none absolute inset-0 overflow-hidden z-0" aria-hidden="true">
+    <!-- Matte Diagonal Morning Light Bands (No Blur, Gentle Breathe) -->
+    <svg
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="none"
+      class="bg-ambient bg-ray-breathe absolute top-0 right-0 w-full h-[38rem] text-[#FAF5E8]"
+      style="--bg-dur: 10s;"
+    >
+      <polygon points="1440,0 1180,0 640,900 940,900" fill="currentColor" fill-opacity="0.22" />
+      <polygon points="1440,140 1440,360 980,900 1240,900" fill="currentColor" fill-opacity="0.16" />
+    </svg>
+
     <svg
       id="langit-compass-ring"
       viewBox="0 0 240 240"
@@ -52,15 +63,61 @@ const bab = mediaData.find(b => b.id === "langit-cerah")!;
         <line x1="68" y1="132" x2="35" y2="165" />
       </g>
     </svg>
+
+    <!-- Fair-Weather Cumulus Cluster 1 (Upper-Left Sky) -->
     <svg
-      id="langit-wind-arcs"
-      viewBox="0 0 1440 140"
-      preserveAspectRatio="none"
-      class="absolute bottom-2 -left-[5%] w-[110%] h-24 text-[#1C4266]/20 pointer-events-none"
+      viewBox="0 0 420 130"
+      class="bg-ambient bg-cloud-right absolute top-[10%] left-[2%] w-64 sm:w-96 h-auto text-[#1C4266]/18"
+      style="--bg-dur: 36s;"
     >
-      <path d="M 0 90 Q 360 36 720 82 T 1440 62" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="7 6" />
-      <path d="M 0 118 Q 420 76 840 108 T 1440 94" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 7" />
+      <path d="M24,104 C12,104 6,92 14,82 C20,74 34,74 44,78 C52,52 84,42 112,56 C130,30 176,26 204,52 C226,42 258,52 268,76 C284,74 300,84 298,98 C296,104 288,104 278,104 Z" fill="#FAF5E8" fill-opacity="0.72" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 4" />
+      <path d="M294,68 C304,52 332,48 348,60 C364,52 388,60 392,76 C400,78 402,88 392,90 L292,90 C284,88 286,74 294,68 Z" fill="#FAF5E8" fill-opacity="0.54" />
     </svg>
+
+    <!-- Fair-Weather Cumulus & Cirrus Cluster 2 (Mid-Right Behind Gallery) -->
+    <svg
+      viewBox="0 0 460 130"
+      class="bg-ambient bg-cloud-left absolute top-[41%] right-[1%] w-72 sm:w-[27rem] h-auto text-[#1C4266]/18"
+      style="--bg-dur: 46s;"
+    >
+      <path d="M36,96 C24,96 22,82 32,74 C44,64 62,68 72,72 C84,46 122,40 148,58 C174,34 224,36 248,64 C272,56 300,66 306,86 C318,86 322,96 310,96 Z" fill="#FAF5E8" fill-opacity="0.66" stroke="currentColor" stroke-width="1.2" stroke-dasharray="7 5" />
+      <path d="M180,114 Q280,100 440,112" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="10 7" />
+    </svg>
+
+    <!-- Fair-Weather Cirrus Ribbon 3 (Lower-Mid Sky) -->
+    <svg
+      viewBox="0 0 420 110"
+      class="bg-ambient bg-cloud-right absolute top-[69%] left-[4%] w-64 sm:w-96 h-auto text-[#1C4266]/18"
+      style="--bg-dur: 52s;"
+    >
+      <path d="M22,82 C16,74 26,64 40,66 C56,48 92,46 112,62 C132,48 168,52 184,70 C198,68 210,76 204,84 Z" fill="#FAF5E8" fill-opacity="0.58" stroke="currentColor" stroke-width="1.1" stroke-dasharray="5 5" />
+      <path d="M210,56 Q300,44 404,58" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="8 6" />
+    </svg>
+
+    <!-- Bottom Horizon: Telomoyo – Merbabu – Merapi Silhouette, Valley Mist & Wind Arcs -->
+    <div class="absolute inset-x-0 bottom-0 h-44 overflow-hidden">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="absolute bottom-0 inset-x-0 w-full h-32 text-[#1C4266]/20">
+        <path d="M0,132 L180,96 L340,118 L580,52 L820,106 L1080,68 L1280,104 L1440,86 L1440,160 L0,160 Z" fill="#1C4266" fill-opacity="0.1" />
+        <path d="M0,132 L180,96 L340,118 L580,52 L820,106 L1080,68 L1280,104 L1440,86" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="7 5" />
+      </svg>
+      <svg
+        viewBox="0 0 1440 110"
+        preserveAspectRatio="none"
+        class="bg-ambient bg-cloud-left absolute bottom-0 -left-[8%] w-[116%] h-20 text-[#1C4266]/16"
+        style="--bg-dur: 34s;"
+      >
+        <path d="M0,68 C160,34 320,42 480,64 C640,36 820,40 980,64 C1140,38 1300,44 1440,66 L1440,110 L0,110 Z" fill="#FAF5E8" fill-opacity="0.56" />
+      </svg>
+      <svg
+        id="langit-wind-arcs"
+        viewBox="0 0 1440 140"
+        preserveAspectRatio="none"
+        class="absolute bottom-6 -left-[5%] w-[110%] h-24 text-[#1C4266]/22 pointer-events-none"
+      >
+        <path d="M 0 90 Q 360 36 720 82 T 1440 62" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="7 6" />
+        <path d="M 0 118 Q 420 76 840 108 T 1440 94" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 7" />
+      </svg>
+    </div>
   </div>
 
   <div class="relative z-10 w-full flex flex-col items-center">

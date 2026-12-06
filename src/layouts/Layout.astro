@@ -140,6 +140,35 @@ const {
       window.addEventListener("pagehide", () => { dispose?.(); dispose = undefined; });
       window.addEventListener("pageshow", () => { void update(); });
       void update();
+
+      // Auto-pause offscreen & hidden-tab CSS background animations (conserves battery/GPU)
+      const syncTabHidden = () => {
+        document.documentElement.dataset.tabHidden = String(document.hidden);
+      };
+      document.addEventListener("visibilitychange", syncTabHidden);
+      syncTabHidden();
+
+      const deferredSections = Array.from(document.querySelectorAll<HTMLElement>("section.bab-deferred"));
+      if (deferredSections.length > 0) {
+        const supportsCV = "contentVisibility" in document.documentElement.style;
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              (entry.target as HTMLElement).dataset.bgPaused = String(!entry.isIntersecting);
+            }
+          },
+          { rootMargin: "200px 0px" }
+        );
+        deferredSections.forEach((sec) => {
+          sec.dataset.bgPaused = "true";
+          io.observe(sec);
+          if (supportsCV) {
+            sec.addEventListener("contentvisibilityautostatechange", ((e: Event & { skipped?: boolean }) => {
+              if (e.skipped) sec.dataset.bgPaused = "true";
+            }) as EventListener);
+          }
+        });
+      }
     </script>
   </body>
 </html>

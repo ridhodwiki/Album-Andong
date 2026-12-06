@@ -21,34 +21,108 @@ const bab = mediaData.find(b => b.id === "sunrise")!;
   tema="sunrise"
   className="relative"
 >
-  <!-- GPU-Composited Dry-Gouache Dawn Crossfade + Rising Sun Arcs & Ridge Silhouette -->
+  <!-- GPU-Composited Dry-Gouache Dawn Crossfade + Rising Sunburst, Dawn Cloud Sea, Mountain Ridges & Fading Village Lights -->
   <div slot="bg" aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-0">
-    <!-- Pure opacity GPU wash layers (eliminates backgroundColor repaint & style thrashing) -->
+    <!-- Pure opacity GPU wash layers (Blush #E7B4B6 -> Apricot #F0C69A -> Butter #F2D28A, 0 repaint) -->
     <div id="sunrise-wash-apricot" class="absolute inset-0 bg-[#F0C69A] will-change-[opacity]" style="opacity: 0;"></div>
     <div id="sunrise-wash-butter" class="absolute inset-0 bg-[#F2D28A] will-change-[opacity]" style="opacity: 0;"></div>
 
-    <div class="absolute inset-x-0 bottom-0 h-72 overflow-hidden">
+    <!-- Zone 1: Upper Dawn Cloud Wisps -->
+    <svg
+      viewBox="0 0 1440 180"
+      preserveAspectRatio="none"
+      class="bg-ambient bg-cloud-right absolute top-[8%] -left-[8%] w-[116%] h-32 sm:h-40 text-[#8E1E1B]/20"
+      style="--bg-dur: 36s;"
+    >
+      <path d="M0,118 C150,74 310,80 460,108 C610,64 790,68 950,106 C1110,72 1280,78 1440,112 L1440,180 L0,180 Z" fill="#FAF5E8" fill-opacity="0.34" />
+      <path d="M0,118 C150,74 310,80 460,108 C610,64 790,68 950,106 C1110,72 1280,78 1440,112" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="8 6" />
+    </svg>
+
+    <!-- Zone 2: Mid Dawn Cloud Ribbon Behind Gallery -->
+    <svg
+      viewBox="0 0 1440 180"
+      preserveAspectRatio="none"
+      class="bg-ambient bg-cloud-left absolute top-[38%] -left-[8%] w-[116%] h-36 sm:h-44 text-[#8E1E1B]/18"
+      style="--bg-dur: 44s;"
+    >
+      <path d="M0,124 C170,78 340,86 500,116 C660,74 840,80 1010,114 C1170,82 1320,88 1440,116 L1440,180 L0,180 Z" fill="#F2D28A" fill-opacity="0.34" />
+      <path d="M60,148 C240,112 420,118 620,142 C820,108 1020,114 1220,140 C1320,124 1390,128 1440,138 L1440,180 L0,180 Z" fill="#FAF5E8" fill-opacity="0.3" />
+    </svg>
+
+    <!-- Zone 3: Full Rising Sunrise Horizon (Sun Disk, Slow-Rotating Sunburst, Dawn Cloud Pillows, Dual Ridges & Village Lights) -->
+    <div class="absolute inset-x-0 bottom-0 h-[28rem] sm:h-[34rem] overflow-hidden">
       <svg
         id="sunrise-sun-group"
-        viewBox="0 0 1200 260"
+        viewBox="0 0 1200 440"
         preserveAspectRatio="xMidYMax slice"
-        class="absolute bottom-0 inset-x-0 w-full h-64 text-[#231926]/30 will-change-transform"
+        class="absolute bottom-0 inset-x-0 w-full h-[26rem] sm:h-[32rem] text-[#231926]/30 will-change-transform"
       >
+        <!-- Slow-Rotating Radial Dawn Sunburst Rays (90s ambient CSS rotate, independent of GSAP scroll rise) -->
+        <g class="bg-ambient sunrise-sunburst" style="transform-origin: 600px 380px;">
+          <polygon points="600,380 568,18 632,18" fill="#FAF5E8" fill-opacity="0.24" />
+          <polygon points="600,380 760,54 816,86" fill="#FAF5E8" fill-opacity="0.2" />
+          <polygon points="600,380 912,162 946,216" fill="#FAF5E8" fill-opacity="0.22" />
+          <polygon points="600,380 980,318 984,380" fill="#FAF5E8" fill-opacity="0.18" />
+          <polygon points="600,380 440,54 384,86" fill="#FAF5E8" fill-opacity="0.2" />
+          <polygon points="600,380 288,162 254,216" fill="#FAF5E8" fill-opacity="0.22" />
+          <polygon points="600,380 220,318 216,380" fill="#FAF5E8" fill-opacity="0.18" />
+          <g stroke="#8E1E1B" stroke-opacity="0.26" stroke-width="1.2" stroke-dasharray="6 7">
+            <line x1="600" y1="380" x2="600" y2="24" />
+            <line x1="600" y1="380" x2="788" y2="70" />
+            <line x1="600" y1="380" x2="928" y2="190" />
+            <line x1="600" y1="380" x2="972" y2="348" />
+            <line x1="600" y1="380" x2="412" y2="70" />
+            <line x1="600" y1="380" x2="272" y2="190" />
+            <line x1="600" y1="380" x2="228" y2="348" />
+          </g>
+        </g>
+
+        <!-- Gouache Sun Halo Rings & Rising Sun Disk -->
         <g id="sunrise-arcs">
-          <circle cx="600" cy="240" r="215" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 8" />
-          <circle cx="600" cy="240" r="168" fill="#F2D28A" fill-opacity="0.48" stroke="currentColor" stroke-width="1.3" stroke-dasharray="7 4" />
-          <circle cx="600" cy="240" r="122" fill="#FAF5E8" fill-opacity="0.34" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 5" />
-          <line x1="220" y1="226" x2="980" y2="226" stroke="currentColor" stroke-width="1" stroke-dasharray="8 6" />
+          <circle cx="600" cy="380" r="248" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="4 8" />
+          <circle cx="600" cy="380" r="184" fill="#F2D28A" fill-opacity="0.48" stroke="#8E1E1B" stroke-opacity="0.32" stroke-width="1.3" stroke-dasharray="7 4" />
+          <circle cx="600" cy="380" r="126" fill="#FAF5E8" fill-opacity="0.58" stroke="#8E1E1B" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="3 5" />
+          <circle cx="600" cy="380" r="76" fill="#FAF5E8" fill-opacity="0.88" />
+          <line x1="160" y1="370" x2="1040" y2="370" stroke="currentColor" stroke-width="1.1" stroke-dasharray="8 6" />
         </g>
       </svg>
+
+      <!-- Horizon Dawn Cloud Pillows Parting Gently Around the Sun -->
+      <svg
+        viewBox="0 0 1440 160"
+        preserveAspectRatio="none"
+        class="bg-ambient bg-cloud-right absolute bottom-10 -left-[8%] w-[116%] h-32 text-[#8E1E1B]/20"
+        style="--bg-dur: 30s;"
+      >
+        <path d="M0,96 C110,54 240,56 350,86 C450,58 540,74 620,104 C720,116 780,104 860,82 C980,48 1120,54 1240,86 C1330,66 1390,72 1440,92 L1440,160 L0,160 Z" fill="#FAF5E8" fill-opacity="0.58" />
+        <path d="M0,96 C110,54 240,56 350,86 C450,58 540,74 620,104 C720,116 780,104 860,82 C980,48 1120,54 1240,86 C1330,66 1390,72 1440,92" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 5" />
+      </svg>
+
+      <!-- Dual Mountain Ridge Silhouette & Fading Valley Village Lights -->
       <svg
         id="sunrise-silhouette"
-        viewBox="0 0 1200 160"
+        viewBox="0 0 1200 180"
         preserveAspectRatio="none"
-        class="absolute bottom-0 -inset-x-[3%] w-[106%] h-24 sm:h-32 text-[#231926]/38"
+        class="absolute bottom-0 -inset-x-[3%] w-[106%] h-32 sm:h-40 text-[#231926]/42"
       >
-        <path d="M0,110 Q180,65 360,95 T760,70 T1200,105" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4" />
-        <path d="M0,160 L0,110 Q180,65 360,95 T760,70 T1200,105 L1200,160 Z" fill="currentColor" fill-opacity="0.22" />
+        <!-- Far Mountain Ridge -->
+        <path d="M0,108 L190,62 L390,94 L620,76 L860,48 L1060,88 L1200,72 L1200,180 L0,180 Z" fill="currentColor" fill-opacity="0.16" />
+        <!-- Near Ridge Silhouette -->
+        <path d="M0,124 Q180,80 360,110 T760,86 T1200,118" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4" />
+        <path d="M0,180 L0,124 Q180,80 360,110 T760,86 T1200,118 L1200,180 Z" fill="currentColor" fill-opacity="0.28" />
+
+        <!-- Subtle Valley Village Lights (twinkle slowly & dim on scroll via view-timeline) -->
+        <g class="sunrise-village-lights">
+          <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 5.5s; --bg-delay: 0s;" cx="145" cy="146" r="2.2" fill="#FAF5E8" />
+          <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 6.8s; --bg-delay: 1.2s;" cx="215" cy="154" r="1.8" fill="#F2D28A" />
+          <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 5.2s; --bg-delay: 2.1s;" cx="310" cy="142" r="2.4" fill="#FAF5E8" />
+          <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 7.4s; --bg-delay: 0.6s;" cx="425" cy="156" r="2" fill="#F2D28A" />
+          <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 6.1s; --bg-delay: 1.8s;" cx="545" cy="148" r="2.1" fill="#FAF5E8" />
+          <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 5.8s; --bg-delay: 2.9s;" cx="695" cy="152" r="2.3" fill="#F2D28A" />
+          <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 7.1s; --bg-delay: 0.9s;" cx="820" cy="138" r="2.1" fill="#FAF5E8" />
+          <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 6.4s; --bg-delay: 2.4s;" cx="945" cy="150" r="2.2" fill="#F2D28A" />
+          <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 5.6s; --bg-delay: 1.5s;" cx="1070" cy="144" r="1.9" fill="#FAF5E8" />
+        </g>
       </svg>
     </div>
   </div>

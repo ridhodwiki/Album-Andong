@@ -418,21 +418,6 @@ export function initScroll() {
             },
           });
         }
-
-        loop("#puncak-cloud-1", "#puncak", {
-          xPercent: 4,
-          duration: 14,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-        loop("#puncak-cloud-2", "#puncak", {
-          xPercent: -2.5,
-          duration: 16,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
       }
 
       // 5. Bab 04: Langit Cerah (Counter-rotating compass + wind arcs; no heavy img bobbing loop)

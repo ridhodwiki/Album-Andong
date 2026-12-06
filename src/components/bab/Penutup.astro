@@ -17,11 +17,23 @@ const imgProps = cover ? responsiveImage(cover.berkas) : null;
   tema="penutup"
   className="flex flex-col justify-between"
 >
-  <!-- Sealed Envelope V-Fold Seam Underlay (Full-Bleed Scroll-Scrubbed Reveal Once, Silent After) -->
+  <!-- Sealed Envelope V-Fold Seam Underlay & Calm Twilight Paper Stars -->
   <div slot="bg" aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-0">
     <svg id="penutup-flap-svg" viewBox="0 0 1200 760" preserveAspectRatio="none" class="w-full h-full text-[#F4EBD6]/16">
       <path id="penutup-flap-path" d="M 0 0 L 600 340 L 1200 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 6" />
       <path id="penutup-center-seam" d="M 600 340 L 600 760" fill="none" stroke="#F2D28A" stroke-opacity="0.3" stroke-width="1.2" stroke-dasharray="5 7" />
+    </svg>
+    <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full">
+      <g class="bg-ambient bg-star-twinkle" style="--bg-dur: 6.2s; --bg-delay: 0s;" stroke="#F2D28A" stroke-width="1.3" stroke-linecap="round">
+        <line x1="115" y1="134" x2="115" y2="146" /><line x1="109" y1="140" x2="121" y2="140" />
+      </g>
+      <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 7.4s; --bg-delay: 1.5s;" cx="205" cy="310" r="1.9" fill="#F4EBD6" />
+      <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 5.8s; --bg-delay: 2.6s;" cx="125" cy="560" r="2" fill="#F2D28A" />
+      <g class="bg-ambient bg-star-twinkle" style="--bg-dur: 6.9s; --bg-delay: 0.8s;" stroke="#F2D28A" stroke-width="1.3" stroke-linecap="round">
+        <line x1="1085" y1="164" x2="1085" y2="176" /><line x1="1079" y1="170" x2="1091" y2="170" />
+      </g>
+      <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 6.1s; --bg-delay: 2.1s;" cx="1015" cy="370" r="1.8" fill="#F4EBD6" />
+      <circle class="bg-ambient bg-star-twinkle" style="--bg-dur: 7.8s; --bg-delay: 1.1s;" cx="1080" cy="590" r="2" fill="#F2D28A" />
     </svg>
   </div>
 

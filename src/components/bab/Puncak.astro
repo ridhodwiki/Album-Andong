@@ -20,16 +20,93 @@ const bab = mediaData.find(b => b.id === "puncak")!;
   elevasi="1.726 mdpl"
   tema="puncak"
 >
-  <!-- Engraved High-Altitude Cloud Ribbons & Ridge Contours (Full-Bleed Flat SVG, Offscreen-Paused Drift) -->
+  <!-- Full-Height Dry-Gouache Lautan Awan (3 Vertical Zones + Gliding Alap-Alap Silhouettes, Compositor-Only) -->
   <div slot="bg" aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-0">
-    <svg id="puncak-cloud-1" viewBox="0 0 1440 160" preserveAspectRatio="none" class="absolute top-12 -left-[6%] w-[112%] h-28 text-[#1E3E61]/22">
-      <path d="M 40 90 C 160 52, 290 52, 410 82 C 520 56, 650 64, 760 88 C 900 46, 1080 56, 1220 84 C 1300 66, 1380 70, 1440 86" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="9 5" />
-      <path d="M 0 118 C 200 94, 420 114, 660 96 C 900 78, 1140 108, 1440 92" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 7" />
+    <!-- Zone 1: Upper Sky High Cloud Ribbon -->
+    <svg
+      viewBox="0 0 1440 200"
+      preserveAspectRatio="none"
+      class="bg-ambient bg-cloud-right absolute top-6 -left-[8%] w-[116%] h-36 sm:h-44 text-[#1E3E61]/22"
+      style="--bg-dur: 34s;"
+    >
+      <path d="M0,126 C110,84 210,78 320,104 C410,64 560,60 680,98 C790,56 960,52 1090,94 C1210,68 1330,74 1440,112 L1440,200 L0,200 Z" fill="#FAF5E8" fill-opacity="0.34" />
+      <path d="M0,126 C110,84 210,78 320,104 C410,64 560,60 680,98 C790,56 960,52 1090,94 C1210,68 1330,74 1440,112" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="9 6" />
     </svg>
-    <svg id="puncak-cloud-2" viewBox="0 0 1440 180" preserveAspectRatio="none" class="absolute bottom-0 -left-[6%] w-[112%] h-36 text-[#13202E]/22">
-      <path d="M 0 112 L 240 62 L 480 96 L 740 34 L 1020 88 L 1260 54 L 1440 98" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="7 5" />
-      <path d="M 0 180 L 0 112 L 240 62 L 480 96 L 740 34 L 1020 88 L 1260 54 L 1440 98 L 1440 180 Z" fill="#1E3E61" fill-opacity="0.08" />
+
+    <!-- Zone 2A: Mid-Altitude Sea-of-Clouds Band & Gliding Alap-Alap Birds -->
+    <svg
+      viewBox="0 0 1440 220"
+      preserveAspectRatio="none"
+      class="bg-ambient bg-cloud-left absolute top-[30%] -left-[8%] w-[116%] h-44 sm:h-52 text-[#1E3E61]/18"
+      style="--bg-dur: 42s;"
+    >
+      <path d="M0,148 C130,92 260,96 380,128 C510,74 680,78 820,124 C950,76 1120,82 1260,122 C1340,100 1400,104 1440,126 L1440,220 L0,220 Z" fill="#E8EFF7" fill-opacity="0.46" />
+      <path d="M40,178 C190,132 340,142 500,164 C670,118 850,124 1020,160 C1180,126 1320,134 1440,158 L1440,220 L0,220 Z" fill="#FAF5E8" fill-opacity="0.36" />
+      <path d="M0,148 C130,92 260,96 380,128 C510,74 680,78 820,124 C950,76 1120,82 1260,122 C1340,100 1400,104 1440,126" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="7 6" />
     </svg>
+
+    <!-- Two Engraved Alap-Alap Silhouettes Gliding Above the Cloud Sea -->
+    <svg
+      viewBox="0 0 140 52"
+      class="bg-ambient bg-bird-glide absolute top-[21%] left-[12%] w-24 sm:w-32 h-auto text-[#1E3E61]/48"
+      style="--bg-dur: 28s;"
+    >
+      <path d="M8,28 Q26,12 44,24 Q62,12 80,26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M74,40 Q86,30 98,38 Q110,30 122,40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+
+    <!-- Zone 2B: Lower-Mid Cloud Ribbon -->
+    <svg
+      viewBox="0 0 1440 200"
+      preserveAspectRatio="none"
+      class="bg-ambient bg-cloud-right absolute top-[58%] -left-[8%] w-[116%] h-40 sm:h-48 text-[#1E3E61]/18"
+      style="--bg-dur: 46s;"
+    >
+      <path d="M0,132 C160,82 320,88 470,122 C620,76 800,82 960,120 C1120,84 1290,90 1440,128 L1440,200 L0,200 Z" fill="#FAF5E8" fill-opacity="0.34" />
+      <path d="M0,132 C160,82 320,88 470,122 C620,76 800,82 960,120 C1120,84 1290,90 1440,128" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="5 7" />
+    </svg>
+
+    <!-- Zone 3: Horizon Mountain Peaks Emerging Through 3-Layer Billowing Lautan Awan -->
+    <div class="absolute inset-x-0 bottom-0 h-60 sm:h-72 overflow-hidden">
+      <!-- Distant Merbabu & Merapi Ridge Silhouettes -->
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="none" class="absolute bottom-6 inset-x-0 w-full h-52 text-[#13202E]/24">
+        <path d="M0,152 L210,88 L430,134 L730,36 L1010,118 L1250,64 L1440,124 L1440,220 L0,220 Z" fill="#1E3E61" fill-opacity="0.14" />
+        <path d="M0,152 L210,88 L430,134 L730,36 L1010,118 L1250,64 L1440,124" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="7 5" />
+      </svg>
+
+      <!-- Cloud Sea Bank 1 (Back, Pale Periwinkle) -->
+      <svg
+        viewBox="0 0 1440 180"
+        preserveAspectRatio="none"
+        class="bg-ambient bg-cloud-right absolute bottom-10 -left-[8%] w-[116%] h-40 text-[#1E3E61]/22"
+        style="--bg-dur: 36s;"
+      >
+        <path d="M0,104 C90,54 200,52 290,88 C380,44 520,42 630,86 C740,38 890,40 1000,84 C1120,46 1260,50 1370,88 L1440,74 L1440,180 L0,180 Z" fill="#DCE6F2" fill-opacity="0.68" />
+        <path d="M0,104 C90,54 200,52 290,88 C380,44 520,42 630,86 C740,38 890,40 1000,84 C1120,46 1260,50 1370,88 L1440,74" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 5" />
+      </svg>
+
+      <!-- Cloud Sea Bank 2 (Mid, Warm Manila Tissue) -->
+      <svg
+        viewBox="0 0 1440 160"
+        preserveAspectRatio="none"
+        class="bg-ambient bg-cloud-left absolute bottom-3 -left-[8%] w-[116%] h-36 text-[#1E3E61]/20"
+        style="--bg-dur: 28s;"
+      >
+        <path d="M0,98 C120,48 250,52 370,88 C490,40 650,44 770,84 C890,46 1050,48 1170,86 C1270,54 1370,58 1440,84 L1440,160 L0,160 Z" fill="#F4EBD6" fill-opacity="0.72" />
+        <path d="M0,98 C120,48 250,52 370,88 C490,40 650,44 770,84 C890,46 1050,48 1170,86 C1270,54 1370,58 1440,84" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="8 5" />
+      </svg>
+
+      <!-- Cloud Sea Bank 3 (Front, Bright Tissue Crest) -->
+      <svg
+        viewBox="0 0 1440 130"
+        preserveAspectRatio="none"
+        class="bg-ambient bg-cloud-right absolute bottom-0 -left-[8%] w-[116%] h-28 text-[#1E3E61]/25"
+        style="--bg-dur: 22s;"
+      >
+        <path d="M0,78 C100,36 220,38 330,68 C450,28 590,32 710,66 C840,30 980,34 1100,66 C1220,36 1340,42 1440,68 L1440,130 L0,130 Z" fill="#FAF5E8" fill-opacity="0.86" />
+        <path d="M0,78 C100,36 220,38 330,68 C450,28 590,32 710,66 C840,30 980,34 1100,66 C1220,36 1340,42 1440,68" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" />
+      </svg>
+    </div>
   </div>
 
   <!-- Ruled Trail Station Strip -->
