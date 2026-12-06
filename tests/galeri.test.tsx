@@ -37,15 +37,12 @@ it("renders video items in both the clothesline carousel and the gallery grid", 
 it("restores focus without scrolling when closing the lightbox", () => {
   const focus = vi.fn();
   const dialog = { showModal: vi.fn(), close: vi.fn() };
-  const body = { style: { overflow: "" } };
-  vi.stubGlobal("document", { body, activeElement: { focus } });
+  vi.stubGlobal("document", { activeElement: { focus } });
 
   const cleanup = openLightboxDialog(dialog);
   expect(dialog.showModal).toHaveBeenCalledOnce();
-  expect(body.style.overflow).toBe("hidden");
 
   cleanup();
   expect(dialog.close).toHaveBeenCalledOnce();
-  expect(body.style.overflow).toBe("");
   expect(focus).toHaveBeenCalledWith({ preventScroll: true });
 });

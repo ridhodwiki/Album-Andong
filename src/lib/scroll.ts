@@ -56,9 +56,11 @@ export function initScroll() {
         gsap.ticker.add(tick);
       }
 
-      // 0. Global Top Red Stitched Scroll Progress Bar (GPU scaleX only)
+      // 0. Global Top Red Stitched Scroll Progress Bar (GSAP fallback when CSS scroll-driven animations unsupported)
       const stitchBar = document.getElementById("scroll-stitch-bar");
-      if (stitchBar && !isCalm) {
+      const supportsNativeScrollTimeline =
+        typeof CSS !== "undefined" && CSS.supports?.("animation-timeline", "scroll()");
+      if (stitchBar && !isCalm && !supportsNativeScrollTimeline) {
         gsap.fromTo(
           stitchBar,
           { scaleX: 0 },

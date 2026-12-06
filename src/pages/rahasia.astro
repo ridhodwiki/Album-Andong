@@ -71,15 +71,40 @@ import Layout from "../layouts/Layout.astro";
             <label for="input-sandi" data-ui="secretPassLabel" class="block text-xs font-mono text-[#1F1F1F] uppercase tracking-wider font-semibold mb-2">
               Kata Sandi Rahasia
             </label>
-            <input
-              type="password"
-              id="input-sandi"
-              required
-              aria-describedby="pesan-error"
-              data-ui-placeholder="secretPassPlaceholder"
-              placeholder="Masukkan kata sandi..."
-              class="w-full min-h-11 px-4 py-2.5 rounded-sm bg-[#FAF5E8] border-[1.5px] border-[#1F1F1F] text-[#1F1F1F] placeholder-[#433D35] text-sm font-sans focus:outline-none focus:border-[#B9312C] transition"
-            />
+            <div class="relative">
+              <input
+                type="password"
+                id="input-sandi"
+                name="password"
+                autocomplete="current-password"
+                enterkeyhint="done"
+                required
+                aria-describedby="pesan-error"
+                data-ui-placeholder="secretPassPlaceholder"
+                placeholder="Masukkan kata sandi..."
+                class="w-full min-h-11 pl-4 pr-12 py-2.5 rounded-sm bg-[#FAF5E8] border-[1.5px] border-[#1F1F1F] text-[#1F1F1F] placeholder-[#433D35] text-sm font-sans focus:outline-none focus:border-[#B9312C] transition"
+              />
+              <button
+                type="button"
+                id="btn-toggle-sandi"
+                aria-controls="input-sandi"
+                aria-pressed="false"
+                aria-label="Tampilkan kata sandi"
+                data-ui-aria="secretShowPass"
+                class="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-[#433D35] hover:text-[#B9312C] transition cursor-pointer rounded-r-sm"
+              >
+                <svg id="icon-sandi-lihat" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg id="icon-sandi-sembunyi" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                  <line x1="2" y1="2" x2="22" y2="22"></line>
+                </svg>
+              </button>
+            </div>
           </div>
 
           <button
@@ -145,10 +170,29 @@ import Layout from "../layouts/Layout.astro";
 
     const form = document.getElementById("form-sandi") as HTMLFormElement | null;
     const inputSandi = document.getElementById("input-sandi") as HTMLInputElement | null;
+    const btnToggleSandi = document.getElementById("btn-toggle-sandi") as HTMLButtonElement | null;
+    const iconSandiLihat = document.getElementById("icon-sandi-lihat");
+    const iconSandiSembunyi = document.getElementById("icon-sandi-sembunyi");
     const btnBuka = document.getElementById("btn-buka") as HTMLButtonElement | null;
     const pesanError = document.getElementById("pesan-error");
     const kotakKunci = document.getElementById("kotak-kunci");
     const kontenRahasia = document.getElementById("konten-rahasia");
+
+    const setPasswordVisible = (visible: boolean) => {
+      if (!inputSandi || !btnToggleSandi) return;
+      inputSandi.type = visible ? "text" : "password";
+      btnToggleSandi.setAttribute("aria-pressed", String(visible));
+      const key = visible ? "secretHidePass" : "secretShowPass";
+      btnToggleSandi.dataset.uiAria = key;
+      btnToggleSandi.setAttribute("aria-label", UI[getLang()][key]);
+      iconSandiLihat?.classList.toggle("hidden", visible);
+      iconSandiSembunyi?.classList.toggle("hidden", !visible);
+    };
+
+    btnToggleSandi?.addEventListener("click", () => {
+      if (!inputSandi) return;
+      setPasswordVisible(inputSandi.type === "password");
+    });
 
     const teksSurat = document.getElementById("teks-surat");
     const penulisSurat = document.getElementById("penulis-surat");
@@ -196,6 +240,7 @@ import Layout from "../layouts/Layout.astro";
             .join("");
         }
 
+        setPasswordVisible(false);
         kotakKunci?.classList.add("hidden");
         kontenRahasia?.classList.remove("hidden");
       } catch {

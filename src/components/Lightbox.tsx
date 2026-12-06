@@ -12,13 +12,10 @@ export type LightboxProps = {
 };
 
 export function openLightboxDialog(dialog: Pick<HTMLDialogElement, "showModal" | "close">) {
-  const overflow = document.body.style.overflow;
   const trigger = document.activeElement as HTMLElement | null;
   dialog.showModal();
-  document.body.style.overflow = "hidden";
   return () => {
     dialog.close();
-    document.body.style.overflow = overflow;
     trigger?.focus({ preventScroll: true });
   };
 }
@@ -63,9 +60,7 @@ export default function Lightbox({
   React.useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-      } else if (e.key === "ArrowLeft") {
+      if (e.key === "ArrowLeft") {
         prev();
       } else if (e.key === "ArrowRight") {
         next();
@@ -73,7 +68,7 @@ export default function Lightbox({
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose, prev, next]);
+  }, [isOpen, prev, next]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStart.current = {
@@ -101,15 +96,18 @@ export default function Lightbox({
   return (
     <dialog
       ref={dialogRef}
+      {...({ closedby: "any" } as Record<string, string>)}
       onCancel={(e) => {
         e.preventDefault();
         onClose();
       }}
-      aria-modal="true"
-      className="fixed inset-0 z-[100] m-0 h-full w-full max-w-none max-h-none border-0 bg-[#1A1918]/95 p-0 text-[#F4EBD6] flex flex-col justify-between overflow-y-auto outline-none"
+      className="lightbox-dialog fixed inset-0 z-[100] m-0 h-full w-full max-w-none max-h-none border-0 bg-[#1A1918]/95 p-0 text-[#F4EBD6] flex flex-col justify-between overflow-y-auto outline-none"
       data-lenis-prevent
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        // Fallback light-dismiss for browsers without native dialog closedby support (e.g. Safari)
+        if (!("closedBy" in HTMLDialogElement.prototype) && e.target === e.currentTarget) {
+          onClose();
+        }
       }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
