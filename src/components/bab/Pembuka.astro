@@ -20,8 +20,9 @@ const checkpoints = [
 
 <header
   id="pembuka"
+  tabindex="-1"
   data-tema="pembuka"
-  class="tissue-surface relative min-h-svh w-full flex flex-col justify-between px-4 sm:px-8 lg:px-14 pt-[4.5rem] pb-16 lg:pb-8 overflow-hidden bg-[#F4EBD6] text-[#1F1F1F]"
+  class="tissue-surface relative min-h-svh w-full flex flex-col justify-between px-4 sm:px-8 lg:px-14 pt-[4.5rem] pb-16 lg:pb-8 overflow-hidden bg-[#F4EBD6] text-[#1F1F1F] focus:outline-none"
 >
   <!-- Pattern Tissue Drafting Underlay (Corner Fold Marks & Grain Guide, calm scroll parallax) -->
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-0">
@@ -228,6 +229,7 @@ const checkpoints = [
                   height="800"
                   alt="View B: Berdua di tugu Puncak Alap-Alap Gunung Andong"
                   loading="eager"
+                  fetchpriority="high"
                   decoding="async"
                   class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
                   style="object-position: 50% 72%;"

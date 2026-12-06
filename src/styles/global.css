@@ -144,6 +144,14 @@
     text-decoration-thickness: 1.5px;
   }
 
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p, blockquote {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
     outline: 2px dashed var(--dressmaker);
     outline-offset: 3px;
@@ -393,6 +401,33 @@
   }
 }
 
+@keyframes amplop-blade-top {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes amplop-blade-bottom {
+  from {
+    transform: rotate(8deg);
+  }
+  to {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes amplop-text-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes amplop-open-top {
   from {
     transform: translateY(0);
@@ -555,6 +590,21 @@ html.intro-skip #amplop-intro {
     animation: amplop-scissors-glide 700ms cubic-bezier(0.35, 0, 0.25, 1) 80ms both;
   }
 
+  html:not([data-ringan="true"]):not(.intro-skip) .amplop-blade-top {
+    transform-origin: 17.2px 13px;
+    animation: amplop-blade-top 140ms ease-in-out 80ms infinite alternate;
+  }
+
+  html:not([data-ringan="true"]):not(.intro-skip) .amplop-blade-bottom {
+    transform-origin: 17.2px 13px;
+    animation: amplop-blade-bottom 140ms ease-in-out 80ms infinite alternate;
+  }
+
+  html:not([data-ringan="true"]):not(.intro-skip) .amplop-stamp,
+  html:not([data-ringan="true"]):not(.intro-skip) .amplop-title {
+    animation: amplop-text-fade 220ms ease-out 700ms both;
+  }
+
   html:not([data-ringan="true"]):not(.intro-skip) .amplop-half-top {
     animation: amplop-open-top 660ms cubic-bezier(0.76, 0, 0.24, 1) 720ms both;
   }
@@ -676,6 +726,24 @@ html.intro-skip #amplop-intro {
 /* Native CSS scroll-driven progress indicator (GSAP fallback in scroll.ts) */
 #scroll-stitch-bar {
   transform: scaleX(0);
+}
+
+/* Native CSS scrollspy for chapter piece index (IntersectionObserver fallback in TitikBab.astro) */
+.titik-bab-nav {
+  scroll-target-group: auto;
+}
+
+.titik-bab-nav a:is(:target-current, .target-current) .dot-indicator {
+  background-color: #B9312C;
+  border-color: #B9312C;
+  color: #FAF5E8;
+  transform: scale(1.1);
+}
+
+/* Defer below-the-fold chapter layout/paint work (synced with ScrollTrigger via contentvisibilityautostatechange) */
+.bab-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 950px;
 }
 
 @media (prefers-reduced-motion: no-preference) {

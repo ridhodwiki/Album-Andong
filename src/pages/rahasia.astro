@@ -148,7 +148,7 @@ import Layout from "../layouts/Layout.astro";
         <h3 data-ui="secretPrivateMoments" class="font-[family-name:var(--font-display)] text-2xl sm:text-3xl uppercase text-center text-[#F2D28A] mb-8 font-semibold">
           Momen di Luar Rekaman Publik
         </h3>
-        <div id="galeri-pribadi" class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto"></div>
+        <div id="galeri-pribadi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 max-w-5xl mx-auto"></div>
       </section>
 
       <!-- Final Loving Reminder Quote -->
@@ -225,15 +225,21 @@ import Layout from "../layouts/Layout.astro";
         if (pesanAkhir) pesanAkhir.textContent = `"${data.pesanAkhir}"`;
 
         if (galeriPribadi && Array.isArray(data.fotos)) {
+          const esc = (s: string) =>
+            String(s || "")
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/"/g, "&quot;");
           galeriPribadi.innerHTML = data.fotos
             .map(
-              (f: { image: string; title: string; caption: string; alt: string }, idx: number) => `
+              (f: { image: string; title: string; caption: string; alt: string; fokus?: string }, idx: number) => `
             <div class="enter-secret-plate bg-[#FAF5E8] p-3 pb-5 rounded-sm border border-[#1F1F1F]/25 shadow-xl text-[#1F1F1F] group" style="--idx: ${idx};">
               <div class="aspect-[3/4] overflow-hidden bg-[#E7DEC9] rounded-[1px] mb-3">
-                <img src="${f.image}" alt="${f.alt || ''}" class="w-full h-full object-cover transition duration-300 group-hover:scale-105" />
+                <img src="${esc(f.image)}" alt="${esc(f.alt)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-300 group-hover:scale-105" style="object-position: ${esc(f.fokus || "center")};" />
               </div>
-              <h4 class="font-serif italic font-semibold text-base text-center text-[#1F1F1F]">${f.title || ''}</h4>
-              <p class="font-sans text-sm text-center text-[#433D35] mt-1">${f.caption || ''}</p>
+              <h4 class="font-serif italic font-semibold text-base text-center text-[#1F1F1F]">${esc(f.title)}</h4>
+              <p class="font-sans text-sm text-center text-[#433D35] mt-1">${esc(f.caption)}</p>
             </div>
           `
             )

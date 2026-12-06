@@ -7,20 +7,7 @@
     "elevasi": "1.300 mdpl",
     "suasana": "Quiet Forest Night",
     "kutipan": "Started before dawn on a cold trail, then watched the morning open from Andong together.",
-    "items": [
-      {
-        "id": "pembuka-01",
-        "jenis": "foto",
-        "berkas": "/foto/pembuka-hero.jpg",
-        "judul": "Setting Off",
-        "caption": "Basecamp Pendem, Magelang. Still cold when we started walking.",
-        "alt": "Early morning atmosphere at Basecamp Pendem, Mount Andong",
-        "ukuran": "besar",
-        "tampil": "keduanya",
-        "publik": true,
-        "placeholder": true
-      }
-    ],
+    "items": [],
     "judul": "A morning on Andong",
     "tanggal": null
   },
@@ -261,30 +248,6 @@
         "tampil": "keduanya",
         "publik": true,
         "placeholder": false
-      },
-      {
-        "id": "puncak-07",
-        "jenis": "foto",
-        "berkas": "/foto/puncak-cover.jpg",
-        "judul": "Summit Photo Slot #7",
-        "caption": "Empty slot for extra summit photos.",
-        "alt": "Placeholder for the seventh summit photo",
-        "ukuran": "sedang",
-        "tampil": "grid",
-        "publik": true,
-        "placeholder": true
-      },
-      {
-        "id": "puncak-08",
-        "jenis": "foto",
-        "berkas": "/foto/penutup-01.png",
-        "judul": "Summit Photo Slot #8",
-        "caption": "Empty slot for extra summit photos.",
-        "alt": "Placeholder for the eighth summit photo",
-        "ukuran": "sedang",
-        "tampil": "grid",
-        "publik": true,
-        "placeholder": true
       }
     ]
   },
@@ -371,30 +334,6 @@
         "tampil": "keduanya",
         "publik": true,
         "placeholder": false
-      },
-      {
-        "id": "langit-07",
-        "jenis": "foto",
-        "berkas": "/foto/langit-01.png",
-        "judul": "Clear Sky Photo Slot #7",
-        "caption": "Empty slot for extra clear sky photos.",
-        "alt": "Placeholder for the seventh clear sky photo",
-        "ukuran": "sedang",
-        "tampil": "grid",
-        "publik": true,
-        "placeholder": true
-      },
-      {
-        "id": "langit-08",
-        "jenis": "foto",
-        "berkas": "/foto/langit-02.png",
-        "judul": "Clear Sky Photo Slot #8",
-        "caption": "Empty slot for extra clear sky photos.",
-        "alt": "Placeholder for the eighth clear sky photo",
-        "ukuran": "sedang",
-        "tampil": "grid",
-        "publik": true,
-        "placeholder": true
       }
     ],
     "narasi": [

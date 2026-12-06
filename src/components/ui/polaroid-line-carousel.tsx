@@ -435,10 +435,14 @@ export default function PolaroidLineCarousel({
                       ref={(el) => void (videos.current[i] = el)}
                       src={sl.videoSrc}
                       poster={sl.image}
+                      width={600}
+                      height={600}
+                      {...({ loading: "lazy" } as Record<string, string>)}
+                      data-lazy-video="true"
                       muted
                       loop
                       playsInline
-                      preload="metadata"
+                      preload="none"
                       aria-label={sl.alt || sl.title || ""}
                       style={{ objectPosition: sl.fokus || "center" }}
                     />
@@ -457,8 +461,8 @@ export default function PolaroidLineCarousel({
                     width={600}
                     height={600}
                     alt={sl.alt || sl.title || ""}
-                    loading={i < 3 ? "eager" : "lazy"}
-                    decoding={i < 3 ? "sync" : "async"}
+                    loading="lazy"
+                    decoding="async"
                     style={{ objectPosition: sl.fokus || "center" }}
                     draggable={false}
                   />

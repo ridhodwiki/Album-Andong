@@ -28,6 +28,7 @@ export default function Galeri({
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [animated, setAnimated] = React.useState(false);
   const [expanded, setExpanded] = React.useState(false);
+  const containerRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -40,6 +41,35 @@ export default function Galeri({
   React.useEffect(() => {
     document.dispatchEvent(new Event("galeri-ready"));
   }, [animated, expanded]);
+
+  // Hydrate offscreen video metadata lazily: native loading="lazy" where supported, IntersectionObserver fallback otherwise
+  React.useEffect(() => {
+    const root = containerRef.current;
+    if (!root) return;
+    const lazyVideos = Array.from(root.querySelectorAll<HTMLVideoElement>('video[data-lazy-video="true"]'));
+    if (lazyVideos.length === 0) return;
+
+    if (typeof HTMLMediaElement !== "undefined" && Object.hasOwn(HTMLMediaElement.prototype, "loading")) {
+      lazyVideos.forEach((v) => {
+        v.preload = "metadata";
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const video = entry.target as HTMLVideoElement;
+          video.preload = "metadata";
+          observer.unobserve(video);
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+    lazyVideos.forEach((v) => observer.observe(v));
+    return () => observer.disconnect();
+  }, [animated, expanded, slides]);
 
   const handleOpen = (_: Slide, index: number) => {
     setActiveIndex(index);
@@ -64,7 +94,7 @@ export default function Galeri({
   };
 
   return (
-    <div className="w-full flex flex-col items-center gap-10 my-4">
+    <div ref={containerRef} className="w-full flex flex-col items-center gap-10 my-4">
       {/* 1. Carousel Mode (Pinned Tissue Clothesline) */}
       {(tampil === "carousel" || tampil === "keduanya") && carouselSlides.length > 0 && (
         <div className="carousel-slot w-full relative flex flex-col items-center">
@@ -131,10 +161,14 @@ export default function Galeri({
                         <video
                           src={s.videoSrc}
                           poster={s.image}
+                          width={600}
+                          height={800}
+                          {...({ loading: "lazy" } as Record<string, string>)}
+                          data-lazy-video="true"
                           muted
                           loop
                           playsInline
-                          preload="metadata"
+                          preload="none"
                           aria-label={s.alt || s.title || ""}
                           onMouseEnter={(e) => {
                             void e.currentTarget.play().catch(() => {});
@@ -162,8 +196,8 @@ export default function Galeri({
                           width={600}
                           height={800}
                           alt={s.alt || s.title || ""}
-                          loading={idx < INITIAL_GRID_COUNT ? "eager" : "lazy"}
-                          decoding={idx < INITIAL_GRID_COUNT ? "sync" : "async"}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
                           style={{ objectPosition: s.fokus || "center" }}
                         />

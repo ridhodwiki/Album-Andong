@@ -78,12 +78,16 @@
       viewBox="0 0 34 26"
       fill="none"
     >
-      <!-- Open Dressmaker Scissors Facing Right -->
-      <circle cx="7" cy="7.5" r="4.2" stroke="#1F1F1F" stroke-width="1.9" fill="#FAF5E8" />
-      <circle cx="7" cy="18.5" r="4.2" stroke="#1F1F1F" stroke-width="1.9" fill="#FAF5E8" />
-      <path d="M10.8 9.2L31 19.5" stroke="#B9312C" stroke-width="2.1" stroke-linecap="round" />
-      <path d="M10.8 16.8L31 6.5" stroke="#1F1F1F" stroke-width="2.1" stroke-linecap="round" />
-      <circle cx="17.2" cy="13" r="1.5" fill="#B9312C" />
+      <!-- Open Dressmaker Scissors Facing Right (two blades pivoting on screw rivet 17.2, 13) -->
+      <g class="amplop-blade-top">
+        <circle cx="7" cy="7.5" r="4.2" stroke="#1F1F1F" stroke-width="1.9" fill="#FAF5E8" />
+        <path d="M10.8 9.2L31 19.5" stroke="#B9312C" stroke-width="2.1" stroke-linecap="round" />
+      </g>
+      <g class="amplop-blade-bottom">
+        <circle cx="7" cy="18.5" r="4.2" stroke="#1F1F1F" stroke-width="1.9" fill="#FAF5E8" />
+        <path d="M10.8 16.8L31 6.5" stroke="#1F1F1F" stroke-width="2.1" stroke-linecap="round" />
+      </g>
+      <circle cx="17.2" cy="13" r="1.6" fill="#B9312C" />
     </svg>
   </div>
 </div>
@@ -100,7 +104,32 @@
       return;
     }
     root.style.setProperty("--enter-offset", "820ms");
-    const done = () => el.remove();
+    let finished = false;
+    const cleanup = () => {
+      window.removeEventListener("wheel", skipIntro);
+      window.removeEventListener("touchstart", skipIntro);
+      window.removeEventListener("pointerdown", skipIntro);
+      window.removeEventListener("keydown", onKey);
+    };
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      cleanup();
+      el.remove();
+    };
+    const skipIntro = () => {
+      if (finished) return;
+      root.classList.add("intro-skip");
+      root.style.setProperty("--enter-offset", "0ms");
+      done();
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape" || e.key === " " || e.key === "Enter") skipIntro();
+    };
+    window.addEventListener("wheel", skipIntro, { passive: true });
+    window.addEventListener("touchstart", skipIntro, { passive: true });
+    window.addEventListener("pointerdown", skipIntro, { passive: true });
+    window.addEventListener("keydown", onKey);
     const topHalf = el.querySelector(".amplop-half-top");
     if (topHalf) topHalf.addEventListener("animationend", done, { once: true });
     setTimeout(done, 1700);

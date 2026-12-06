@@ -45,8 +45,8 @@ const imgProps = cover ? responsiveImage(cover.berkas) : null;
             width="600"
             height="800"
             alt={cover.alt}
-            loading="eager"
-            decoding="sync"
+            loading="lazy"
+            decoding="async"
             class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
             style="object-position: 50% 58%;"
           />

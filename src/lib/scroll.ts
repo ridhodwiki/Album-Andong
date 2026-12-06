@@ -599,7 +599,7 @@ export function initScroll() {
         });
       }
 
-      // Debounced refresh when React Galeri islands mount or expand
+      // Debounced refresh when React Galeri islands mount/expand or content-visibility chapters reveal
       let refreshTimer: number | undefined;
       const refresh = () => {
         window.clearTimeout(refreshTimer);
@@ -609,6 +609,8 @@ export function initScroll() {
         }, 80);
       };
       document.addEventListener("galeri-ready", refresh);
+      const deferredChapters = Array.from(document.querySelectorAll<HTMLElement>("section.bab-deferred"));
+      deferredChapters.forEach((sec) => sec.addEventListener("contentvisibilityautostatechange", refresh));
 
       return () => {
         window.clearTimeout(refreshTimer);
@@ -616,6 +618,7 @@ export function initScroll() {
         lenis?.destroy();
         document.removeEventListener("visibilitychange", visibility);
         document.removeEventListener("galeri-ready", refresh);
+        deferredChapters.forEach((sec) => sec.removeEventListener("contentvisibilityautostatechange", refresh));
         document
           .querySelectorAll("#live-elevasi-angka, #live-elevasi-mobile")
           .forEach((el) => {
