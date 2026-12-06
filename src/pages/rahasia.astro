@@ -17,7 +17,7 @@ import Layout from "../layouts/Layout.astro";
 
     <!-- Envelope Drafting Top Rule & Red Cutting Seam -->
     <div class="relative z-10 w-full max-w-4xl mx-auto">
-      <div class="border-t border-[#F4EBD6]/40 pt-2.5 pb-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#D8CEBA]">
+      <div class="enter-draft-rule border-t border-[#F4EBD6]/40 pt-2.5 pb-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#D8CEBA]">
         <div class="flex items-center gap-2">
           <span class="px-2 py-0.5 bg-[#F4EBD6] text-[#1A1918] font-semibold rounded-[2px]">POLA 1726</span>
           <span aria-hidden="true" class="opacity-45">|</span>
@@ -30,7 +30,7 @@ import Layout from "../layouts/Layout.astro";
           PLACE ON FOLD · SEGEL AES-GCM
         </span>
       </div>
-      <div class="pattern-seam-red w-full" aria-hidden="true"></div>
+      <div class="enter-seam-stitch pattern-seam-red w-full" aria-hidden="true"></div>
     </div>
 
     <!-- Subtle Envelope Flap V-Fold Drafting Lines (Single Entrance Stitch Reveal, Static in Reduced Motion) -->
@@ -45,7 +45,7 @@ import Layout from "../layouts/Layout.astro";
     </svg>
 
     <!-- 1. Sealed Pattern Envelope Password Box -->
-    <div id="kotak-kunci" class="relative z-10 w-full max-w-md mx-auto my-auto py-8">
+    <div id="kotak-kunci" class="enter-envelope-card relative z-10 w-full max-w-md mx-auto my-auto py-8">
       <div class="relative p-7 sm:p-8 rounded-sm bg-[#F4EBD6] text-[#1F1F1F] border-[1.5px] border-[#1F1F1F] shadow-[0_24px_60px_rgba(0,0,0,0.45)] text-center">
         <!-- Corner Pattern Registration Marks -->
         <span aria-hidden="true" class="absolute top-2.5 left-2.5 font-mono text-[10px] uppercase tracking-widest text-[#433D35]">№ 07</span>
@@ -124,7 +124,7 @@ import Layout from "../layouts/Layout.astro";
 
     <!-- 2. Unlocked Secret Content (Hidden initially) -->
     <div id="konten-rahasia" class="relative z-10 hidden w-full max-w-4xl mx-auto my-auto flex flex-col items-center py-8 space-y-10">
-      <header class="text-center max-w-2xl mx-auto">
+      <header class="enter-secret-header text-center max-w-2xl mx-auto">
         <h2 data-ui="secretLetterHeading" class="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-semibold uppercase text-[#F4EBD6] tracking-tight mb-2">
           Untuk Kamu,
         </h2>
@@ -134,7 +134,7 @@ import Layout from "../layouts/Layout.astro";
       </header>
 
       <!-- Personal Love Letter on Manila Tissue -->
-      <article class="p-7 sm:p-12 rounded-sm bg-[#F4EBD6] text-[#1F1F1F] border-[1.5px] border-dashed border-[#B9312C] shadow-2xl max-w-2xl w-full font-serif leading-relaxed text-lg sm:text-xl whitespace-pre-line space-y-4">
+      <article class="enter-secret-letter p-7 sm:p-12 rounded-sm bg-[#F4EBD6] text-[#1F1F1F] border-[1.5px] border-dashed border-[#B9312C] shadow-2xl max-w-2xl w-full font-serif leading-relaxed text-lg sm:text-xl whitespace-pre-line space-y-4">
         <p id="teks-surat" class="italic text-[#1F1F1F]"></p>
 
         <div class="pt-6 border-t border-dashed border-[#1F1F1F]/35 flex justify-between items-center text-xs font-mono text-[#9E2521] not-italic font-semibold">
@@ -144,7 +144,7 @@ import Layout from "../layouts/Layout.astro";
       </article>
 
       <!-- Private Polaroid Gallery -->
-      <section class="w-full">
+      <section class="enter-secret-section w-full">
         <h3 data-ui="secretPrivateMoments" class="font-[family-name:var(--font-display)] text-2xl sm:text-3xl uppercase text-center text-[#F2D28A] mb-8 font-semibold">
           Momen di Luar Rekaman Publik
         </h3>
@@ -152,13 +152,13 @@ import Layout from "../layouts/Layout.astro";
       </section>
 
       <!-- Final Loving Reminder Quote -->
-      <blockquote class="text-center font-serif italic text-xl sm:text-2xl text-[#F2D28A] max-w-xl mx-auto pt-6 border-t border-dashed border-[#F4EBD6]/30">
+      <blockquote class="enter-secret-quote text-center font-serif italic text-xl sm:text-2xl text-[#F2D28A] max-w-xl mx-auto pt-6 border-t border-dashed border-[#F4EBD6]/30">
         <p id="pesan-akhir"></p>
       </blockquote>
     </div>
 
     <!-- Bottom Envelope Seam Colophon -->
-    <div class="relative z-10 w-full max-w-4xl mx-auto pt-3 border-t border-dashed border-[#F4EBD6]/30 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#D8CEBA] lg:pr-36">
+    <div class="enter-footer relative z-10 w-full max-w-4xl mx-auto pt-3 border-t border-dashed border-[#F4EBD6]/30 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#D8CEBA] lg:pr-36">
       <span>Gunung Andong · Via Pendem · 1.726 MDPL</span>
       <span>Dekripsi Lokal · Tanpa Server</span>
     </div>
@@ -227,8 +227,8 @@ import Layout from "../layouts/Layout.astro";
         if (galeriPribadi && Array.isArray(data.fotos)) {
           galeriPribadi.innerHTML = data.fotos
             .map(
-              (f: { image: string; title: string; caption: string; alt: string }) => `
-            <div class="bg-[#FAF5E8] p-3 pb-5 rounded-sm border border-[#1F1F1F]/25 shadow-xl text-[#1F1F1F] group">
+              (f: { image: string; title: string; caption: string; alt: string }, idx: number) => `
+            <div class="enter-secret-plate bg-[#FAF5E8] p-3 pb-5 rounded-sm border border-[#1F1F1F]/25 shadow-xl text-[#1F1F1F] group" style="--idx: ${idx};">
               <div class="aspect-[3/4] overflow-hidden bg-[#E7DEC9] rounded-[1px] mb-3">
                 <img src="${f.image}" alt="${f.alt || ''}" class="w-full h-full object-cover transition duration-300 group-hover:scale-105" />
               </div>
@@ -243,6 +243,7 @@ import Layout from "../layouts/Layout.astro";
         setPasswordVisible(false);
         kotakKunci?.classList.add("hidden");
         kontenRahasia?.classList.remove("hidden");
+        kontenRahasia?.classList.add("secret-unlocked");
       } catch {
         pesanError?.classList.remove("hidden");
       } finally {

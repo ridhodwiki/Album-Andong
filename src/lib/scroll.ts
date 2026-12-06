@@ -21,7 +21,6 @@ export function initScroll() {
       document.documentElement.dataset.ringan = String(isCalm);
       document.documentElement.dataset.motion = isCalm ? "calm" : "full";
 
-      const titleOriginal = document.getElementById("hero-title")?.textContent;
       const loops: gsap.core.Tween[] = [];
       const visibleLoops = new Set<gsap.core.Tween>();
       const loop = (target: string, chapter: string, vars: gsap.TweenVars) => {
@@ -77,47 +76,8 @@ export function initScroll() {
         );
       }
 
-      // 1. Bab 00: Pembuka (Hero split, red seam stitch, fold parallax, View A/B/C depth)
+      // 1. Bab 00: Pembuka (Frame-0 entrance runs via pure CSS; GSAP owns scroll parallax + elevation rail)
       if (!isCalm) {
-        const titleEl = document.getElementById("hero-title");
-        if (titleEl && !titleEl.dataset.split) {
-          const text = titleEl.textContent?.trim() || "";
-          titleEl.textContent = "";
-          const chars: HTMLSpanElement[] = [];
-          const words = text.split(/\s+/);
-          words.forEach((word, wi) => {
-            const wordSpan = document.createElement("span");
-            wordSpan.style.display = "inline-block";
-            wordSpan.style.whiteSpace = "nowrap";
-            wordSpan.setAttribute("aria-hidden", "true");
-            word.split("").forEach((ch) => {
-              const span = document.createElement("span");
-              span.textContent = ch;
-              span.style.display = "inline-block";
-              wordSpan.appendChild(span);
-              chars.push(span);
-            });
-            titleEl.appendChild(wordSpan);
-            if (wi < words.length - 1) {
-              titleEl.appendChild(document.createTextNode(" "));
-            }
-          });
-          titleEl.dataset.split = "true";
-
-          gsap.from(chars, {
-            y: 20,
-            duration: 0.7,
-            stagger: { amount: 0.35 },
-            ease: "power3.out",
-          });
-        }
-
-        gsap.fromTo(
-          "#pembuka-seam-svg",
-          { clipPath: "inset(0 100% 0 0)" },
-          { clipPath: "inset(0 0% 0 0)", duration: 0.72, ease: "power3.out" }
-        );
-
         gsap.to("#pembuka-draft-bg", {
           yPercent: 6,
           ease: "none",
@@ -138,16 +98,21 @@ export function initScroll() {
           ];
           viewDepths.forEach(([sel, yPct]) => {
             if (!document.querySelector(sel)) return;
-            gsap.to(sel, {
-              yPercent: yPct,
-              ease: "none",
-              scrollTrigger: {
-                trigger: "#pembuka",
-                start: "top top",
-                end: "bottom top",
-                scrub: 0.35,
-              },
-            });
+            gsap.fromTo(
+              sel,
+              { yPercent: 0 },
+              {
+                yPercent: yPct,
+                ease: "none",
+                immediateRender: false,
+                scrollTrigger: {
+                  trigger: "#pembuka",
+                  start: "top top",
+                  end: "bottom top",
+                  scrub: 0.35,
+                },
+              }
+            );
           });
         }
 
@@ -656,11 +621,6 @@ export function initScroll() {
           .forEach((el) => {
             el.textContent = `${document.getElementById("rel-ketinggian-mobile")?.dataset.summit ?? 1726} mdpl`;
           });
-        const title = document.getElementById("hero-title");
-        if (title && titleOriginal) {
-          title.textContent = titleOriginal;
-          delete title.dataset.split;
-        }
       };
     }
   );

@@ -40,7 +40,7 @@ const checkpoints = [
 
   <!-- Top Pattern Sheet Drafting Rule (Clear of fixed audio tag; Grain Arrow + Place on Fold) -->
   <div class="relative z-10 w-full max-w-6xl mx-auto">
-    <div class="border-t-2 border-[#1F1F1F] pt-2.5 pb-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="enter-draft-rule border-t-2 border-[#1F1F1F] pt-2.5 pb-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-[#1F1F1F] whitespace-nowrap">
         <span class="px-2 py-0.5 bg-[#1F1F1F] text-[#FAF5E8] font-semibold rounded-[2px]">POLA 1726</span>
         <span aria-hidden="true" class="opacity-40">|</span>
@@ -65,7 +65,7 @@ const checkpoints = [
         </span>
       </div>
     </div>
-    <svg id="pembuka-seam-svg" aria-hidden="true" class="block w-full h-[3px] overflow-visible" viewBox="0 0 1200 3" preserveAspectRatio="none">
+    <svg id="pembuka-seam-svg" aria-hidden="true" class="enter-seam-stitch block w-full h-[3px] overflow-visible" viewBox="0 0 1200 3" preserveAspectRatio="none">
       <line id="pembuka-seam-path" x1="0" y1="1.5" x2="1200" y2="1.5" stroke="#B9312C" stroke-width="1.8" stroke-dasharray="7 5" />
     </svg>
   </div>
@@ -77,19 +77,19 @@ const checkpoints = [
       <h1
         id="hero-title"
         aria-label="Andong, Berdua"
-        class="font-[family-name:var(--font-display)] text-[3.35rem] sm:text-7xl xl:text-[5rem] font-bold uppercase tracking-[-0.02em] leading-[0.95] text-[#1F1F1F]"
+        class="enter-headline font-[family-name:var(--font-display)] text-[3.35rem] sm:text-7xl xl:text-[5rem] font-bold uppercase tracking-[-0.02em] leading-[0.95] text-[#1F1F1F]"
       >
         Andong, Berdua
       </h1>
 
-      <p class="mt-2.5 font-serif italic text-xl sm:text-2xl text-[#433D35]">
+      <p class="enter-sub mt-2.5 font-serif italic text-xl sm:text-2xl text-[#433D35]">
         {bab.judul} — Pendem, Magelang
       </p>
 
-      <div class="w-full max-w-sm border-t border-dashed border-[#1F1F1F]/40 my-3.5 sm:my-4" aria-hidden="true"></div>
+      <div class="enter-sub w-full max-w-sm border-t border-dashed border-[#1F1F1F]/40 my-3.5 sm:my-4" aria-hidden="true"></div>
 
       <!-- Primary & Secondary Working Actions -->
-      <div class="flex flex-wrap items-center gap-3 w-full">
+      <div class="enter-actions flex flex-wrap items-center gap-3 w-full">
         <button
           id="btn-hero-music"
           type="button"
@@ -115,7 +115,7 @@ const checkpoints = [
       </div>
 
       <!-- Difficulty / Elevation Meter Dots (faithful to sewing-hero.webp) -->
-      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-[#433D35] tracking-wider uppercase">
+      <div class="enter-meta mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-[#433D35] tracking-wider uppercase">
         <span class="inline-flex items-center gap-2">
           <span>7 BAB</span>
           <span class="inline-flex items-center gap-1" aria-hidden="true">
@@ -131,7 +131,7 @@ const checkpoints = [
       </div>
 
       <!-- Pinking-Sheared Pinned Cloth Quote Swatch (true serrated top & bottom edges + SVG dressmaker pin) -->
-      <figure class="mt-4 sm:mt-5 relative max-w-md w-full drop-shadow-[0_6px_14px_rgba(31,31,31,0.12)]">
+      <figure class="enter-swatch mt-4 sm:mt-5 relative max-w-md w-full drop-shadow-[0_6px_14px_rgba(31,31,31,0.12)]">
         <!-- Top Pinking-Sheared Edge -->
         <svg class="block w-full h-[7px]" aria-hidden="true" preserveAspectRatio="none">
           <defs>
@@ -145,12 +145,13 @@ const checkpoints = [
         <div class="relative bg-[#ECE0C4] border-x border-[#1F1F1F]/25 px-4 sm:px-5 py-3 sm:py-3.5">
           <!-- Authored SVG Dressmaker Pin -->
           <svg
+            id="hero-dressmaker-pin"
             width="28"
             height="28"
             viewBox="0 0 28 28"
             fill="none"
             aria-hidden="true"
-            class="absolute -top-4 right-3"
+            class="enter-pin absolute -top-4 right-3"
           >
             <line x1="8" y1="22" x2="21" y2="7" stroke="#57534E" stroke-width="1.6" stroke-linecap="round" />
             <circle cx="22" cy="6" r="4" fill="#B9312C" stroke="#7F1D1D" stroke-width="1" />
@@ -182,128 +183,133 @@ const checkpoints = [
     <div class="lg:col-span-7 flex flex-col gap-6">
       <div class="grid grid-cols-3 gap-2.5 sm:gap-4 items-start">
         <!-- View A: Sabana -->
-        <a
-          href="#sabana"
-          data-view-card="a"
-          class="group flex flex-col items-center p-2 sm:p-2.5 rounded-sm transition hover:-translate-y-1 focus-visible:outline-[#B9312C]"
-        >
-          <span class="font-serif text-xl sm:text-2xl font-semibold text-[#1F1F1F] mb-1.5 leading-none">A</span>
-          <div class="w-full bg-[#B9C7B0] p-1.5 sm:p-2 border border-[#1F1F1F]/40 shadow-[0_6px_18px_rgba(31,31,31,0.12)]">
-            <div class="aspect-[3/4] overflow-hidden bg-[#FAF5E8]">
-              <img
-                src={viewA.image}
-                srcset={viewA.srcSet}
-                sizes="(max-width: 640px) 30vw, 220px"
-                width="600"
-                height="800"
-                alt="View A: Jeda di jalur sabana Gunung Andong"
-                loading="eager"
-                decoding="async"
-                class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-                style="object-position: 50% 82%;"
-              />
+        <div data-view-card="a">
+          <a
+            href="#sabana"
+            class="enter-view-a group flex flex-col items-center p-2 sm:p-2.5 rounded-sm transition hover:-translate-y-1 focus-visible:outline-[#B9312C]"
+          >
+            <span class="font-serif text-xl sm:text-2xl font-semibold text-[#1F1F1F] mb-1.5 leading-none">A</span>
+            <div class="w-full bg-[#B9C7B0] p-1.5 sm:p-2 border border-[#1F1F1F]/40 shadow-[0_6px_18px_rgba(31,31,31,0.12)]">
+              <div class="aspect-[3/4] overflow-hidden bg-[#FAF5E8]">
+                <img
+                  src={viewA.image}
+                  srcset={viewA.srcSet}
+                  sizes="(max-width: 640px) 30vw, 220px"
+                  width="600"
+                  height="800"
+                  alt="View A: Jeda di jalur sabana Gunung Andong"
+                  loading="eager"
+                  decoding="async"
+                  class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                  style="object-position: 50% 82%;"
+                />
+              </div>
             </div>
-          </div>
-          <span class="mt-2 font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#1F1F1F] text-center">
-            Sabana · 1.540m
-          </span>
-        </a>
+            <span class="mt-2 font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#1F1F1F] text-center">
+              Sabana · 1.540m
+            </span>
+          </a>
+        </div>
 
         <!-- View B: Puncak (Committed Dressmaker Red Dashed Cutting Frame) -->
-        <a
-          href="#puncak"
-          data-view-card="b"
-          class="group flex flex-col items-center p-2 sm:p-2.5 rounded-sm border-[1.5px] border-dashed border-[#B9312C] bg-[#FAF5E8]/65 transition hover:-translate-y-1.5 shadow-[0_10px_26px_rgba(185,49,44,0.14)]"
-        >
-          <span class="font-serif text-xl sm:text-2xl font-semibold text-[#9E2521] mb-1.5 leading-none">B</span>
-          <div class="w-full bg-[#E7B4B6] p-1.5 sm:p-2 border border-[#B9312C]/60">
-            <div class="aspect-[3/4] overflow-hidden bg-[#FAF5E8]">
-              <img
-                src={viewB.image}
-                srcset={viewB.srcSet}
-                sizes="(max-width: 640px) 32vw, 240px"
-                width="600"
-                height="800"
-                alt="View B: Berdua di tugu Puncak Alap-Alap Gunung Andong"
-                loading="eager"
-                decoding="async"
-                class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-                style="object-position: 50% 72%;"
-              />
+        <div data-view-card="b">
+          <a
+            href="#puncak"
+            class="enter-view-b group flex flex-col items-center p-2 sm:p-2.5 rounded-sm border-[1.5px] border-dashed border-[#B9312C] bg-[#FAF5E8]/65 transition hover:-translate-y-1.5 shadow-[0_10px_26px_rgba(185,49,44,0.14)]"
+          >
+            <span class="font-serif text-xl sm:text-2xl font-semibold text-[#9E2521] mb-1.5 leading-none">B</span>
+            <div class="w-full bg-[#E7B4B6] p-1.5 sm:p-2 border border-[#B9312C]/60">
+              <div class="aspect-[3/4] overflow-hidden bg-[#FAF5E8]">
+                <img
+                  src={viewB.image}
+                  srcset={viewB.srcSet}
+                  sizes="(max-width: 640px) 32vw, 240px"
+                  width="600"
+                  height="800"
+                  alt="View B: Berdua di tugu Puncak Alap-Alap Gunung Andong"
+                  loading="eager"
+                  decoding="async"
+                  class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                  style="object-position: 50% 72%;"
+                />
+              </div>
             </div>
-          </div>
-          <span class="mt-2 font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#9E2521] text-center">
-            Puncak · 1.726m
-          </span>
-        </a>
+            <span class="mt-2 font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#9E2521] text-center">
+              Puncak · 1.726m
+            </span>
+          </a>
+        </div>
 
         <!-- View C: Sunrise -->
-        <a
-          href="#sunrise"
-          data-view-card="c"
-          class="group flex flex-col items-center p-2 sm:p-2.5 rounded-sm transition hover:-translate-y-1 focus-visible:outline-[#B9312C]"
-        >
-          <span class="font-serif text-xl sm:text-2xl font-semibold text-[#1F1F1F] mb-1.5 leading-none">C</span>
-          <div class="w-full bg-[#F2D28A] p-1.5 sm:p-2 border border-[#1F1F1F]/40 shadow-[0_6px_18px_rgba(31,31,31,0.12)]">
-            <div class="aspect-[3/4] overflow-hidden bg-[#FAF5E8]">
-              <img
-                src={viewC.image}
-                srcset={viewC.srcSet}
-                sizes="(max-width: 640px) 30vw, 220px"
-                width="600"
-                height="800"
-                alt="View C: Menyapa matahari terbit pertama di Gunung Andong"
-                loading="eager"
-                decoding="async"
-                class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-                style="object-position: 50% 62%;"
-              />
+        <div data-view-card="c">
+          <a
+            href="#sunrise"
+            class="enter-view-c group flex flex-col items-center p-2 sm:p-2.5 rounded-sm transition hover:-translate-y-1 focus-visible:outline-[#B9312C]"
+          >
+            <span class="font-serif text-xl sm:text-2xl font-semibold text-[#1F1F1F] mb-1.5 leading-none">C</span>
+            <div class="w-full bg-[#F2D28A] p-1.5 sm:p-2 border border-[#1F1F1F]/40 shadow-[0_6px_18px_rgba(31,31,31,0.12)]">
+              <div class="aspect-[3/4] overflow-hidden bg-[#FAF5E8]">
+                <img
+                  src={viewC.image}
+                  srcset={viewC.srcSet}
+                  sizes="(max-width: 640px) 30vw, 220px"
+                  width="600"
+                  height="800"
+                  alt="View C: Menyapa matahari terbit pertama di Gunung Andong"
+                  loading="eager"
+                  decoding="async"
+                  class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                  style="object-position: 50% 62%;"
+                />
+              </div>
             </div>
-          </div>
-          <span class="mt-2 font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#1F1F1F] text-center">
-            Sunrise · 1.726m
-          </span>
-        </a>
+            <span class="mt-2 font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#1F1F1F] text-center">
+              Sunrise · 1.726m
+            </span>
+          </a>
+        </div>
       </div>
 
       <!-- Back-of-Envelope Elevation Yardage Table (Ruled gridlines faithful to sewing-hero.webp; clears fixed bottom pills at 390x844 with zero dead-air band) -->
-      <div data-elevation-table class="mt-[4.75rem] sm:mt-4 lg:mt-0 w-full border-[1.5px] border-[#1F1F1F] bg-[#FAF5E8]/85 rounded-sm overflow-hidden">
-        <div class="px-4 py-2 bg-[#1F1F1F] text-[#FAF5E8] flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em]">
-          <span>Tabel Elevasi Jalur · Via Pendem</span>
-          <span>5 Pos · 2,4 km</span>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse font-mono text-xs">
-            <thead>
-              <tr class="border-b border-[#1F1F1F]/35 bg-[#EFE4CB]/55 text-[#433D35] uppercase text-[10px] tracking-wider">
-                <th class="py-2 px-3 border-r border-[#1F1F1F]/25">Pos</th>
-                <th class="py-2 px-3 border-r border-[#1F1F1F]/25">Titik</th>
-                <th class="py-2 px-3 border-r border-[#1F1F1F]/25 sm:border-r">Ketinggian</th>
-                <th class="py-2 px-3 hidden sm:table-cell">Catatan</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[#1F1F1F]/20">
-              {checkpoints.map((cp) => (
-                <tr class={cp.active ? "bg-[#F2D28A]/55 font-semibold text-[#1F1F1F]" : "text-[#1F1F1F]"}>
-                  <td class="py-1.5 px-3 border-r border-[#1F1F1F]/20">
-                    <span class={`inline-flex items-center justify-center w-5 h-5 rounded-full border text-[10px] ${cp.active ? "border-[#B9312C] text-[#9E2521]" : "border-[#1F1F1F]/50"}`}>
-                      {cp.no}
-                    </span>
-                  </td>
-                  <td class="py-1.5 px-3 border-r border-[#1F1F1F]/20 font-sans font-medium text-sm">{cp.pos}</td>
-                  <td class="py-1.5 px-3 border-r border-[#1F1F1F]/20 sm:border-r tabular-nums">{cp.mdpl}</td>
-                  <td class="py-1.5 px-3 font-serif italic text-sm text-[#433D35] hidden sm:table-cell">{cp.note}</td>
+      <div data-elevation-table class="mt-[4.75rem] sm:mt-4 lg:mt-0 w-full">
+        <div class="enter-table w-full border-[1.5px] border-[#1F1F1F] bg-[#FAF5E8]/85 rounded-sm overflow-hidden">
+          <div class="px-4 py-2 bg-[#1F1F1F] text-[#FAF5E8] flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em]">
+            <span>Tabel Elevasi Jalur · Via Pendem</span>
+            <span>5 Pos · 2,4 km</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse font-mono text-xs">
+              <thead>
+                <tr class="border-b border-[#1F1F1F]/35 bg-[#EFE4CB]/55 text-[#433D35] uppercase text-[10px] tracking-wider">
+                  <th class="py-2 px-3 border-r border-[#1F1F1F]/25">Pos</th>
+                  <th class="py-2 px-3 border-r border-[#1F1F1F]/25">Titik</th>
+                  <th class="py-2 px-3 border-r border-[#1F1F1F]/25 sm:border-r">Ketinggian</th>
+                  <th class="py-2 px-3 hidden sm:table-cell">Catatan</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody class="divide-y divide-[#1F1F1F]/20">
+                {checkpoints.map((cp) => (
+                  <tr class={cp.active ? "bg-[#F2D28A]/55 font-semibold text-[#1F1F1F]" : "text-[#1F1F1F]"}>
+                    <td class="py-1.5 px-3 border-r border-[#1F1F1F]/20">
+                      <span class={`inline-flex items-center justify-center w-5 h-5 rounded-full border text-[10px] ${cp.active ? "border-[#B9312C] text-[#9E2521]" : "border-[#1F1F1F]/50"}`}>
+                        {cp.no}
+                      </span>
+                    </td>
+                    <td class="py-1.5 px-3 border-r border-[#1F1F1F]/20 font-sans font-medium text-sm">{cp.pos}</td>
+                    <td class="py-1.5 px-3 border-r border-[#1F1F1F]/20 sm:border-r tabular-nums">{cp.mdpl}</td>
+                    <td class="py-1.5 px-3 font-serif italic text-sm text-[#433D35] hidden sm:table-cell">{cp.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Bottom Scroll Indicator (clear of desktop bottom-right light-mode tag; wraps cleanly on 390px) -->
-  <div class="relative z-10 w-full max-w-6xl mx-auto pt-3 lg:pr-36 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-dashed border-[#1F1F1F]/35 font-mono text-[11px] uppercase tracking-[0.14em] text-[#433D35]">
+  <div class="enter-footer relative z-10 w-full max-w-6xl mx-auto pt-3 lg:pr-36 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-dashed border-[#1F1F1F]/35 font-mono text-[11px] uppercase tracking-[0.14em] text-[#433D35]">
     <span class="inline-flex items-center gap-2">
       <span id="hero-scroll-dot" class="inline-block w-2 h-2 rounded-full bg-[#B9312C]" aria-hidden="true"></span>
       Gulir membuka lembar 01–06
