@@ -12,8 +12,8 @@ const kontenPribadi = {
   surat: `Mungkin orang lain cuma melihat foto-foto puncak, jalur yang terjal, atau kabut yang dingin. Tapi buat aku, setiap langkah 1.726 meter ini adalah tentang caramu menoleh ke belakang untuk memastikan aku masih ada di sana.
 
 Terima kasih sudah melangkah bersama, menepis lelah dengan tawa, dan berbagi secangkir teh di puncak dingin.`,
-  penulis: "Ridho",
-  tanggal: "23 September 2024",
+  penulis: "diki",
+  tanggal: "23 Mei 2026",
   pesanAkhir: "Dan kalau suatu saat nanti kita lupa bagaimana cara bertahan, ingat malam ini: kita pernah sampai di puncak tertinggi bersama-sama.",
   fotos: [
     {
