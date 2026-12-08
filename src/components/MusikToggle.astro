@@ -53,9 +53,13 @@ const { audioSrc = "/audio/musik.mp3" } = Astro.props;
 </div>
 
 <script>
+  import { MUSIC_STATE_KEY, parseMusicState, serializeMusicState } from "../lib/musik-state";
+
   let isPlaying = false;
   let audioCtx: AudioContext | null = null;
   let noiseNode: AudioNode | null = null;
+  let lastSavedSec = -1;
+  let pendingRestoreTime: number | null = null;
 
   const btn = document.getElementById("btn-musik-toggle");
   const audio = document.getElementById("audio-latar") as HTMLAudioElement | null;
@@ -66,13 +70,17 @@ const { audioSrc = "/audio/musik.mp3" } = Astro.props;
   const progressBar = document.getElementById("musik-progress") as HTMLElement | null;
   const bars = document.querySelectorAll(".eq-bar");
 
-  if (audio) {
-    audio.volume = 0.85;
-    audio.addEventListener("timeupdate", () => {
-      if (progressBar && audio.duration > 0) {
-        progressBar.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
-      }
-    });
+  function persistState(playing = isPlaying) {
+    try {
+      const time = pendingRestoreTime ?? (audio?.currentTime || 0);
+      sessionStorage.setItem(MUSIC_STATE_KEY, serializeMusicState(playing, time));
+    } catch {}
+  }
+
+  function updateProgressBar() {
+    if (progressBar && audio && audio.duration > 0) {
+      progressBar.style.width = `${Math.min(100, (audio.currentTime / audio.duration) * 100)}%`;
+    }
   }
 
   function startProceduralWind() {
@@ -133,26 +141,89 @@ const { audioSrc = "/audio/musik.mp3" } = Astro.props;
     document.dispatchEvent(new CustomEvent("andong:music-state", { detail: { playing } }));
   }
 
-  function toggleMusic() {
-    isPlaying = !isPlaying;
-    syncUI(isPlaying);
+  function startPlayback(allowFallbackWind = true) {
+    if (isPlaying) return;
+    isPlaying = true;
+    syncUI(true);
+    persistState(true);
 
-    if (isPlaying) {
-      if (audio) {
-        audio.play().catch(() => {
-          if (isPlaying) startProceduralWind();
-        });
-      } else {
+    if (audio) {
+      audio.play().catch((err: DOMException) => {
+        if (!isPlaying) return;
+        // If browser blocked autoplay (NotAllowedError), revert cleanly to paused without wind noise
+        if (!allowFallbackWind || err?.name === "NotAllowedError") {
+          isPlaying = false;
+          syncUI(false);
+          persistState(false);
+          return;
+        }
         startProceduralWind();
-      }
-    } else {
-      audio?.pause();
-      stopProceduralWind();
+      });
+    } else if (allowFallbackWind) {
+      startProceduralWind();
     }
+  }
+
+  function pausePlayback() {
+    isPlaying = false;
+    syncUI(false);
+    audio?.pause();
+    stopProceduralWind();
+    persistState(false);
+  }
+
+  function toggleMusic() {
+    if (isPlaying) pausePlayback();
+    else startPlayback(true);
+  }
+
+  if (audio) {
+    audio.volume = 0.85;
+    audio.addEventListener("timeupdate", () => {
+      updateProgressBar();
+      const wholeSec = Math.floor(audio.currentTime);
+      if (wholeSec !== lastSavedSec) {
+        lastSavedSec = wholeSec;
+        persistState(isPlaying);
+      }
+    });
+
+    // Restore playback position seamlessly across / <-> /rahasia MPA navigation
+    let saved = null;
+    try {
+      saved = parseMusicState(sessionStorage.getItem(MUSIC_STATE_KEY));
+    } catch {}
+
+    if (saved) {
+      pendingRestoreTime = saved.time;
+      const seekToSaved = () => {
+        if (!audio) return;
+        const target = audio.duration > 0 ? Math.min(saved.time, Math.max(0, audio.duration - 0.5)) : saved.time;
+        try { audio.currentTime = target; } catch {}
+        pendingRestoreTime = null;
+        updateProgressBar();
+        persistState(isPlaying);
+      };
+      if (audio.readyState >= 1) seekToSaved();
+      else audio.addEventListener("loadedmetadata", seekToSaved, { once: true });
+
+      if (saved.playing) {
+        startPlayback(false);
+      }
+    }
+  }
+
+  // Handle early play request dispatched by AmplopIntro before this module loaded
+  const win = window as unknown as { __andongAutoPlayRequested?: boolean };
+  if (win.__andongAutoPlayRequested) {
+    win.__andongAutoPlayRequested = false;
+    startPlayback(true);
   }
 
   btn?.addEventListener("click", toggleMusic);
   document.addEventListener("andong:music-toggle", toggleMusic);
+  document.addEventListener("andong:music-play", () => startPlayback(true));
+  window.addEventListener("pagehide", () => persistState(isPlaying));
   document.addEventListener("andong:music-duck", ((e: CustomEvent<{ duck: boolean }>) => {
     if (!audio || !isPlaying) return;
     audio.volume = e.detail?.duck ? 0.1 : 0.85;

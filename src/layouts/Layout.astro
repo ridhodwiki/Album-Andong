@@ -13,11 +13,14 @@ interface Props {
 }
 
 const {
-  title = "Andong, Berdua — Pola Kenangan Pendakian 1.726 mdpl",
-  description = "Album digital kenangan pendakian Gunung Andong via Pendem (1.300–1.726 mdpl). Dirangkai seperti lembar pola kenangan, diiringi Mazzy Star — Fade Into You.",
-  image = "/foto/foto_puncak1.webp",
+  title = "Andong, Berdua — Untuk Kamu · 1.726 mdpl",
+  description = "Album digital kenangan pendakian Gunung Andong via Pendem (23 Mei 2026) yang dibuat khusus oleh Diki, diiringi Mazzy Star — Fade Into You.",
+  image = "/og-andong.jpg",
   noindex = false,
 } = Astro.props;
+
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const ogImageUrl = Astro.site ? new URL(image, Astro.site).toString() : image;
 ---
 
 <!doctype html>
@@ -29,23 +32,46 @@ const {
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || new URLSearchParams(location.search).get("ringan") === "1" || connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType || "");
       document.documentElement.dataset.motion = calm ? "calm" : "full";
       document.documentElement.dataset.ringan = String(calm);
+      if ("onpagereveal" in window) {
+        window.addEventListener("pagereveal", function (e) {
+          const nav = window.navigation;
+          if (!e.viewTransition?.types || !nav?.activation?.from?.url || !nav?.activation?.entry?.url) return;
+          const fromPath = new URL(nav.activation.from.url).pathname;
+          const toPath = new URL(nav.activation.entry.url).pathname;
+          if (toPath.startsWith("/rahasia") && !fromPath.startsWith("/rahasia")) {
+            e.viewTransition.types.add("to-secret");
+          } else if (fromPath.startsWith("/rahasia") && !toPath.startsWith("/rahasia")) {
+            e.viewTransition.types.add("to-album");
+          }
+        });
+      }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F4EBD6" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {canonicalUrl && !noindex && <link rel="canonical" href={canonicalUrl} />}
 
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-    <!-- Open Graph / Social Sharing Cards -->
+    <!-- Open Graph / Social Sharing Cards (WhatsApp, Telegram, iMessage, X) -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Andong, Berdua" />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={image} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- Progressive MPA Speculation Rules (instant / <-> /rahasia prerender on hover, excludes ?ringan=*) -->
     <script is:inline type="speculationrules">

@@ -137,6 +137,7 @@
     background-color: var(--tissue);
     color: var(--ink);
     caret-color: var(--dressmaker);
+    font-size-adjust: from-font;
   }
 
   a {
@@ -146,6 +147,10 @@
 
   h1, h2, h3, h4 {
     text-wrap: balance;
+  }
+
+  h1, h2, h3 {
+    font-size-adjust: cap-height from-font;
   }
 
   p, blockquote {
@@ -581,36 +586,61 @@ html.intro-skip #amplop-intro {
   display: none !important;
 }
 
+/* Interactive gift envelope resting state: wait calmly for recipient tap */
+#amplop-intro:not(.is-opening) .amplop-scissors {
+  transform: translateX(clamp(1rem, 4vw, 3rem));
+}
+
+html.envelope-sealed .enter-draft-rule,
+html.envelope-sealed .enter-seam-stitch,
+html.envelope-sealed .enter-headline,
+html.envelope-sealed .enter-sub,
+html.envelope-sealed .enter-actions,
+html.envelope-sealed .enter-meta,
+html.envelope-sealed .enter-swatch,
+html.envelope-sealed .enter-pin,
+html.envelope-sealed .enter-view-a,
+html.envelope-sealed .enter-view-b,
+html.envelope-sealed .enter-view-c,
+html.envelope-sealed .enter-table,
+html.envelope-sealed .enter-footer {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-ringan="true"]):not(.intro-skip) .amplop-seam-line {
-    animation: amplop-seam-cut 800ms cubic-bezier(0.35, 0, 0.25, 1) 80ms both;
+  html:not([data-ringan="true"]) {
+    interpolate-size: allow-keywords;
   }
 
-  html:not([data-ringan="true"]):not(.intro-skip) .amplop-scissors {
-    animation: amplop-scissors-glide 700ms cubic-bezier(0.35, 0, 0.25, 1) 80ms both;
+  html:not([data-ringan="true"]):not(.intro-skip) #amplop-intro.is-opening .amplop-seam-line {
+    animation: amplop-seam-cut 740ms cubic-bezier(0.35, 0, 0.25, 1) 40ms both;
   }
 
-  html:not([data-ringan="true"]):not(.intro-skip) .amplop-blade-top {
+  html:not([data-ringan="true"]):not(.intro-skip) #amplop-intro.is-opening .amplop-scissors {
+    animation: amplop-scissors-glide 660ms cubic-bezier(0.35, 0, 0.25, 1) 40ms both;
+  }
+
+  html:not([data-ringan="true"]):not(.intro-skip) #amplop-intro.is-opening .amplop-blade-top {
     transform-origin: 17.2px 13px;
-    animation: amplop-blade-top 140ms ease-in-out 80ms infinite alternate;
+    animation: amplop-blade-top 135ms ease-in-out 40ms infinite alternate;
   }
 
-  html:not([data-ringan="true"]):not(.intro-skip) .amplop-blade-bottom {
+  html:not([data-ringan="true"]):not(.intro-skip) #amplop-intro.is-opening .amplop-blade-bottom {
     transform-origin: 17.2px 13px;
-    animation: amplop-blade-bottom 140ms ease-in-out 80ms infinite alternate;
+    animation: amplop-blade-bottom 135ms ease-in-out 40ms infinite alternate;
   }
 
-  html:not([data-ringan="true"]):not(.intro-skip) .amplop-stamp,
-  html:not([data-ringan="true"]):not(.intro-skip) .amplop-title {
-    animation: amplop-text-fade 220ms ease-out 700ms both;
+  html:not([data-ringan="true"]):not(.intro-skip) #amplop-intro.is-opening .amplop-stamp,
+  html:not([data-ringan="true"]):not(.intro-skip) #amplop-intro.is-opening .amplop-title {
+    animation: amplop-text-fade 220ms ease-out 620ms both;
   }
 
-  html:not([data-ringan="true"]):not(.intro-skip) .amplop-half-top {
-    animation: amplop-open-top 660ms cubic-bezier(0.76, 0, 0.24, 1) 720ms both;
+  html:not([data-ringan="true"]):not(.intro-skip) #amplop-intro.is-opening .amplop-half-top {
+    animation: amplop-open-top 640ms cubic-bezier(0.76, 0, 0.24, 1) 660ms both;
   }
 
-  html:not([data-ringan="true"]):not(.intro-skip) .amplop-half-bottom {
-    animation: amplop-open-bottom 660ms cubic-bezier(0.76, 0, 0.24, 1) 720ms both;
+  html:not([data-ringan="true"]):not(.intro-skip) #amplop-intro.is-opening .amplop-half-bottom {
+    animation: amplop-open-bottom 640ms cubic-bezier(0.76, 0, 0.24, 1) 660ms both;
   }
 
   html:not([data-ringan="true"]) .enter-draft-rule {
@@ -710,17 +740,122 @@ html.intro-skip #amplop-intro {
   }
 }
 
-/* Progressive MPA cross-document view transitions (/ <-> /rahasia) */
+/* Progressive MPA cross-document & shared-element view transitions (/ <-> /rahasia) */
+@keyframes vt-slide-out-left {
+  to {
+    transform: translateX(-3%);
+    opacity: 0;
+  }
+}
+
+@keyframes vt-slide-in-right {
+  from {
+    transform: translateX(3%);
+    opacity: 0;
+  }
+}
+
+@keyframes vt-slide-out-right {
+  to {
+    transform: translateX(3%);
+    opacity: 0;
+  }
+}
+
+@keyframes vt-slide-in-left {
+  from {
+    transform: translateX(-3%);
+    opacity: 0;
+  }
+}
+
+@keyframes secret-flap-unfold {
+  from {
+    transform: perspective(900px) rotateX(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: perspective(900px) rotateX(-165deg);
+    opacity: 0;
+  }
+}
+
+@keyframes secret-card-exit {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-16px) scale(0.96);
+    opacity: 0;
+  }
+}
+
+@keyframes lb-slideshow-timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
 
+  html:not([data-ringan="true"]) .vt-secret-envelope {
+    view-transition-name: secret-envelope-card;
+  }
+
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation-duration: 280ms;
-    animation-timing-function: ease-out;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
+
+  ::view-transition-group(secret-envelope-card) {
+    animation-duration: 360ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :active-view-transition-type(to-secret)::view-transition-old(root) {
+    animation-name: vt-slide-out-left;
+  }
+
+  :active-view-transition-type(to-secret)::view-transition-new(root) {
+    animation-name: vt-slide-in-right;
+  }
+
+  :active-view-transition-type(to-album)::view-transition-old(root) {
+    animation-name: vt-slide-out-right;
+  }
+
+  :active-view-transition-type(to-album)::view-transition-new(root) {
+    animation-name: vt-slide-in-left;
+  }
+
+  html:not([data-ringan="true"]) #kotak-kunci.is-unsealing #secret-card-flap {
+    transform-origin: 50% 0%;
+    animation: secret-flap-unfold 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  html:not([data-ringan="true"]) #kotak-kunci.is-unsealing .secret-seal-card {
+    animation: secret-card-exit 280ms cubic-bezier(0.22, 1, 0.36, 1) 140ms forwards;
+  }
+}
+
+#lb-slide-progress {
+  transform: scaleX(0);
+  transform-origin: 0% 50%;
+}
+
+#lb-slide-progress.is-running {
+  animation-name: lb-slideshow-timer;
+  animation-duration: 4500ms;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
 }
 
 /* Native CSS scroll-driven progress indicator (GSAP fallback in scroll.ts) */

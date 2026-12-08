@@ -1,0 +1,64 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="404 — Lembar Tidak Ditemukan | Andong, Berdua"
+  description="Halaman pola yang dicari tidak tersedia di album Gunung Andong."
+  noindex={true}
+>
+  <section
+    data-tema="pembuka"
+    class="tissue-surface min-h-screen w-full flex flex-col justify-between px-4 sm:px-8 pt-[4.75rem] pb-16 bg-[#F4EBD6] text-[#1F1F1F]"
+  >
+    <!-- Top Pattern Drafting Rule -->
+    <div class="relative z-10 w-full max-w-4xl mx-auto">
+      <div class="border-t-2 border-[#1F1F1F] pt-2.5 pb-2.5 flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#1F1F1F]">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 bg-[#1F1F1F] text-[#FAF5E8] font-semibold rounded-[2px]">POLA 404</span>
+          <span aria-hidden="true" class="opacity-45">|</span>
+          <span>LEMBAR HILANG</span>
+        </div>
+        <span class="hidden sm:inline text-[#433D35]">GUNUNG ANDONG · 1.726 MDPL</span>
+      </div>
+      <div class="pattern-seam-red w-full" aria-hidden="true"></div>
+    </div>
+
+    <!-- Center Missing Pattern Card -->
+    <div class="relative z-10 w-full max-w-lg mx-auto my-auto py-10">
+      <div class="relative p-8 sm:p-10 rounded-sm bg-[#FAF5E8] border-[1.5px] border-dashed border-[#B9312C] shadow-[0_14px_34px_rgba(31,31,31,0.12)] text-center">
+        <div class="w-12 h-12 mx-auto mb-5 rounded-full bg-[#F4EBD6] border-[1.5px] border-[#1F1F1F] flex items-center justify-center text-[#9E2521]" aria-hidden="true">
+          <svg width="22" height="18" viewBox="0 0 34 26" fill="none">
+            <circle cx="7" cy="7.5" r="4" stroke="#1F1F1F" stroke-width="2" />
+            <path d="M10.8 9.2L30 19" stroke="#B9312C" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="7" cy="18.5" r="4" stroke="#1F1F1F" stroke-width="2" />
+            <path d="M10.8 16.8L30 7" stroke="#1F1F1F" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h1 class="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-bold uppercase tracking-[-0.02em] leading-none text-[#1F1F1F]">
+          Lembar Tidak Ditemukan
+        </h1>
+
+        <p class="mt-4 font-sans text-base text-[#433D35] leading-relaxed">
+          Potongan halaman yang kamu buka tidak ada di dalam amplop album ini. Kembali ke sampul utama untuk melanjutkan langkah dari Basecamp Pendem.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <a href="/" class="btn-stitch-red">
+            Kembali ke Sampul Album
+          </a>
+          <a href="/rahasia" class="btn-tissue-outline">
+            Buka Amplop Pribadi
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Seam Colophon -->
+    <div class="relative z-10 w-full max-w-4xl mx-auto pt-3 border-t border-dashed border-[#1F1F1F]/35 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#433D35]">
+      <span>Andong, Berdua · 23 Mei 2026</span>
+      <span>1.300 — 1.726 MDPL</span>
+    </div>
+  </section>
+</Layout>

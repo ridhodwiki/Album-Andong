@@ -29,7 +29,11 @@ const getSlidesForBab = (babId: string) => {
   if (!bab) return [];
   return bab.items.filter(item => item.publik && (item.jenis === "foto" || item.jenis === "video")).map((item: MediaItemRaw) => {
     if (item.jenis === "video") {
-      const posterImg = item.poster ? responsiveImage(item.poster) : undefined;
+      const posterImg = item.poster
+        ? item.poster.startsWith("/video/posters/")
+          ? { image: item.poster, srcSet: undefined, width: 675, height: 1200 }
+          : responsiveImage(item.poster)
+        : undefined;
       return {
         id: item.id,
         jenis: "video" as const,

@@ -4,6 +4,11 @@ import { responsiveImage } from "../../lib/media";
 
 const bab = mediaData.find(b => b.id === "pembuka")!;
 const tanggal = (bab as { tanggal?: string | null }).tanggal;
+const tanggalLabel = tanggal
+  ? new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+      new Date(`${tanggal}T00:00:00Z`)
+    )
+  : null;
 
 const viewA = responsiveImage("/foto/foto_sabana1.webp");
 const viewB = responsiveImage("/foto/foto_puncak1.webp");
@@ -45,8 +50,8 @@ const checkpoints = [
       <div class="flex items-center gap-2 font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-[#1F1F1F] whitespace-nowrap">
         <span class="px-2 py-0.5 bg-[#1F1F1F] text-[#FAF5E8] font-semibold rounded-[2px]">POLA 1726</span>
         <span aria-hidden="true" class="opacity-40">|</span>
-        <span class="sm:hidden">VIA PENDEM</span>
-        <span class="hidden sm:inline">ANDONG · VIA PENDEM</span>
+        <span class="sm:hidden">VIA PENDEM · 23 MEI 2026</span>
+        <span class="hidden sm:inline">ANDONG · VIA PENDEM · 23 MEI 2026</span>
       </div>
 
       <div class="hidden md:flex items-center gap-6 font-mono text-[11px] tracking-[0.12em] uppercase text-[#433D35]" aria-hidden="true">
@@ -162,7 +167,7 @@ const checkpoints = [
             “{bab.kutipan}”
           </blockquote>
           <figcaption class="mt-1.5 sm:mt-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#433D35]">
-            Soundtrack · Mazzy Star — Fade Into You
+            Untuk Kamu · Dari Diki · Mazzy Star — Fade Into You
           </figcaption>
         </div>
         <!-- Bottom Pinking-Sheared Edge -->
@@ -177,7 +182,11 @@ const checkpoints = [
         </svg>
       </figure>
 
-      {tanggal && <time class="mt-3 text-xs text-[#433D35] font-mono" datetime={tanggal}>{tanggal}</time>}
+      {tanggal && tanggalLabel && (
+        <time class="mt-3 text-xs text-[#433D35] font-mono uppercase tracking-wider" datetime={tanggal}>
+          {tanggalLabel}
+        </time>
+      )}
     </div>
 
     <!-- Right Column: Three Lettered Views A, B, C (Real Mountain Photography Leading Viewport One) -->

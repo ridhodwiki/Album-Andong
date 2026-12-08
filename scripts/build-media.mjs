@@ -1,7 +1,15 @@
 import sharp from 'sharp';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 const chapters = JSON.parse(await readFile('src/data/media.json', 'utf8'));
-const files = new Set(chapters.flatMap(chapter => chapter.items.filter(item => item.publik).map(item => item.jenis === 'foto' ? item.berkas : item.poster)).filter(Boolean));
+const files = new Set(
+  chapters
+    .flatMap((chapter) =>
+      chapter.items
+        .filter((item) => item.publik)
+        .map((item) => (item.jenis === 'foto' ? item.berkas : item.poster))
+    )
+    .filter((src) => Boolean(src) && !src.startsWith('/video/posters/'))
+);
 await mkdir('public/foto/responsive', { recursive: true });
 await mkdir('src/generated', { recursive: true });
 const manifest = {};
