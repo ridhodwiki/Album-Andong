@@ -46,8 +46,14 @@ export function initScroll() {
 
       if (!isCalm) {
         lenis = new Lenis({ duration: 1.1, smoothWheel: true, anchors: true });
-        if (location.hash) {
-          const hashTarget = document.querySelector(location.hash) as HTMLElement | null;
+        if (location.hash.length > 1) {
+          let hashId = location.hash.slice(1);
+          try {
+            hashId = decodeURIComponent(hashId);
+          } catch {
+            // Keep raw hash fragment if URI decoding fails
+          }
+          const hashTarget = document.getElementById(hashId);
           if (hashTarget) lenis.scrollTo(hashTarget, { immediate: true });
         }
         tick = (time: number) => lenis?.raf(time * 1000);
