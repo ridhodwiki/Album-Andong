@@ -37,48 +37,65 @@ const babList = [
 </nav>
 
 <script>
-  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".titik-bab-nav .nav-dot-item"));
-  const supportsScrollTargetGroup =
-    typeof CSS !== "undefined" && CSS.supports?.("scroll-target-group: auto");
+  let cleanupTitikBab: (() => void) | undefined;
 
-  if (supportsScrollTargetGroup) {
-    const syncAriaCurrent = () => {
-      const currentLink = document.querySelector<HTMLAnchorElement>(".titik-bab-nav a:target-current");
-      navLinks.forEach((link) => {
-        link.setAttribute("aria-current", link === currentLink ? "true" : "false");
-      });
-    };
-    syncAriaCurrent();
-    document.addEventListener("scrollend", syncAriaCurrent, { passive: true });
-  } else {
-    const targets = navLinks
-      .map((link) => {
-        const id = link.getAttribute("data-target");
-        return id ? document.getElementById(id) : null;
-      })
-      .filter((el): el is HTMLElement => el !== null);
+  function initTitikBab() {
+    cleanupTitikBab?.();
+    cleanupTitikBab = undefined;
 
-    const setActive = (activeId: string) => {
-      navLinks.forEach((link) => {
-        const isActive = link.getAttribute("data-target") === activeId;
-        link.classList.toggle("target-current", isActive);
-        link.setAttribute("aria-current", isActive ? "true" : "false");
-      });
-    };
+    const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".titik-bab-nav .nav-dot-item"));
+    if (navLinks.length === 0) return;
 
-    if (targets[0]) setActive(targets[0].id);
+    const supportsScrollTargetGroup =
+      typeof CSS !== "undefined" && CSS.supports?.("scroll-target-group: auto");
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting && entry.target.id) {
-            setActive(entry.target.id);
+    if (supportsScrollTargetGroup) {
+      const syncAriaCurrent = () => {
+        const currentLink = document.querySelector<HTMLAnchorElement>(".titik-bab-nav a:target-current");
+        navLinks.forEach((link) => {
+          link.setAttribute("aria-current", link === currentLink ? "true" : "false");
+        });
+      };
+      syncAriaCurrent();
+      document.addEventListener("scrollend", syncAriaCurrent, { passive: true });
+      cleanupTitikBab = () => document.removeEventListener("scrollend", syncAriaCurrent);
+    } else {
+      const targets = navLinks
+        .map((link) => {
+          const id = link.getAttribute("data-target");
+          return id ? document.getElementById(id) : null;
+        })
+        .filter((el): el is HTMLElement => el !== null);
+
+      const setActive = (activeId: string) => {
+        navLinks.forEach((link) => {
+          const isActive = link.getAttribute("data-target") === activeId;
+          link.classList.toggle("target-current", isActive);
+          link.setAttribute("aria-current", isActive ? "true" : "false");
+        });
+      };
+
+      if (targets[0]) setActive(targets[0].id);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting && entry.target.id) {
+              setActive(entry.target.id);
+            }
           }
-        }
-      },
-      { rootMargin: "-40% 0px -50% 0px", threshold: 0 }
-    );
+        },
+        { rootMargin: "-40% 0px -50% 0px", threshold: 0 }
+      );
 
-    targets.forEach((el) => observer.observe(el));
+      targets.forEach((el) => observer.observe(el));
+      cleanupTitikBab = () => observer.disconnect();
+    }
   }
+
+  document.addEventListener("astro:before-swap", () => {
+    cleanupTitikBab?.();
+    cleanupTitikBab = undefined;
+  });
+  document.addEventListener("astro:page-load", initTitikBab);
 </script>

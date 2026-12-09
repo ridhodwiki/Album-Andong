@@ -379,8 +379,17 @@ import Layout from "../layouts/Layout.astro";
 
     const isSafePath = (p?: string): p is string => Boolean(p && SAFE_PATH_RE.test(p) && !p.includes(".."));
 
-    const form = document.getElementById("form-sandi") as HTMLFormElement | null;
-    const inputSandi = document.getElementById("input-sandi") as HTMLInputElement | null;
+    let cleanupRahasiaPage: (() => void) | undefined;
+
+    function initRahasiaPage() {
+      cleanupRahasiaPage?.();
+      cleanupRahasiaPage = undefined;
+
+      const form = document.getElementById("form-sandi") as HTMLFormElement | null;
+      if (!form || form.dataset.vaultInit === "1") return;
+      form.dataset.vaultInit = "1";
+
+      const inputSandi = document.getElementById("input-sandi") as HTMLInputElement | null;
     const btnToggleSandi = document.getElementById("btn-toggle-sandi") as HTMLButtonElement | null;
     const iconSandiLihat = document.getElementById("icon-sandi-lihat");
     const iconSandiSembunyi = document.getElementById("icon-sandi-sembunyi");
@@ -1013,9 +1022,10 @@ import Layout from "../layouts/Layout.astro";
       stopActiveVideo();
     });
 
-    document.addEventListener("visibilitychange", () => {
+    const onVisibilityChange = () => {
       if (document.hidden && slideshowActive) setSlideshowActive(false);
-    });
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     // Click stage background outside the media card closes Lightbox cleanly
     lbStage?.addEventListener("click", (e) => {
@@ -1038,7 +1048,7 @@ import Layout from "../layouts/Layout.astro";
     }
 
     // Keyboard arrow navigation & touch swipe inside Lightbox
-    window.addEventListener("keydown", (e) => {
+    const onKeyDown = (e: KeyboardEvent) => {
       if (!lbDialog?.open) return;
       if (e.key === "ArrowLeft") {
         e.preventDefault();
@@ -1049,7 +1059,8 @@ import Layout from "../layouts/Layout.astro";
         setSlideshowActive(false);
         void renderLightboxSlide(activeLightboxIdx + 1);
       }
-    });
+    };
+    window.addEventListener("keydown", onKeyDown);
 
     let swipeStart: { x: number; y: number } | null = null;
     lbDialog?.addEventListener("touchstart", (e) => {
@@ -1066,11 +1077,27 @@ import Layout from "../layouts/Layout.astro";
       }
     }, { passive: true });
 
-    // Free decrypted Blob URLs when leaving the page
-    window.addEventListener("pagehide", () => {
+    const releaseMemory = () => {
+      setSlideshowActive(false);
+      stopActiveVideo();
+      lazyObserver?.disconnect();
+      lazyObserver = null;
       for (const url of blobCache.values()) URL.revokeObjectURL(url);
       blobCache.clear();
-    });
+      inFlightDecrypt.clear();
+      mediaCryptoKey = null;
+      allItems = [];
+      filteredItems = [];
+    };
+
+    // Free decrypted Blob URLs & listeners when leaving /rahasia
+    window.addEventListener("pagehide", releaseMemory);
+    cleanupRahasiaPage = () => {
+      releaseMemory();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pagehide", releaseMemory);
+    };
 
     function normalizePayloadItems(data: any): VaultItem[] {
       if (Array.isArray(data?.items) && data.items.length > 0) {
@@ -1153,5 +1180,12 @@ import Layout from "../layouts/Layout.astro";
         btnBuka.replaceChildren(openSpan);
       }
     });
+    }
+
+    document.addEventListener("astro:before-swap", () => {
+      cleanupRahasiaPage?.();
+      cleanupRahasiaPage = undefined;
+    });
+    document.addEventListener("astro:page-load", initRahasiaPage);
   </script>
 </Layout>

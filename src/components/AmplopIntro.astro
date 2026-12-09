@@ -121,7 +121,7 @@
   </div>
 </section>
 
-<script is:inline>
+<script is:inline data-astro-rerun>
   (function () {
     const SESSION_KEY = "andong-envelope-opened";
     const root = document.documentElement;
@@ -153,6 +153,7 @@
       if (finished) return;
       finished = true;
       window.removeEventListener("keydown", onKey);
+      document.removeEventListener("astro:before-swap", finish);
       root.classList.remove("envelope-sealed");
       el.remove();
     };
@@ -186,6 +187,7 @@
     btnOpen?.addEventListener("click", () => unseal(true));
     btnSilent?.addEventListener("click", () => unseal(false));
     window.addEventListener("keydown", onKey);
+    document.addEventListener("astro:before-swap", finish, { once: true });
 
     if (btnOpen) {
       requestAnimationFrame(() => btnOpen.focus({ preventScroll: true }));

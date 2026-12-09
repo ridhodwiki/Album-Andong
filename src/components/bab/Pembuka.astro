@@ -330,20 +330,28 @@ const checkpoints = [
 </header>
 
 <script>
-  const heroBtn = document.getElementById("btn-hero-music");
-  const heroText = document.getElementById("hero-music-text");
-  const heroPlay = document.getElementById("hero-music-play");
-  const heroPause = document.getElementById("hero-music-pause");
-
-  heroBtn?.addEventListener("click", () => {
-    document.dispatchEvent(new CustomEvent("andong:music-toggle"));
-  });
-
-  document.addEventListener("andong:music-state", ((e: CustomEvent<{ playing: boolean }>) => {
-    const playing = !!e.detail?.playing;
+  const syncHeroMusicUi = (playing: boolean) => {
+    const heroBtn = document.getElementById("btn-hero-music");
+    const heroText = document.getElementById("hero-music-text");
+    const heroPlay = document.getElementById("hero-music-play");
+    const heroPause = document.getElementById("hero-music-pause");
     heroBtn?.setAttribute("aria-pressed", playing ? "true" : "false");
     heroPlay?.classList.toggle("hidden", playing);
     heroPause?.classList.toggle("hidden", !playing);
     if (heroText) heroText.textContent = playing ? "Jeda Fade Into You" : "Putar Fade Into You";
+  };
+
+  document.addEventListener("andong:music-state", ((e: CustomEvent<{ playing: boolean }>) => {
+    syncHeroMusicUi(!!e.detail?.playing);
   }) as EventListener);
+
+  document.addEventListener("astro:page-load", () => {
+    const heroBtn = document.getElementById("btn-hero-music");
+    if (!heroBtn || heroBtn.dataset.bound === "1") return;
+    heroBtn.dataset.bound = "1";
+    heroBtn.addEventListener("click", () => {
+      document.dispatchEvent(new CustomEvent("andong:music-toggle"));
+    });
+    document.dispatchEvent(new CustomEvent("andong:music-query"));
+  });
 </script>

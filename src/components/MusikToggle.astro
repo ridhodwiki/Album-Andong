@@ -6,7 +6,7 @@ interface Props {
 const { audioSrc = "/audio/musik.mp3" } = Astro.props;
 ---
 
-<div class="fixed top-3.5 right-3.5 sm:top-4 sm:right-5 z-50">
+<div class="fixed top-3.5 right-3.5 sm:top-4 sm:right-5 z-50" transition:persist="musik-latar">
   <button
     id="btn-musik-toggle"
     type="button"
@@ -223,6 +223,14 @@ const { audioSrc = "/audio/musik.mp3" } = Astro.props;
   btn?.addEventListener("click", toggleMusic);
   document.addEventListener("andong:music-toggle", toggleMusic);
   document.addEventListener("andong:music-play", () => startPlayback(true));
+  document.addEventListener("andong:music-query", () => {
+    document.dispatchEvent(new CustomEvent("andong:music-state", { detail: { playing: isPlaying } }));
+  });
+  document.addEventListener("astro:before-swap", () => {
+    // Restore normal volume if navigating away while a video lightbox ducked audio
+    if (audio && isPlaying) audio.volume = 0.85;
+    persistState(isPlaying);
+  });
   window.addEventListener("pagehide", () => persistState(isPlaying));
   document.addEventListener("andong:music-duck", ((e: CustomEvent<{ duck: boolean }>) => {
     if (!audio || !isPlaying) return;

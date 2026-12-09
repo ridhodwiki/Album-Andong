@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
 import AmplopIntro from "../components/AmplopIntro.astro";
 import RelKetinggian from "../components/RelKetinggian.astro";
 import TitikBab from "../components/TitikBab.astro";
@@ -72,6 +73,7 @@ const ogImageUrl = Astro.site ? new URL(image, Astro.site).toString() : image;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <ClientRouter />
 
     <!-- Progressive MPA Speculation Rules (instant / <-> /rahasia prerender on hover, excludes ?ringan=*) -->
     <script is:inline type="speculationrules">
@@ -148,34 +150,33 @@ const ogImageUrl = Astro.site ? new URL(image, Astro.site).toString() : image;
     <script>
       import { isLightMode } from "../lib/gerak";
       const preference = matchMedia("(prefers-reduced-motion: reduce)");
-      let dispose: (() => void) | undefined;
+      let disposeScroll: (() => void) | undefined;
+      let disposeBgIo: (() => void) | undefined;
       let loading = false;
-      const update = async () => {
+
+      const cleanupPage = () => {
+        disposeScroll?.();
+        disposeScroll = undefined;
+        disposeBgIo?.();
+        disposeBgIo = undefined;
+      };
+
+      const syncCalmDataset = () => {
         const calm = isLightMode();
         document.documentElement.dataset.ringan = String(calm);
         document.documentElement.dataset.motion = calm ? "calm" : "full";
         const link = document.getElementById("mode-link") as HTMLAnchorElement | null;
-        if (link) { link.href = calm ? "?ringan=0" : "?ringan=1"; link.textContent = calm ? "Versi normal" : "Versi ringan"; }
-        if (calm || dispose || loading || !document.getElementById("pembuka")) return;
-        loading = true;
-        try { const { initScroll } = await import("../lib/scroll"); if (!isLightMode()) dispose = initScroll(); }
-        catch { document.documentElement.dataset.motion = "calm"; }
-        finally { loading = false; }
+        if (link) {
+          link.href = calm ? "?ringan=0" : "?ringan=1";
+          link.textContent = calm ? "Versi normal" : "Versi ringan";
+        }
+        return calm;
       };
-      preference.addEventListener("change", update);
-      window.addEventListener("pagehide", () => { dispose?.(); dispose = undefined; });
-      window.addEventListener("pageshow", () => { void update(); });
-      void update();
 
-      // Auto-pause offscreen & hidden-tab CSS background animations (conserves battery/GPU)
-      const syncTabHidden = () => {
-        document.documentElement.dataset.tabHidden = String(document.hidden);
-      };
-      document.addEventListener("visibilitychange", syncTabHidden);
-      syncTabHidden();
-
-      const deferredSections = Array.from(document.querySelectorAll<HTMLElement>("section.bab-deferred"));
-      if (deferredSections.length > 0) {
+      const setupDeferredBgObserver = () => {
+        disposeBgIo?.();
+        const deferredSections = Array.from(document.querySelectorAll<HTMLElement>("section.bab-deferred"));
+        if (deferredSections.length === 0) return;
         const supportsCV = "contentVisibility" in document.documentElement.style;
         const io = new IntersectionObserver(
           (entries) => {
@@ -185,16 +186,75 @@ const ogImageUrl = Astro.site ? new URL(image, Astro.site).toString() : image;
           },
           { rootMargin: "200px 0px" }
         );
+        const cvHandlers: Array<[HTMLElement, EventListener]> = [];
         deferredSections.forEach((sec) => {
           sec.dataset.bgPaused = "true";
           io.observe(sec);
           if (supportsCV) {
-            sec.addEventListener("contentvisibilityautostatechange", ((e: Event & { skipped?: boolean }) => {
+            const onCv = ((e: Event & { skipped?: boolean }) => {
               if (e.skipped) sec.dataset.bgPaused = "true";
-            }) as EventListener);
+            }) as EventListener;
+            sec.addEventListener("contentvisibilityautostatechange", onCv);
+            cvHandlers.push([sec, onCv]);
           }
         });
-      }
+        disposeBgIo = () => {
+          io.disconnect();
+          for (const [sec, fn] of cvHandlers) {
+            sec.removeEventListener("contentvisibilityautostatechange", fn);
+          }
+        };
+      };
+
+      const update = async () => {
+        const calm = syncCalmDataset();
+        setupDeferredBgObserver();
+        if (calm || disposeScroll || loading || !document.getElementById("pembuka")) return;
+        loading = true;
+        try {
+          const { initScroll } = await import("../lib/scroll");
+          if (!isLightMode() && document.getElementById("pembuka")) {
+            disposeScroll = initScroll();
+          }
+        } catch {
+          document.documentElement.dataset.motion = "calm";
+        } finally {
+          loading = false;
+        }
+      };
+
+      // Auto-pause CSS background animations when tab is hidden
+      const syncTabHidden = () => {
+        document.documentElement.dataset.tabHidden = String(document.hidden);
+      };
+      document.addEventListener("visibilitychange", syncTabHidden);
+      syncTabHidden();
+
+      preference.addEventListener("change", () => {
+        if (isLightMode()) {
+          disposeScroll?.();
+          disposeScroll = undefined;
+        }
+        void update();
+      });
+      document.addEventListener("astro:before-swap", (ev: Event) => {
+        cleanupPage();
+        const swapEv = ev as Event & { newDocument?: Document; to?: URL };
+        const nextIntro = swapEv.newDocument?.getElementById("amplop-intro");
+        if (!nextIntro) return;
+        let alreadyOpened = false;
+        try {
+          alreadyOpened = sessionStorage.getItem("andong-envelope-opened") === "1";
+        } catch {}
+        if (isLightMode() || Boolean(swapEv.to?.hash) || alreadyOpened) {
+          swapEv.newDocument?.documentElement.classList.add("intro-skip");
+          nextIntro.remove();
+        }
+      });
+      document.addEventListener("astro:after-swap", syncCalmDataset);
+      document.addEventListener("astro:page-load", () => { void update(); });
+      window.addEventListener("pagehide", cleanupPage);
+      window.addEventListener("pageshow", () => { void update(); });
     </script>
   </body>
 </html>
