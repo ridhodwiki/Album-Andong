@@ -591,6 +591,10 @@ html.intro-skip #amplop-intro {
   transform: translateX(clamp(1rem, 4vw, 3rem));
 }
 
+html.envelope-sealed {
+  overflow: hidden;
+}
+
 html.envelope-sealed .enter-draft-rule,
 html.envelope-sealed .enter-seam-stitch,
 html.envelope-sealed .enter-headline,
@@ -740,35 +744,7 @@ html.envelope-sealed .enter-footer {
   }
 }
 
-/* Progressive MPA cross-document & shared-element view transitions (/ <-> /rahasia) */
-@keyframes vt-slide-out-left {
-  to {
-    transform: translateX(-3%);
-    opacity: 0;
-  }
-}
-
-@keyframes vt-slide-in-right {
-  from {
-    transform: translateX(3%);
-    opacity: 0;
-  }
-}
-
-@keyframes vt-slide-out-right {
-  to {
-    transform: translateX(3%);
-    opacity: 0;
-  }
-}
-
-@keyframes vt-slide-in-left {
-  from {
-    transform: translateX(-3%);
-    opacity: 0;
-  }
-}
-
+/* Secret envelope unfold & slideshow progress animations */
 @keyframes secret-flap-unfold {
   from {
     transform: perspective(900px) rotateX(0deg);
@@ -820,22 +796,6 @@ html.envelope-sealed .enter-footer {
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  :active-view-transition-type(to-secret)::view-transition-old(root) {
-    animation-name: vt-slide-out-left;
-  }
-
-  :active-view-transition-type(to-secret)::view-transition-new(root) {
-    animation-name: vt-slide-in-right;
-  }
-
-  :active-view-transition-type(to-album)::view-transition-old(root) {
-    animation-name: vt-slide-out-right;
-  }
-
-  :active-view-transition-type(to-album)::view-transition-new(root) {
-    animation-name: vt-slide-in-left;
-  }
-
   html:not([data-ringan="true"]) #kotak-kunci.is-unsealing #secret-card-flap {
     transform-origin: 50% 0%;
     animation: secret-flap-unfold 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -875,10 +835,9 @@ html.envelope-sealed .enter-footer {
   transform: scale(1.1);
 }
 
-/* Defer below-the-fold chapter layout/paint work (synced with ScrollTrigger via contentvisibilityautostatechange) */
+/* Keep full chapter geometry accurate for smooth anchor jumps & ScrollTrigger; offscreen bg animations pause via IntersectionObserver */
 .bab-deferred {
-  content-visibility: auto;
-  contain-intrinsic-size: auto none auto 950px;
+  position: relative;
 }
 
 /* Compositor-only atmospheric background animations (Lautan Awan, Langit Cerah, Sunrise, Night Stars) */
@@ -1210,5 +1169,4 @@ html[data-motion="full"] .carousel-slot { display: flex; }
 @media (prefers-reduced-motion: reduce) { .carousel-slot { display: none !important; } }
 
 html[data-ringan="true"] #langit-flare { display: none; }
-html[data-ringan="true"] #meter-progress-bar { transform: scaleY(1) !important; }
 #sunrise .carousel-slot { color: var(--sunrise-ink, #231926); }

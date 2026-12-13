@@ -18,7 +18,7 @@ import { buatKunciMedia, imporKunciMedia, enkripsiBiner } from "../src/lib/kript
 
 const execFileAsync = promisify(execFile);
 
-const DRIVE_FOLDER_ID = "1MvhMcS__H3ny5-QVUTRGDR5Is50XkVlL";
+const DRIVE_FOLDER_ID = (process.env.DRIVE_FOLDER_ID || "").trim();
 const ROOT = process.cwd();
 const RAW_DIR = path.resolve(ROOT, "private", "drive-raw");
 const STAGE_DIR = path.resolve(ROOT, "private", "rahasia-staging");
@@ -103,6 +103,9 @@ function isValidMediaMagic(buf: Buffer, ext: string): boolean {
 }
 
 async function listDriveFiles(): Promise<DriveEntry[]> {
+  if (!DRIVE_FOLDER_ID) {
+    throw new Error("Environment variable DRIVE_FOLDER_ID wajib disetel (contoh: $env:DRIVE_FOLDER_ID=\"...\").");
+  }
   const url = `https://drive.google.com/embeddedfolderview?id=${DRIVE_FOLDER_ID}#list`;
   const res = await fetch(url, { redirect: "follow" });
   if (!res.ok) throw new Error(`Gagal membuka folder Drive: HTTP ${res.status}`);

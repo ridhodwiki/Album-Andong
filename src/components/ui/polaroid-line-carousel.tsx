@@ -173,8 +173,18 @@ export default function PolaroidLineCarousel({
   React.useEffect(() => {
     sim.current.a = new Array(n).fill(0);
     sim.current.w = new Array(n).fill(0);
-    goTo(0);
-  }, [n, goTo]);
+    sim.current.off = 0;
+    sim.current.target = 0;
+    activeRef.current = 0;
+    setActive(0);
+  }, [n]);
+
+  // Keep current active slide aligned when responsive card spacing changes
+  React.useEffect(() => {
+    const aligned = clamp(activeRef.current, 0, Math.max(0, n - 1)) * spacing;
+    sim.current.target = aligned;
+    sim.current.off = aligned;
+  }, [spacing, n]);
 
   // Handle Resize
   React.useEffect(() => {
@@ -256,11 +266,22 @@ export default function PolaroidLineCarousel({
       }
     };
 
+    const syncActiveVideoPlayback = () => {
+      const activeVid = videos.current[activeRef.current];
+      if (!activeVid) return;
+      if (visible && !document.hidden) {
+        void activeVid.play().catch(() => {});
+      } else {
+        activeVid.pause();
+      }
+    };
+
     raf = requestAnimationFrame(frame);
     const io = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(raf);
       visible = entry.isIntersecting;
-      if (visible) {
+      syncActiveVideoPlayback();
+      if (visible && !document.hidden) {
         lt = performance.now();
         raf = requestAnimationFrame(frame);
       }
@@ -268,6 +289,7 @@ export default function PolaroidLineCarousel({
     io.observe(el);
     const visibility = () => {
       cancelAnimationFrame(raf);
+      syncActiveVideoPlayback();
       if (visible && !document.hidden) { lt = performance.now(); raf = requestAnimationFrame(frame); }
     };
     document.addEventListener("visibilitychange", visibility);
@@ -347,6 +369,21 @@ export default function PolaroidLineCarousel({
     drag.current = null;
   };
 
+  // Pointer cancel (e.g. mobile vertical scroll takeover): abort drag without triggering a false tap/Lightbox open
+  const onCancel = (e: React.PointerEvent) => {
+    if (!drag.current) return;
+    setDragging(false);
+    try {
+      if (stageRef.current?.hasPointerCapture(e.pointerId)) {
+        stageRef.current?.releasePointerCapture(e.pointerId);
+      }
+    } catch {}
+    if (drag.current.moved) {
+      goTo(nearestAt(sim.current.off, spacing, n));
+    }
+    drag.current = null;
+  };
+
   const step = (dir: number) => {
     goTo(clamp(activeRef.current + dir, 0, n - 1));
   };
@@ -398,7 +435,7 @@ export default function PolaroidLineCarousel({
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
-        onPointerCancel={onUp}
+        onPointerCancel={onCancel}
       >
         <svg className="pl-string" aria-hidden="true">
           <path ref={pathRef} fill="none" stroke={string} strokeWidth="1.5" strokeLinecap="round" />

@@ -11,24 +11,24 @@ const babList = [
 ---
 
 <nav
-  class="titik-bab-nav fixed right-5 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-end gap-2 select-none"
+  class="titik-bab-nav pointer-events-none fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-end gap-1.5 select-none"
   aria-label="Daftar Bab Pendakian"
 >
   {babList.map((bab) => (
     <a
       href={`#${bab.id}`}
-      class="nav-dot-item group flex items-center gap-2 py-0.5 px-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B9312C]"
+      class="nav-dot-item group relative pointer-events-auto inline-flex items-center justify-center p-1 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B9312C]"
       data-target={bab.id}
       aria-label={`${bab.num}. ${bab.label}`}
     >
       <span
         aria-hidden="true"
-        class="text-xs font-mono font-medium px-2 py-0.5 rounded bg-[#1F1F1F] text-[#FAF5E8] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all duration-150 translate-x-1 group-hover:translate-x-0"
+        class="pointer-events-none absolute right-full mr-2 whitespace-nowrap text-xs font-mono font-medium px-2 py-0.5 rounded bg-[#1F1F1F] text-[#FAF5E8] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-[opacity,transform] duration-150 translate-x-1 group-hover:translate-x-0 group-focus-visible:translate-x-0"
       >
         {bab.label}
       </span>
       <span
-        class="dot-indicator w-7 h-7 rounded-full bg-[#FAF5E8] border-[1.5px] border-[#1F1F1F] text-[#1F1F1F] font-mono text-[11px] font-semibold inline-flex items-center justify-center transition-all duration-200 group-hover:border-[#B9312C] group-hover:text-[#9E2521] shadow-xs"
+        class="dot-indicator w-7 h-7 rounded-full bg-[#FAF5E8] border-[1.5px] border-[#1F1F1F] text-[#1F1F1F] font-mono text-[11px] font-semibold inline-flex items-center justify-center transition-[background-color,border-color,color,transform] duration-200 group-hover:border-[#B9312C] group-hover:text-[#9E2521] shadow-xs"
       >
         {bab.num}
       </span>
@@ -57,8 +57,12 @@ const babList = [
         });
       };
       syncAriaCurrent();
+      window.addEventListener("scrollend", syncAriaCurrent, { passive: true });
       document.addEventListener("scrollend", syncAriaCurrent, { passive: true });
-      cleanupTitikBab = () => document.removeEventListener("scrollend", syncAriaCurrent);
+      cleanupTitikBab = () => {
+        window.removeEventListener("scrollend", syncAriaCurrent);
+        document.removeEventListener("scrollend", syncAriaCurrent);
+      };
     } else {
       const targets = navLinks
         .map((link) => {
@@ -93,6 +97,7 @@ const babList = [
     }
   }
 
+  initTitikBab();
   document.addEventListener("astro:before-swap", () => {
     cleanupTitikBab?.();
     cleanupTitikBab = undefined;

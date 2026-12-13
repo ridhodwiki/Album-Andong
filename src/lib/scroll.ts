@@ -45,7 +45,10 @@ export function initScroll() {
       let tick: ((time: number) => void) | null = null;
 
       if (!isCalm) {
-        lenis = new Lenis({ duration: 1.1, smoothWheel: true, anchors: true });
+        // Disable Lenis's built-in anchors listener so it never collides with Astro ClientRouter;
+        // same-page #hash clicks are handled cleanly by the unified capture handler in Layout.astro.
+        lenis = new Lenis({ duration: 1.1, smoothWheel: true, anchors: false });
+        (window as unknown as { __andongLenis?: Lenis | null }).__andongLenis = lenis;
         if (location.hash.length > 1) {
           let hashId = location.hash.slice(1);
           try {
@@ -129,38 +132,6 @@ export function initScroll() {
           yoyo: true,
           ease: "power1.inOut",
         });
-
-        // Elevation Rail (#pembuka -> #puncak, GPU scaleY + readout)
-        const rail = document.getElementById("rel-ketinggian-mobile");
-        if (rail) {
-          const base = Number(rail.dataset.base);
-          const summit = Number(rail.dataset.summit);
-          const labels = document.querySelectorAll("#live-elevasi-angka, #live-elevasi-mobile");
-          const bar = document.getElementById("meter-progress-bar");
-          const setBarScale = bar ? gsap.quickSetter(bar, "scaleY") : null;
-          let lastMeter = -1;
-          const applyElevation = (progress: number) => {
-            const meter = Math.round(base + (summit - base) * progress);
-            if (meter !== lastMeter) {
-              lastMeter = meter;
-              const label = `${meter.toLocaleString("id-ID")} mdpl`;
-              labels.forEach((el) => {
-                el.textContent = label;
-              });
-            }
-            setBarScale?.(progress);
-          };
-          if (bar) gsap.set(bar, { transformOrigin: "bottom" });
-          applyElevation(0);
-          ScrollTrigger.create({
-            trigger: "#pembuka",
-            start: "top top",
-            endTrigger: "#puncak",
-            end: "top top",
-            onUpdate: (self) => applyElevation(self.progress),
-            onRefresh: (self) => applyElevation(self.progress),
-          });
-        }
       }
 
       // Shared Chapter Seam Scissors, Paper Unfold Headers & Grain Trail (DOM order)
@@ -546,14 +517,14 @@ export function initScroll() {
         });
       }
 
-      // 8. Desktop-only subtle opposite-column micro parallax on non-featured gallery plates
+      // 8. Desktop-only subtle opposite-column micro parallax on outer gallery wrappers (never clashes with Motion hover/tap)
       if (!isCalm && desktop) {
         ["#sabana", "#puncak", "#langit-cerah", "#sunrise"].forEach((chapterId) => {
           const leftCards = document.querySelectorAll<HTMLElement>(
-            `${chapterId} [data-gallery-card][data-featured="false"][data-col="0"]`
+            `${chapterId} [data-gallery-wrap][data-featured="false"][data-col="0"]`
           );
           const rightCards = document.querySelectorAll<HTMLElement>(
-            `${chapterId} [data-gallery-card][data-featured="false"][data-col="2"]`
+            `${chapterId} [data-gallery-wrap][data-featured="false"][data-col="2"]`
           );
           if (leftCards.length > 0) {
             gsap.fromTo(
@@ -590,7 +561,7 @@ export function initScroll() {
         });
       }
 
-      // Debounced refresh when React Galeri islands mount/expand or content-visibility chapters reveal
+      // Debounced refresh when React Galeri islands mount/expand
       let refreshTimer: number | undefined;
       const refresh = () => {
         window.clearTimeout(refreshTimer);
@@ -600,21 +571,15 @@ export function initScroll() {
         }, 80);
       };
       document.addEventListener("galeri-ready", refresh);
-      const deferredChapters = Array.from(document.querySelectorAll<HTMLElement>("section.bab-deferred"));
-      deferredChapters.forEach((sec) => sec.addEventListener("contentvisibilityautostatechange", refresh));
 
       return () => {
         window.clearTimeout(refreshTimer);
         if (tick) gsap.ticker.remove(tick);
+        const win = window as unknown as { __andongLenis?: Lenis | null };
+        if (win.__andongLenis === lenis) win.__andongLenis = null;
         lenis?.destroy();
         document.removeEventListener("visibilitychange", visibility);
         document.removeEventListener("galeri-ready", refresh);
-        deferredChapters.forEach((sec) => sec.removeEventListener("contentvisibilityautostatechange", refresh));
-        document
-          .querySelectorAll("#live-elevasi-angka, #live-elevasi-mobile")
-          .forEach((el) => {
-            el.textContent = `${document.getElementById("rel-ketinggian-mobile")?.dataset.summit ?? 1726} mdpl`;
-          });
       };
     }
   );

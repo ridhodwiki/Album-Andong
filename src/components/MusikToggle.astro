@@ -179,6 +179,21 @@ const { audioSrc = "/audio/musik.mp3" } = Astro.props;
 
   if (audio) {
     audio.volume = 0.85;
+    audio.addEventListener("play", () => {
+      if (!isPlaying) {
+        isPlaying = true;
+        syncUI(true);
+        persistState(true);
+      }
+    });
+    audio.addEventListener("pause", () => {
+      // Keep UI synced if audio is paused externally (OS media keys, headphone unplug, iOS video interruption)
+      if (isPlaying && !noiseNode) {
+        isPlaying = false;
+        syncUI(false);
+        persistState(false);
+      }
+    });
     audio.addEventListener("timeupdate", () => {
       updateProgressBar();
       const wholeSec = Math.floor(audio.currentTime);

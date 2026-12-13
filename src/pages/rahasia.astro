@@ -3,17 +3,20 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title="Untuk Kamu — Amplop Pribadi" noindex={true}>
+  <!-- Fixed Top Back Navigation (kept outside .tissue-surface so contain:paint never breaks position:fixed) -->
+  <div class="fixed top-3.5 left-3.5 sm:top-4 sm:left-5 z-40">
+    <a
+      href="/"
+      data-ui="backToAlbum"
+      aria-label="Kembali ke Album"
+      class="h-11 inline-flex items-center gap-1.5 text-xs font-mono text-[#1F1F1F] hover:text-[#9E2521] transition-colors px-3 sm:px-3.5 rounded-md bg-[#FAF5E8] border-[1.5px] border-[#1F1F1F] hover:border-dashed hover:border-[#B9312C] shadow-md whitespace-nowrap"
+    >
+      <span class="hidden sm:inline">← Kembali ke Album</span>
+      <span class="sm:hidden">← Album</span>
+    </a>
+  </div>
+
   <div data-tema="rahasia" class="tissue-surface min-h-screen w-full flex flex-col justify-between items-center px-4 sm:px-8 pt-[4.75rem] pb-20 relative bg-[#1A1918] text-[#F4EBD6] overflow-hidden">
-    <!-- Top Back Navigation -->
-    <div class="fixed top-3.5 left-3.5 sm:top-4 sm:left-5 z-40">
-      <a
-        href="/"
-        data-ui="backToAlbum"
-        class="h-11 inline-flex items-center gap-2 text-xs font-mono text-[#1F1F1F] hover:text-[#9E2521] transition px-3.5 rounded-md bg-[#FAF5E8] border-[1.5px] border-[#1F1F1F] hover:border-dashed hover:border-[#B9312C] shadow-md"
-      >
-        ← Kembali ke Album
-      </a>
-    </div>
 
     <!-- Envelope Drafting Top Rule & Red Cutting Seam -->
     <div class="relative z-10 w-full max-w-5xl mx-auto">
@@ -94,7 +97,7 @@ import Layout from "../layouts/Layout.astro";
           Amplop ini berisi surat, foto, dan video pribadi terenkripsi di browser. Masukkan kata sandi untuk membuka segel.
         </p>
 
-        <form id="form-sandi" class="space-y-4 text-left">
+        <form id="form-sandi" method="dialog" class="space-y-4 text-left">
           <div>
             <label for="input-sandi" data-ui="secretPassLabel" class="block text-xs font-mono text-[#1F1F1F] uppercase tracking-wider font-semibold mb-2">
               Kata Sandi Rahasia
@@ -432,6 +435,7 @@ import Layout from "../layouts/Layout.astro";
     const btnKunciBrankas = document.getElementById("btn-kunci-brankas") as HTMLButtonElement | null;
 
     let mediaCryptoKey: CryptoKey | null = null;
+    let vaultGeneration = 0;
     let allItems: VaultItem[] = [];
     let filteredItems: VaultItem[] = [];
     let visibleCount = BATCH_SIZE;
@@ -487,14 +491,21 @@ import Layout from "../layouts/Layout.astro";
 
       if (!mediaCryptoKey) throw new Error("Kunci media belum siap.");
       const key = mediaCryptoKey;
+      const gen = vaultGeneration;
 
       const task = (async () => {
         const res = await fetch(src);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const encBuf = new Uint8Array(await res.arrayBuffer());
+        if (gen !== vaultGeneration) throw new Error("Brankas sudah dikunci.");
         const plainBytes = await dekripsiBiner(encBuf, key);
+        if (gen !== vaultGeneration) throw new Error("Brankas sudah dikunci.");
         const blob = new Blob([plainBytes as BlobPart], { type: mime });
         const objectUrl = URL.createObjectURL(blob);
+        if (gen !== vaultGeneration) {
+          URL.revokeObjectURL(objectUrl);
+          throw new Error("Brankas sudah dikunci.");
+        }
         blobCache.set(src, objectUrl);
         return objectUrl;
       })();
@@ -774,7 +785,12 @@ import Layout from "../layouts/Layout.astro";
       if (active && lbDialog?.open && filteredItems.length > 1) {
         const activeVid = lbMediaHost?.querySelector("video");
         if (activeVid) {
-          bindVideoSlideshowAdvance(activeVid, lightboxRenderToken);
+          if (activeVid.ended) {
+            void renderLightboxSlide(activeLightboxIdx + 1);
+          } else {
+            if (activeVid.paused) void activeVid.play().catch(() => {});
+            bindVideoSlideshowAdvance(activeVid, lightboxRenderToken);
+          }
         } else {
           schedulePhotoSlideshowAdvance(lightboxRenderToken);
         }
@@ -975,6 +991,7 @@ import Layout from "../layouts/Layout.astro";
     }
 
     function lockVault() {
+      vaultGeneration++;
       closeLightbox();
       lazyObserver?.disconnect();
       for (const url of blobCache.values()) URL.revokeObjectURL(url);
@@ -1072,12 +1089,14 @@ import Layout from "../layouts/Layout.astro";
       const dx = e.changedTouches[0].clientX - swipeStart.x;
       const dy = e.changedTouches[0].clientY - swipeStart.y;
       swipeStart = null;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) && filteredItems.length > 1) {
+        setSlideshowActive(false);
         void renderLightboxSlide(dx > 0 ? activeLightboxIdx - 1 : activeLightboxIdx + 1);
       }
     }, { passive: true });
 
     const releaseMemory = () => {
+      vaultGeneration++;
       setSlideshowActive(false);
       stopActiveVideo();
       lazyObserver?.disconnect();
@@ -1090,13 +1109,14 @@ import Layout from "../layouts/Layout.astro";
       filteredItems = [];
     };
 
-    // Free decrypted Blob URLs & listeners when leaving /rahasia
-    window.addEventListener("pagehide", releaseMemory);
+    // Re-lock UI & free Blob URLs on pagehide so returning via bfcache never shows revoked broken images
+    const onPageHide = () => lockVault();
+    window.addEventListener("pagehide", onPageHide);
     cleanupRahasiaPage = () => {
       releaseMemory();
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("pagehide", releaseMemory);
+      window.removeEventListener("pagehide", onPageHide);
     };
 
     function normalizePayloadItems(data: any): VaultItem[] {
@@ -1182,6 +1202,7 @@ import Layout from "../layouts/Layout.astro";
     });
     }
 
+    initRahasiaPage();
     document.addEventListener("astro:before-swap", () => {
       cleanupRahasiaPage?.();
       cleanupRahasiaPage = undefined;

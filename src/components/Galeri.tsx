@@ -122,8 +122,10 @@ export default function Galeri({
         <div className="w-full max-w-6xl px-0.5 sm:px-4 md:px-6 mt-1">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 md:gap-7 items-start">
             {visibleGridSlides.map((s, idx) => {
+              const hasDesktopFeatured = tampil === "keduanya" && visibleGridSlides.length !== 3;
               const isMobileFeatured = idx === 0 && tampil === "keduanya";
-              const isDesktopFeatured = isMobileFeatured && visibleGridSlides.length !== 3;
+              const isDesktopFeatured = isMobileFeatured && hasDesktopFeatured;
+              const desktopCol = (idx + (hasDesktopFeatured && idx > 0 ? 1 : 0)) % 3;
               const isLandscape = s.jenis !== "video" && !!s.width && !!s.height && s.width > s.height;
               const aspectClass = isLandscape
                 ? "aspect-[4/3]"
@@ -131,6 +133,13 @@ export default function Galeri({
                   ? "aspect-[4/5]"
                   : "aspect-[3/4] sm:aspect-[4/5]";
               return (
+                <div
+                  key={idx}
+                  data-gallery-wrap
+                  data-col={desktopCol}
+                  data-featured={isDesktopFeatured ? "true" : "false"}
+                  className={isMobileFeatured ? (isDesktopFeatured ? "col-span-2 lg:col-span-2" : "col-span-2 lg:col-span-1") : ""}
+                >
                 <motion.button
                   initial={idx >= INITIAL_GRID_COUNT && animated ? { opacity: 0, scale: 0.94, y: 18 } : false}
                   animate={idx >= INITIAL_GRID_COUNT && animated ? { opacity: 1, scale: 1, y: 0 } : undefined}
@@ -138,14 +147,9 @@ export default function Galeri({
                   whileTap={animated ? { scale: 0.98 } : undefined}
                   transition={{ type: "spring", stiffness: 320, damping: 24 }}
                   type="button"
-                  key={idx}
                   onClick={() => handleOpen(s, idx)}
                   data-gallery-card
-                  data-col={idx % 3}
-                  data-featured={isDesktopFeatured ? "true" : "false"}
-                  className={`group cursor-pointer text-left bg-[#FAF5E8] border-[1.5px] border-[#1F1F1F]/30 hover:border-dashed hover:border-[#B9312C] p-2 sm:p-3 pb-3 sm:pb-4 rounded-sm shadow-[0_4px_14px_rgba(31,31,31,0.1)] hover:shadow-[0_14px_28px_rgba(31,31,31,0.18)] transition-colors ${
-                    isMobileFeatured ? (isDesktopFeatured ? "col-span-2 lg:col-span-2" : "col-span-2 lg:col-span-1") : ""
-                  }`}
+                  className="w-full group cursor-pointer text-left bg-[#FAF5E8] border-[1.5px] border-[#1F1F1F]/30 hover:border-dashed hover:border-[#B9312C] p-2 sm:p-3 pb-3 sm:pb-4 rounded-sm shadow-[0_4px_14px_rgba(31,31,31,0.1)] hover:shadow-[0_14px_28px_rgba(31,31,31,0.18)] transition-colors"
                 >
                   <div className={`relative ${aspectClass} overflow-hidden bg-[#E7DEC9] rounded-[1px]`}>
                     {/* Circled Pattern Piece Number */}
@@ -216,6 +220,7 @@ export default function Galeri({
                     </p>
                   )}
                 </motion.button>
+                </div>
               );
             })}
           </div>

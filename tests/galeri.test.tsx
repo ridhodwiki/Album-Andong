@@ -34,9 +34,9 @@ it("renders video items in both the clothesline carousel and the gallery grid", 
   expect(html).toContain('Video');
 });
 
-it("restores focus without scrolling when closing the lightbox", () => {
+it("restores focus without scrolling when closing the lightbox and skips double-close", () => {
   const focus = vi.fn();
-  const dialog = { showModal: vi.fn(), close: vi.fn() };
+  const dialog = { open: false, showModal: vi.fn(() => { dialog.open = true; }), close: vi.fn(() => { dialog.open = false; }) };
   vi.stubGlobal("document", { activeElement: { focus } });
 
   const cleanup = openLightboxDialog(dialog);
@@ -45,4 +45,21 @@ it("restores focus without scrolling when closing the lightbox", () => {
   cleanup();
   expect(dialog.close).toHaveBeenCalledOnce();
   expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+
+  // Calling cleanup when native CloseWatcher already closed the dialog must not throw/double-close
+  const dialogClosed = { open: false, showModal: vi.fn(), close: vi.fn() };
+  const cleanupClosed = openLightboxDialog(dialogClosed);
+  cleanupClosed();
+  expect(dialogClosed.close).not.toHaveBeenCalled();
+});
+
+it("computes accurate 3-column wrapper indices when the first card spans two columns", () => {
+  const html = renderToStaticMarkup(createElement(Galeri, { tampil: "keduanya", slides: [
+    { image: "/1.webp", title: "Satu" },
+    { image: "/2.webp", title: "Dua" },
+    { image: "/3.webp", title: "Tiga" },
+    { image: "/4.webp", title: "Empat" },
+  ] }));
+  const cols = [...html.matchAll(/data-gallery-wrap="true" data-col="(\d)"/g)].map((m) => Number(m[1]));
+  expect(cols).toEqual([0, 2, 0, 1]);
 });

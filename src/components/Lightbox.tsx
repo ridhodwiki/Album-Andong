@@ -11,11 +11,11 @@ export type LightboxProps = {
   onIndexChange: (index: number) => void;
 };
 
-export function openLightboxDialog(dialog: Pick<HTMLDialogElement, "showModal" | "close">) {
+export function openLightboxDialog(dialog: Pick<HTMLDialogElement, "showModal" | "close"> & { open?: boolean }) {
   const trigger = document.activeElement as HTMLElement | null;
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
   return () => {
-    dialog.close();
+    if (dialog.open !== false) dialog.close();
     trigger?.focus({ preventScroll: true });
   };
 }
@@ -100,6 +100,9 @@ export default function Lightbox({
       onCancel={(e) => {
         e.preventDefault();
         onClose();
+      }}
+      onClose={() => {
+        if (isOpen) onClose();
       }}
       className="lightbox-dialog fixed inset-0 z-[100] m-0 h-full w-full max-w-none max-h-none border-0 bg-[#1A1918]/95 p-0 text-[#F4EBD6] flex flex-col justify-between overflow-y-auto outline-none"
       data-lenis-prevent

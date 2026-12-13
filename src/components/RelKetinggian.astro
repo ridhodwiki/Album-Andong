@@ -1,56 +1,352 @@
 ---
+import {
+  DESKTOP_CHART,
+  DESKTOP_PATHS,
+  DESKTOP_STATION_COORDS,
+  ELEVATION_GAIN_M,
+  MOBILE_PATHS,
+  MOBILE_SPARK,
+  sampleElevationProfile,
+} from "../lib/elevasi";
+
 interface Props {
   basecampMdpl?: number;
   puncakMdpl?: number;
 }
 
 const { basecampMdpl = 1300, puncakMdpl = 1726 } = Astro.props;
+const initial = sampleElevationProfile(0);
+const guideYTop = DESKTOP_CHART.padTop + 4;
+const guideYMid = Math.round((DESKTOP_CHART.padTop + DESKTOP_CHART.height - DESKTOP_CHART.padBottom) / 2);
+const guideYBot = DESKTOP_CHART.height - DESKTOP_CHART.padBottom;
 ---
 
-<!-- Desktop Side Measuring-Tape Elevation Rail -->
+<!-- Desktop Bottom-Left Strava-Style Mountain Elevation Profile Card (Home Sewing Pattern Theme) -->
 <aside
   id="rel-ketinggian-desktop"
-  class="fixed left-5 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-2.5 select-none pointer-events-none bg-[#FAF5E8] border-[1.5px] border-[#1F1F1F] rounded-md px-2.5 py-3 shadow-[0_8px_22px_rgba(31,31,31,0.14)]"
-  aria-hidden="true"
+  class="fixed bottom-4 left-4 z-40 hidden lg:block w-[236px] select-none bg-[#FAF5E8] text-[#1F1F1F] border-[1.5px] border-[#1F1F1F] rounded-md shadow-[0_8px_22px_rgba(31,31,31,0.14)] overflow-hidden transition-[width] duration-200"
+  aria-label="Profil Elevasi Gunung Andong Via Pendem"
+  data-collapsed="false"
 >
-  <div class="flex flex-col items-center text-[11px] tracking-wider font-mono text-[#1F1F1F] uppercase leading-tight">
-    <span class="font-semibold">Puncak</span>
-    <span class="font-bold text-[#9E2521] tabular-nums">{puncakMdpl}m</span>
+  <!-- Top Bar: Trail Label + Collapse Toggle -->
+  <div class="flex items-center justify-between gap-2 px-3 py-2 border-b border-dashed border-[#1F1F1F]/25">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="w-2 h-2 rounded-full bg-[#B9312C] shrink-0" aria-hidden="true"></span>
+      <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#433D35] truncate">
+        Via Pendem · +{ELEVATION_GAIN_M} m
+      </span>
+    </div>
+    <button
+      id="btn-rel-collapse"
+      type="button"
+      aria-expanded="true"
+      aria-controls="rel-grafik-body"
+      aria-label="Lipat grafik elevasi"
+      class="w-6 h-6 -mr-1 rounded inline-flex items-center justify-center text-[#1F1F1F] hover:text-[#9E2521] hover:bg-[#ECE0C4] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B9312C]"
+    >
+      <svg
+        id="rel-collapse-icon"
+        width="13"
+        height="13"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="transition-transform duration-200"
+        aria-hidden="true"
+      >
+        <polyline points="4 6 8 10 12 6" />
+      </svg>
+    </button>
   </div>
 
-  <!-- Calibrated Grain-Line Gauge -->
-  <div class="relative w-[3px] h-40 bg-[#1F1F1F]/18 rounded-full overflow-hidden my-1">
-    <div
-      id="meter-progress-bar"
-      class="absolute bottom-0 left-0 w-full bg-[#B9312C] rounded-full transition-all duration-150"
-      style="height: 100%; transform: scaleY(0); transform-origin: bottom;"
-    ></div>
-  </div>
-
-  <div class="flex flex-col items-center text-[11px] tracking-wider font-mono text-[#433D35] uppercase leading-tight">
-    <span class="font-semibold">Pendem</span>
-    <span class="tabular-nums">{basecampMdpl}m</span>
-  </div>
-
-  <!-- Live Dynamic Indicator Readout -->
-  <div class="mt-1 px-2 py-1 rounded bg-[#1F1F1F] text-[#FAF5E8] flex items-center gap-1.5">
-    <span class="w-1.5 h-1.5 rounded-full bg-[#F2D28A]"></span>
-    <span id="live-elevasi-angka" class="font-mono text-[11px] font-semibold tabular-nums">
-      {basecampMdpl.toLocaleString("id-ID")} mdpl
+  <!-- Live Readout Row (Always Visible — Doubles as Collapsed Pill) -->
+  <div class="flex items-baseline justify-between gap-2 px-3 py-2">
+    <div class="min-w-0">
+      <div class="flex items-baseline gap-1.5">
+        <span id="live-elevasi-angka" class="font-mono text-sm font-bold text-[#1F1F1F] tabular-nums leading-none">
+          {basecampMdpl.toLocaleString("id-ID")} mdpl
+        </span>
+        <span id="live-elevasi-grade" class="font-mono text-[10px] font-semibold text-[#9E2521] tabular-nums">
+          +{initial.gradePct}%
+        </span>
+      </div>
+      <p id="live-elevasi-pos" class="font-mono text-[10px] uppercase tracking-[0.08em] text-[#433D35] truncate mt-1">
+        {initial.activeStation}
+      </p>
+    </div>
+    <span id="live-elevasi-jarak" class="font-mono text-[11px] font-semibold text-[#433D35] tabular-nums shrink-0">
+      0,0 km
     </span>
+  </div>
+
+  <!-- Expandable Strava Elevation Contour Graph -->
+  <div id="rel-grafik-body" class="px-2.5 pb-2.5">
+    <svg
+      viewBox={`0 0 ${DESKTOP_CHART.width} ${DESKTOP_CHART.height}`}
+      class="block w-full h-[64px] overflow-visible"
+      role="img"
+      aria-label={`Grafik profil pendakian dari ${basecampMdpl} mdpl ke ${puncakMdpl} mdpl`}
+    >
+      <defs>
+        <clipPath id="rel-clip-progress">
+          <rect
+            id="rel-clip-rect"
+            x="0"
+            y="0"
+            width={initial.x}
+            height={DESKTOP_CHART.height}
+          />
+        </clipPath>
+      </defs>
+
+      <!-- Subtle Horizontal Elevation Rules -->
+      <line x1={DESKTOP_CHART.padX} y1={guideYTop} x2={DESKTOP_CHART.width - DESKTOP_CHART.padX} y2={guideYTop} stroke="#1F1F1F" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="2 3" />
+      <line x1={DESKTOP_CHART.padX} y1={guideYMid} x2={DESKTOP_CHART.width - DESKTOP_CHART.padX} y2={guideYMid} stroke="#1F1F1F" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="2 3" />
+      <line x1={DESKTOP_CHART.padX} y1={guideYBot} x2={DESKTOP_CHART.width - DESKTOP_CHART.padX} y2={guideYBot} stroke="#1F1F1F" stroke-opacity="0.22" stroke-width="1" />
+
+      <!-- Full Route Mountain Silhouette (Unvisited Parchment Tone) -->
+      <path d={DESKTOP_PATHS.areaPath} fill="#E7DEC9" />
+      <path d={DESKTOP_PATHS.linePath} fill="none" stroke="#1F1F1F" stroke-opacity="0.38" stroke-width="1.35" stroke-dasharray="3 2.5" stroke-linejoin="round" />
+
+      <!-- Visited Strava-Style Filled Area + Dressmaker Red Elevation Line -->
+      <g clip-path="url(#rel-clip-progress)">
+        <path d={DESKTOP_PATHS.areaPath} fill="#B9312C" fill-opacity="0.22" />
+        <path d={DESKTOP_PATHS.linePath} fill="none" stroke="#B9312C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <!-- Trail Checkpoint Dots -->
+      {DESKTOP_STATION_COORDS.map((st) => (
+        <circle
+          cx={st.x}
+          cy={st.y}
+          r="2.2"
+          data-rel-station={st.index}
+          fill={st.index === 0 ? "#B9312C" : "#FAF5E8"}
+          stroke={st.index === 0 ? "#B9312C" : "#1F1F1F"}
+          stroke-width="1.15"
+        />
+      ))}
+
+      <!-- Vertical Live Cursor Hairline & Hiker GPS Dot -->
+      <line
+        id="rel-cursor-line"
+        x1={initial.x}
+        y1={initial.y}
+        x2={initial.x}
+        y2={guideYBot}
+        stroke="#B9312C"
+        stroke-width="1"
+        stroke-dasharray="2 2"
+      />
+      <circle
+        id="rel-cursor-dot"
+        cx={initial.x}
+        cy={initial.y}
+        r="3.8"
+        fill="#B9312C"
+        stroke="#FAF5E8"
+        stroke-width="1.6"
+      />
+    </svg>
+
+    <!-- Bottom Axis Legend -->
+    <div class="mt-1 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.08em] text-[#433D35] tabular-nums">
+      <span>{basecampMdpl}m</span>
+      <span>Watu Belah</span>
+      <span class="font-semibold text-[#9E2521]">{puncakMdpl}m</span>
+    </div>
   </div>
 </aside>
 
-<!-- Mobile Floating Elevation Pattern Tag (aligned with bottom-right light-mode tag) -->
+<!-- Mobile Compact Strava Sparkline + Live Elevation Pill (aligned with bottom-right light-mode tag) -->
 <div
   id="rel-ketinggian-mobile"
-  class="fixed bottom-4 left-4 z-40 lg:hidden h-11 px-3.5 rounded-md bg-[#FAF5E8] border-[1.5px] border-[#1F1F1F] inline-flex items-center gap-2 shadow-[0_6px_18px_rgba(31,31,31,0.16)] select-none"
+  class="fixed bottom-4 left-4 z-40 lg:hidden h-11 px-3 rounded-md bg-[#FAF5E8] border-[1.5px] border-[#1F1F1F] inline-flex items-center gap-2.5 shadow-[0_6px_18px_rgba(31,31,31,0.16)] select-none"
   data-base={basecampMdpl}
   data-summit={puncakMdpl}
-  aria-label="Indikator Ketinggian Pendakian"
+  aria-label="Indikator Profil Elevasi Gunung Andong"
 >
-  <span class="w-2 h-2 rounded-full bg-[#B9312C] shrink-0" aria-hidden="true"></span>
+  <svg
+    viewBox={`0 0 ${MOBILE_SPARK.width} ${MOBILE_SPARK.height}`}
+    width="46"
+    height="20"
+    class="shrink-0 overflow-visible"
+    aria-hidden="true"
+  >
+    <defs>
+      <clipPath id="rel-clip-mobile">
+        <rect
+          id="rel-clip-mobile-rect"
+          x="0"
+          y="0"
+          width={initial.mx}
+          height={MOBILE_SPARK.height}
+        />
+      </clipPath>
+    </defs>
+    <path d={MOBILE_PATHS.areaPath} fill="#E7DEC9" />
+    <path d={MOBILE_PATHS.linePath} fill="none" stroke="#1F1F1F" stroke-opacity="0.35" stroke-width="1.1" />
+    <g clip-path="url(#rel-clip-mobile)">
+      <path d={MOBILE_PATHS.areaPath} fill="#B9312C" fill-opacity="0.28" />
+      <path d={MOBILE_PATHS.linePath} fill="none" stroke="#B9312C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <circle
+      id="rel-mobile-dot"
+      cx={initial.mx}
+      cy={initial.my}
+      r="2.4"
+      fill="#B9312C"
+      stroke="#FAF5E8"
+      stroke-width="1"
+    />
+  </svg>
   <span id="live-elevasi-mobile" class="font-mono text-xs font-semibold leading-none text-[#1F1F1F] tabular-nums">
     {basecampMdpl.toLocaleString("id-ID")} mdpl
   </span>
 </div>
+
+<script>
+  import { sampleElevationProfile } from "../lib/elevasi";
+
+  const COLLAPSE_KEY = "andong-rel-collapsed";
+  let cleanupRel: (() => void) | undefined;
+
+  function initRelKetinggian() {
+    cleanupRel?.();
+    cleanupRel = undefined;
+
+    const desktopCard = document.getElementById("rel-ketinggian-desktop");
+    const mobilePill = document.getElementById("rel-ketinggian-mobile");
+    if (!desktopCard && !mobilePill) return;
+
+    const btnCollapse = document.getElementById("btn-rel-collapse") as HTMLButtonElement | null;
+    const bodyEl = document.getElementById("rel-grafik-body");
+    const iconEl = document.getElementById("rel-collapse-icon");
+
+    const setCollapsed = (collapsed: boolean) => {
+      desktopCard?.setAttribute("data-collapsed", String(collapsed));
+      bodyEl?.classList.toggle("hidden", collapsed);
+      btnCollapse?.setAttribute("aria-expanded", String(!collapsed));
+      btnCollapse?.setAttribute("aria-label", collapsed ? "Buka grafik elevasi" : "Lipat grafik elevasi");
+      iconEl?.classList.toggle("rotate-180", collapsed);
+      try {
+        sessionStorage.setItem(COLLAPSE_KEY, collapsed ? "1" : "0");
+      } catch {}
+    };
+
+    try {
+      if (sessionStorage.getItem(COLLAPSE_KEY) === "1") setCollapsed(true);
+    } catch {}
+
+    const onToggleCollapse = () => {
+      const next = desktopCard?.getAttribute("data-collapsed") !== "true";
+      setCollapsed(next);
+    };
+    btnCollapse?.addEventListener("click", onToggleCollapse);
+
+    const angkaDesktop = document.getElementById("live-elevasi-angka");
+    const angkaMobile = document.getElementById("live-elevasi-mobile");
+    const gradeEl = document.getElementById("live-elevasi-grade");
+    const posEl = document.getElementById("live-elevasi-pos");
+    const jarakEl = document.getElementById("live-elevasi-jarak");
+    const clipRect = document.getElementById("rel-clip-rect");
+    const cursorLine = document.getElementById("rel-cursor-line");
+    const cursorDot = document.getElementById("rel-cursor-dot");
+    const clipMobileRect = document.getElementById("rel-clip-mobile-rect");
+    const mobileDot = document.getElementById("rel-mobile-dot");
+    const stationDots = Array.from(document.querySelectorAll<SVGCircleElement>("[data-rel-station]"));
+
+    let lastMdpl = -1;
+    let lastPos = "";
+    let lastJarak = "";
+    let lastGrade = "";
+    let lastPassed = -1;
+    let rafId = 0;
+
+    const applyProgress = (progress: number) => {
+      const sample = sampleElevationProfile(progress);
+
+      if (sample.mdpl !== lastMdpl) {
+        lastMdpl = sample.mdpl;
+        const text = `${sample.mdpl.toLocaleString("id-ID")} mdpl`;
+        if (angkaDesktop) angkaDesktop.textContent = text;
+        if (angkaMobile) angkaMobile.textContent = text;
+      }
+
+      if (sample.activeStation !== lastPos) {
+        lastPos = sample.activeStation;
+        if (posEl) posEl.textContent = sample.activeStation;
+      }
+
+      const jarakText = `${sample.distanceKm.toFixed(1).replace(".", ",")} km`;
+      if (jarakText !== lastJarak) {
+        lastJarak = jarakText;
+        if (jarakEl) jarakEl.textContent = jarakText;
+      }
+
+      const gradeText = sample.gradePct > 0 ? `+${sample.gradePct}%` : `${sample.gradePct}%`;
+      if (gradeText !== lastGrade) {
+        lastGrade = gradeText;
+        if (gradeEl) gradeEl.textContent = gradeText;
+      }
+
+      const xStr = String(sample.x);
+      const yStr = String(sample.y);
+      clipRect?.setAttribute("width", xStr);
+      cursorLine?.setAttribute("x1", xStr);
+      cursorLine?.setAttribute("x2", xStr);
+      cursorLine?.setAttribute("y1", yStr);
+      cursorDot?.setAttribute("cx", xStr);
+      cursorDot?.setAttribute("cy", yStr);
+
+      clipMobileRect?.setAttribute("width", String(sample.mx));
+      mobileDot?.setAttribute("cx", String(sample.mx));
+      mobileDot?.setAttribute("cy", String(sample.my));
+
+      if (sample.passedStationCount !== lastPassed) {
+        lastPassed = sample.passedStationCount;
+        stationDots.forEach((dot, idx) => {
+          const passed = idx < sample.passedStationCount;
+          dot.setAttribute("fill", passed ? "#B9312C" : "#FAF5E8");
+          dot.setAttribute("stroke", passed ? "#B9312C" : "#1F1F1F");
+        });
+      }
+    };
+
+    const readProgress = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      return Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    };
+
+    const scheduleSync = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        applyProgress(readProgress());
+      });
+    };
+
+    applyProgress(readProgress());
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", scheduleSync, { passive: true });
+    document.addEventListener("galeri-ready", scheduleSync);
+
+    cleanupRel = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      btnCollapse?.removeEventListener("click", onToggleCollapse);
+      window.removeEventListener("scroll", scheduleSync);
+      window.removeEventListener("resize", scheduleSync);
+      document.removeEventListener("galeri-ready", scheduleSync);
+    };
+  }
+
+  initRelKetinggian();
+  document.addEventListener("astro:before-swap", () => {
+    cleanupRel?.();
+    cleanupRel = undefined;
+  });
+  document.addEventListener("astro:page-load", initRelKetinggian);
+</script>

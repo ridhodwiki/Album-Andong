@@ -30,22 +30,13 @@ const ogImageUrl = Astro.site ? new URL(image, Astro.site).toString() : image;
     <meta charset="UTF-8" />
     <script is:inline>
       const connection = navigator.connection;
-      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || new URLSearchParams(location.search).get("ringan") === "1" || connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType || "");
+      const choice = new URLSearchParams(location.search).get("ringan");
+      const calm =
+        choice === "1" ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        (choice !== "0" && (!!connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType || "")));
       document.documentElement.dataset.motion = calm ? "calm" : "full";
       document.documentElement.dataset.ringan = String(calm);
-      if ("onpagereveal" in window) {
-        window.addEventListener("pagereveal", function (e) {
-          const nav = window.navigation;
-          if (!e.viewTransition?.types || !nav?.activation?.from?.url || !nav?.activation?.entry?.url) return;
-          const fromPath = new URL(nav.activation.from.url).pathname;
-          const toPath = new URL(nav.activation.entry.url).pathname;
-          if (toPath.startsWith("/rahasia") && !fromPath.startsWith("/rahasia")) {
-            e.viewTransition.types.add("to-secret");
-          } else if (fromPath.startsWith("/rahasia") && !toPath.startsWith("/rahasia")) {
-            e.viewTransition.types.add("to-album");
-          }
-        });
-      }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#F4EBD6" />
@@ -148,7 +139,9 @@ const ogImageUrl = Astro.site ? new URL(image, Astro.site).toString() : image;
     </main>
 
     <script>
-      import { isLightMode } from "../lib/gerak";
+      import { isLightMode, isReducedMotionOS } from "../lib/gerak";
+      import type Lenis from "lenis";
+
       const preference = matchMedia("(prefers-reduced-motion: reduce)");
       let disposeScroll: (() => void) | undefined;
       let disposeBgIo: (() => void) | undefined;
@@ -161,15 +154,24 @@ const ogImageUrl = Astro.site ? new URL(image, Astro.site).toString() : image;
         disposeBgIo = undefined;
       };
 
-      const syncCalmDataset = () => {
-        const calm = isLightMode();
+      const syncCalmDataset = (search = location.search) => {
+        const calm = isLightMode(search);
+        const osReduced = isReducedMotionOS();
         document.documentElement.dataset.ringan = String(calm);
         document.documentElement.dataset.motion = calm ? "calm" : "full";
         const link = document.getElementById("mode-link") as HTMLAnchorElement | null;
         if (link) {
+          // Hide dead "Versi normal" toggle when OS prefers-reduced-motion locks calm mode
+          link.classList.toggle("hidden", osReduced && calm);
           link.href = calm ? "?ringan=0" : "?ringan=1";
           link.textContent = calm ? "Versi normal" : "Versi ringan";
         }
+        // Preserve ?ringan=1 across internal route links (/ <-> /rahasia)
+        const preserveRingan = new URLSearchParams(search).get("ringan") === "1";
+        document.querySelectorAll<HTMLAnchorElement>('a[href="/"], a[href="/rahasia"], a[href="/?ringan=1"], a[href="/rahasia?ringan=1"]').forEach((a) => {
+          const base = a.getAttribute("href")?.split("?")[0] || "/";
+          a.setAttribute("href", preserveRingan ? `${base}?ringan=1` : base);
+        });
         return calm;
       };
 
@@ -177,7 +179,6 @@ const ogImageUrl = Astro.site ? new URL(image, Astro.site).toString() : image;
         disposeBgIo?.();
         const deferredSections = Array.from(document.querySelectorAll<HTMLElement>("section.bab-deferred"));
         if (deferredSections.length === 0) return;
-        const supportsCV = "contentVisibility" in document.documentElement.style;
         const io = new IntersectionObserver(
           (entries) => {
             for (const entry of entries) {
@@ -186,24 +187,11 @@ const ogImageUrl = Astro.site ? new URL(image, Astro.site).toString() : image;
           },
           { rootMargin: "200px 0px" }
         );
-        const cvHandlers: Array<[HTMLElement, EventListener]> = [];
         deferredSections.forEach((sec) => {
           sec.dataset.bgPaused = "true";
           io.observe(sec);
-          if (supportsCV) {
-            const onCv = ((e: Event & { skipped?: boolean }) => {
-              if (e.skipped) sec.dataset.bgPaused = "true";
-            }) as EventListener;
-            sec.addEventListener("contentvisibilityautostatechange", onCv);
-            cvHandlers.push([sec, onCv]);
-          }
         });
-        disposeBgIo = () => {
-          io.disconnect();
-          for (const [sec, fn] of cvHandlers) {
-            sec.removeEventListener("contentvisibilityautostatechange", fn);
-          }
-        };
+        disposeBgIo = () => io.disconnect();
       };
 
       const update = async () => {
@@ -223,6 +211,57 @@ const ogImageUrl = Astro.site ? new URL(image, Astro.site).toString() : image;
         }
       };
 
+      // Unified same-page #hash click handler (capture phase: runs before Astro ClientRouter so
+      // TitikBab / CTA anchor clicks never collide with Lenis or snap back on repeat clicks)
+      document.addEventListener(
+        "click",
+        (ev: MouseEvent) => {
+          if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+          const targetNode = ev.target instanceof Element ? ev.target : null;
+          const anchor = targetNode?.closest("a[href]") as HTMLAnchorElement | null;
+          if (!anchor || anchor.hasAttribute("download") || (anchor.target && anchor.target !== "_self")) return;
+
+          const rawHref = anchor.getAttribute("href") || "";
+          if (!rawHref.includes("#")) return;
+
+          let url: URL;
+          try {
+            url = new URL(anchor.href, location.href);
+          } catch {
+            return;
+          }
+          if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash || url.hash.length < 2) {
+            return;
+          }
+
+          let hashId = url.hash.slice(1);
+          try {
+            hashId = decodeURIComponent(hashId);
+          } catch {}
+          const dest = document.getElementById(hashId);
+          if (!dest) return;
+
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+
+          if (location.hash !== url.hash) {
+            try {
+              history.pushState(history.state, "", url.hash);
+            } catch {}
+          }
+
+          const activeLenis = (window as unknown as { __andongLenis?: Lenis | null }).__andongLenis;
+          if (activeLenis && !isLightMode()) {
+            activeLenis.resize();
+            activeLenis.scrollTo(dest, { force: true });
+          } else {
+            dest.scrollIntoView({ behavior: "auto", block: "start" });
+          }
+          dest.focus({ preventScroll: true });
+        },
+        { capture: true }
+      );
+
       // Auto-pause CSS background animations when tab is hidden
       const syncTabHidden = () => {
         document.documentElement.dataset.tabHidden = String(document.hidden);
@@ -240,18 +279,25 @@ const ogImageUrl = Astro.site ? new URL(image, Astro.site).toString() : image;
       document.addEventListener("astro:before-swap", (ev: Event) => {
         cleanupPage();
         const swapEv = ev as Event & { newDocument?: Document; to?: URL };
-        const nextIntro = swapEv.newDocument?.getElementById("amplop-intro");
+        const nextDoc = swapEv.newDocument;
+        if (!nextDoc) return;
+        const nextSearch = swapEv.to?.search ?? location.search;
+        const nextCalm = isLightMode(nextSearch);
+        nextDoc.documentElement.dataset.ringan = String(nextCalm);
+        nextDoc.documentElement.dataset.motion = nextCalm ? "calm" : "full";
+
+        const nextIntro = nextDoc.getElementById("amplop-intro");
         if (!nextIntro) return;
         let alreadyOpened = false;
         try {
           alreadyOpened = sessionStorage.getItem("andong-envelope-opened") === "1";
         } catch {}
-        if (isLightMode() || Boolean(swapEv.to?.hash) || alreadyOpened) {
-          swapEv.newDocument?.documentElement.classList.add("intro-skip");
+        if (nextCalm || Boolean(swapEv.to?.hash) || alreadyOpened) {
+          nextDoc.documentElement.classList.add("intro-skip");
           nextIntro.remove();
         }
       });
-      document.addEventListener("astro:after-swap", syncCalmDataset);
+      document.addEventListener("astro:after-swap", () => { syncCalmDataset(); });
       document.addEventListener("astro:page-load", () => { void update(); });
       window.addEventListener("pagehide", cleanupPage);
       window.addEventListener("pageshow", () => { void update(); });

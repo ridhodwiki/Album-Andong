@@ -12,6 +12,7 @@
   role="dialog"
   aria-modal="true"
   aria-labelledby="amplop-heading"
+  data-lenis-prevent
   class="amplop-intro fixed inset-0 z-[70] pointer-events-auto overflow-hidden select-none"
 >
   <!-- Top Envelope Flap Half -->
@@ -140,14 +141,27 @@
       return;
     }
 
-    // Pause hero entrance underneath while the sealed gift envelope waits for the recipient
+    // Pause hero entrance & lock background interaction while the sealed gift envelope waits for the recipient
     root.classList.add("envelope-sealed");
     root.style.setProperty("--enter-offset", "660ms");
+    const setMainInert = (locked) => {
+      const m = document.getElementById("konten-utama");
+      if (m) m.inert = locked;
+    };
 
     const btnOpen = document.getElementById("btn-buka-amplop");
     const btnSilent = document.getElementById("btn-buka-hening");
+    const focusables = [btnOpen, btnSilent].filter(Boolean);
     let opening = false;
     let finished = false;
+
+    if (document.getElementById("konten-utama")) {
+      setMainInert(true);
+    } else {
+      document.addEventListener("DOMContentLoaded", () => {
+        if (!opening && !finished) setMainInert(true);
+      }, { once: true });
+    }
 
     const finish = () => {
       if (finished) return;
@@ -155,6 +169,7 @@
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("astro:before-swap", finish);
       root.classList.remove("envelope-sealed");
+      setMainInert(false);
       el.remove();
     };
 
@@ -174,14 +189,36 @@
       el.classList.add("pointer-events-none", "is-opening");
       el.setAttribute("aria-hidden", "true");
       root.classList.remove("envelope-sealed");
+      setMainInert(false);
 
       const topHalf = el.querySelector(".amplop-half-top");
-      if (topHalf) topHalf.addEventListener("animationend", finish, { once: true });
+      if (topHalf) {
+        const onTopEnd = (e) => {
+          if (e.target !== topHalf) return;
+          topHalf.removeEventListener("animationend", onTopEnd);
+          finish();
+        };
+        topHalf.addEventListener("animationend", onTopEnd);
+      }
       setTimeout(finish, 1650);
     };
 
     const onKey = (e) => {
-      if (e.key === "Escape") unseal(false);
+      if (e.key === "Escape") {
+        unseal(false);
+        return;
+      }
+      if (e.key === "Tab" && !opening && focusables.length > 0) {
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
 
     btnOpen?.addEventListener("click", () => unseal(true));

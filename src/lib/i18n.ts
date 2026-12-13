@@ -160,8 +160,8 @@ export const UI: Record<Lang, Record<string, string>> = {
 };
 
 export function getLang(): Lang {
-  if (typeof window === "undefined") return "id";
-  return localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "id";
+  // Site copy is Indonesian-only; guard storage access so strict privacy/sandbox modes never throw SecurityError
+  return "id";
 }
 
 export function applyUiLang(lang: Lang): void {
