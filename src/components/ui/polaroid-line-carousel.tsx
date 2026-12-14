@@ -72,51 +72,6 @@ export function pad2(n: number): string {
 }
 // #endregion math logic
 
-const PL_CSS = [
-  ".pl-root{position:relative;width:100%;display:flex;flex-direction:column;background:var(--pl-bg);color:var(--pl-ink);user-select:none;-webkit-user-select:none;outline:none}",
-  ".pl-root:focus-visible{box-shadow:inset 0 0 0 2px #B9312C}",
-  ".pl-stage{position:relative;width:100%;height:var(--pl-stage-h, clamp(360px, 52svh, 470px));overflow:hidden;touch-action:pan-y;cursor:grab}",
-  ".pl-root[data-drag='1'] .pl-stage{cursor:grabbing}",
-  ".pl-string{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}",
-  ".pl-card{position:absolute;left:0;top:0;width:var(--pl-cw);transform-origin:50% 0;will-change:transform;cursor:pointer;z-index:1;transition:z-index 0s}",
-  ".pl-card[data-on='1']{z-index:10}",
-  ".pl-card:hover{z-index:25}",
-  ".pl-print{margin-top:10px;background:#FAF5E8;border:1.5px solid rgba(31,31,31,.28);padding:10px 10px 0;box-shadow:0 2px 6px rgba(31,31,31,.12),0 16px 28px -12px rgba(31,31,31,.35);transition:transform .38s cubic-bezier(.22,1,.36,1),filter .38s ease,box-shadow .38s ease,border-color .25s ease;border-radius:2px}",
-  ".pl-card[data-on='1'] .pl-print{transform:translateY(-3px) scale(1.02);border-color:#B9312C;border-style:dashed;box-shadow:0 4px 12px rgba(185,49,44,.16),0 22px 36px -10px rgba(31,31,31,.42)}",
-  ".pl-card[data-on='0'] .pl-print{transform:scale(.91);filter:saturate(.82) brightness(.95)}",
-  ".pl-card:hover .pl-print{transform:translateY(-10px) scale(1.06) rotate(-2deg);border-color:#B9312C;border-style:dashed;filter:saturate(1.06) brightness(1.02);box-shadow:0 8px 18px rgba(185,49,44,.2),0 30px 48px -10px rgba(31,31,31,.48)}",
-  ".pl-card[data-on='0']:hover .pl-print{transform:translateY(-8px) scale(1.01) rotate(1.5deg);filter:saturate(1) brightness(1);box-shadow:0 6px 14px rgba(31,31,31,.2),0 24px 38px -10px rgba(31,31,31,.42)}",
-  ".pl-card:active .pl-print{transform:translateY(-4px) scale(.97) rotate(-.5deg);transition-duration:.12s}",
-  ".pl-shot{position:relative;aspect-ratio:1;overflow:hidden;background:#E7DEC9}",
-  ".pl-shot::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(250,245,232,.32) 50%,transparent 70%);transform:translateX(-120%);transition:transform .65s cubic-bezier(.22,1,.36,1);pointer-events:none}",
-  ".pl-card:hover .pl-shot::after{transform:translateX(120%)}",
-  ".pl-shot img,.pl-shot video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;pointer-events:none;transition:transform .5s cubic-bezier(.22,1,.36,1)}",
-  ".pl-card:hover .pl-shot img,.pl-card:hover .pl-shot video{transform:scale(1.07)}",
-  ".pl-piece{position:absolute;top:8px;left:8px;z-index:2;width:24px;height:24px;border-radius:999px;background:#FAF5E8;border:1.5px solid #1F1F1F;color:#1F1F1F;font:600 11px/1 var(--font-mono,monospace);display:grid;place-items:center;pointer-events:none}",
-  ".pl-card[data-on='1'] .pl-piece{border-color:#B9312C;color:#9E2521}",
-  ".pl-badge{position:absolute;top:8px;right:8px;z-index:2;padding:4px 9px;border-radius:3px;background:#B9312C;color:#FAF5E8;font:600 11px/1.1 var(--font-mono,monospace);letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;gap:5px;box-shadow:0 2px 6px rgba(31,31,31,.3);pointer-events:none}",
-  ".pl-note{min-height:46px;display:flex;align-items:center;justify-content:center;padding:6px 8px;font:italic 500 16px/1.2 var(--font-serif, ui-serif, Georgia, serif);color:#1F1F1F;white-space:normal;overflow-wrap:anywhere;text-align:center;transition:color .25s ease}",
-  ".pl-card:hover .pl-note{color:#9E2521}",
-  ".pl-peg{position:absolute;left:50%;top:0;width:10px;height:26px;margin-left:-5px;border-radius:2px;background:linear-gradient(90deg,#c9a67a,#e3c9a1 45%,#b8915f);border:1px solid rgba(31,31,31,.35);box-shadow:0 2px 4px rgba(31,31,31,.25);transition:transform .32s cubic-bezier(.22,1,.36,1)}",
-  ".pl-card:hover .pl-peg{transform:translateY(-3px) scale(1.1) rotate(2deg)}",
-  ".pl-peg::after{content:'';position:absolute;left:3px;top:8px;width:2px;height:7px;background:rgba(80,60,30,.55);border-radius:1px}",
-  ".pl-bar{position:relative;z-index:30;width:100%;padding:14px clamp(16px,4vw,56px) 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px clamp(12px,2vw,24px);cursor:default;border-top:1px dashed var(--pl-line)}",
-  ".pl-cap{flex:1 1 240px;min-width:0;overflow:visible;padding-bottom:.15em}",
-  ".pl-cap>*{display:block;animation:pl-in .45s cubic-bezier(.2,.8,.2,1) both}",
-  ".pl-controls{display:flex;align-items:center;gap:10px;margin-left:auto;flex-shrink:0}",
-  ".pl-title{font:600 clamp(20px,2.4vw,26px)/1.2 var(--font-display, ui-sans-serif, sans-serif);text-transform:uppercase;letter-spacing:.01em;white-space:normal;overflow-wrap:anywhere}",
-  ".pl-sub{margin-top:4px;font:400 16px/1.5 var(--font-sans, ui-sans-serif, system-ui, sans-serif);color:var(--pl-muted);display:block;white-space:normal;overflow-wrap:anywhere}",
-  ".pl-count{font:600 13px/1 var(--font-mono, monospace);font-variant-numeric:tabular-nums;letter-spacing:.12em;color:var(--pl-muted)}",
-  ".pl-count b{color:var(--pl-ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}",
-  ".pl-btn{appearance:none;width:44px;height:44px;border-radius:5px;border:1.5px solid var(--pl-ink);background:#FAF5E8;color:#1F1F1F;display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .15s ease}",
-  ".pl-btn:hover{background:#B9312C;border-color:#B9312C;color:#FAF5E8;transform:translateY(-1px)}",
-  ".pl-btn:focus-visible{outline:2px dashed #B9312C;outline-offset:2px}",
-  ".pl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
-  "@media (max-width:639px){.pl-stage{height:clamp(340px, 50svh, 410px)}.pl-bar{padding:10px 16px 12px}.pl-cap{flex-basis:100%}}",
-  "@keyframes pl-in{from{transform:translateY(80%);opacity:0}to{transform:none;opacity:1}}",
-  "@media (prefers-reduced-motion:reduce){.pl-cap>*{animation:none}.pl-print{transition:none}}",
-].join("\n");
-
 export default function PolaroidLineCarousel({
   slides = [],
   height = "70svh",
@@ -135,6 +90,7 @@ export default function PolaroidLineCarousel({
 }: PolaroidLineCarouselProps) {
   const n = slides.length;
   const [active, setActive] = React.useState(0);
+  const [targetIdx, setTargetIdx] = React.useState(0);
   const [dragging, setDragging] = React.useState(false);
   const [size, setSize] = React.useState({ w: 1200, h: 420, cw: cardWidth });
   const rootRef = React.useRef<HTMLDivElement | null>(null);
@@ -146,13 +102,17 @@ export default function PolaroidLineCarousel({
   const drag = React.useRef<null | { x: number; off: number; lx: number; lt: number; v: number; moved: boolean }>(null);
   const lastTouch = React.useRef(0);
   const activeRef = React.useRef(0);
+  const targetIdxRef = React.useRef(0);
   const opts = React.useRef({ sag, swing });
   opts.current = { sag, swing };
 
   const spacing = size.cw * 1.08;
   const goTo = React.useCallback(
     (i: number) => {
-      sim.current.target = clamp(i, 0, n - 1) * spacing;
+      const clamped = clamp(i, 0, Math.max(0, n - 1));
+      targetIdxRef.current = clamped;
+      setTargetIdx(clamped);
+      sim.current.target = clamped * spacing;
     },
     [n, spacing]
   );
@@ -162,10 +122,10 @@ export default function PolaroidLineCarousel({
     videos.current.forEach((vid, idx) => {
       if (!vid) return;
       if (idx === active) {
-        void vid.play().catch(() => {});
+        if (vid.paused) void vid.play().catch(() => {});
       } else {
-        vid.pause();
-        vid.currentTime = 0;
+        if (!vid.paused) vid.pause();
+        if (vid.currentTime > 0.05) vid.currentTime = 0;
       }
     });
   }, [active]);
@@ -176,12 +136,14 @@ export default function PolaroidLineCarousel({
     sim.current.off = 0;
     sim.current.target = 0;
     activeRef.current = 0;
+    targetIdxRef.current = 0;
     setActive(0);
+    setTargetIdx(0);
   }, [n]);
 
-  // Keep current active slide aligned when responsive card spacing changes
+  // Keep current target slide aligned when responsive card spacing changes
   React.useEffect(() => {
-    const aligned = clamp(activeRef.current, 0, Math.max(0, n - 1)) * spacing;
+    const aligned = clamp(targetIdxRef.current, 0, Math.max(0, n - 1)) * spacing;
     sim.current.target = aligned;
     sim.current.off = aligned;
   }, [spacing, n]);
@@ -217,7 +179,7 @@ export default function PolaroidLineCarousel({
       // Autoplay
       if (autoplay > 0 && !drag.current && t - lastTouch.current > autoplay && n > 1) {
         lastTouch.current = t;
-        const next = (activeRef.current + 1) % n;
+        const next = (targetIdxRef.current + 1) % n;
         goTo(next);
       }
 
@@ -239,6 +201,7 @@ export default function PolaroidLineCarousel({
       // Update nearest card index
       const near = nearestAt(sim.current.off, spacing, n);
       if (near !== activeRef.current) {
+        activeRef.current = near;
         setActive(near);
         onChange?.(near);
       }
@@ -270,8 +233,8 @@ export default function PolaroidLineCarousel({
       const activeVid = videos.current[activeRef.current];
       if (!activeVid) return;
       if (visible && !document.hidden) {
-        void activeVid.play().catch(() => {});
-      } else {
+        if (activeVid.paused) void activeVid.play().catch(() => {});
+      } else if (!activeVid.paused) {
         activeVid.pause();
       }
     };
@@ -353,8 +316,8 @@ export default function PolaroidLineCarousel({
 
     if (d.moved) {
       const pred = sim.current.off - d.v * 0.15;
-      const targetIdx = nearestAt(pred, spacing, n);
-      goTo(targetIdx);
+      const nextIdx = nearestAt(pred, spacing, n);
+      goTo(nextIdx);
     } else {
       // Direct click / tap without drag
       const targetEl = (e.target as HTMLElement).closest(".pl-card");
@@ -385,7 +348,8 @@ export default function PolaroidLineCarousel({
   };
 
   const step = (dir: number) => {
-    goTo(clamp(activeRef.current + dir, 0, n - 1));
+    lastTouch.current = performance.now();
+    goTo(clamp(targetIdxRef.current + dir, 0, Math.max(0, n - 1)));
   };
 
   const onKey = (e: React.KeyboardEvent) => {
@@ -428,7 +392,6 @@ export default function PolaroidLineCarousel({
       tabIndex={0}
       onKeyDown={onKey}
     >
-      <style>{PL_CSS}</style>
       <div
         ref={stageRef}
         className="pl-stage"
@@ -453,13 +416,13 @@ export default function PolaroidLineCarousel({
                 sim.current.w[i] = (sim.current.w[i] || 0) + (i % 2 === 0 ? 0.65 : -0.65);
               }
               const vid = videos.current[i];
-              if (vid) void vid.play().catch(() => {});
+              if (vid && vid.paused) void vid.play().catch(() => {});
             }}
             onPointerLeave={() => {
               const vid = videos.current[i];
               if (vid && i !== activeRef.current) {
-                vid.pause();
-                vid.currentTime = 0;
+                if (!vid.paused) vid.pause();
+                if (vid.currentTime > 0.05) vid.currentTime = 0;
               }
             }}
           >
@@ -498,8 +461,8 @@ export default function PolaroidLineCarousel({
                     width={600}
                     height={600}
                     alt={sl.alt || sl.title || ""}
-                    loading="lazy"
-                    decoding="async"
+                    loading={Math.abs(i - active) <= 3 ? "eager" : "lazy"}
+                    decoding="sync"
                     style={{ objectPosition: sl.fokus || "center" }}
                     draggable={false}
                   />
@@ -512,7 +475,7 @@ export default function PolaroidLineCarousel({
         ))}
       </div>
       <div className="pl-bar">
-        <div lang="id" className="pl-cap" key={active}>
+        <div lang="id" className="pl-cap">
           {s.title ? <span className="pl-title">{s.title}</span> : null}
           {s.caption ? <span className="pl-sub">{s.caption}</span> : null}
         </div>
@@ -524,6 +487,7 @@ export default function PolaroidLineCarousel({
             type="button"
             className="pl-btn"
             aria-label="Foto sebelumnya"
+            disabled={targetIdx <= 0}
             onClick={() => step(-1)}
           >
             <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -534,6 +498,7 @@ export default function PolaroidLineCarousel({
             type="button"
             className="pl-btn"
             aria-label="Foto berikutnya"
+            disabled={targetIdx >= n - 1}
             onClick={() => step(1)}
           >
             <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">

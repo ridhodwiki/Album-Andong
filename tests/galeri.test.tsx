@@ -63,3 +63,16 @@ it("computes accurate 3-column wrapper indices when the first card spans two col
   const cols = [...html.matchAll(/data-gallery-wrap="true" data-col="(\d)"/g)].map((m) => Number(m[1]));
   expect(cols).toEqual([0, 2, 0, 1]);
 });
+
+it("avoids duplicate inline style tags and preloads nearby carousel slides to prevent arrow-click blink", () => {
+  const slides = Array.from({ length: 6 }, (_, i) => ({
+    jenis: "foto" as const,
+    image: `/foto-${i + 1}.webp`,
+    title: `Foto ${i + 1}`,
+  }));
+  const html = renderToStaticMarkup(createElement(PolaroidLineCarousel, { slides }));
+  expect(html).not.toContain("<style>");
+  expect(html.match(/loading="eager"/g)).toHaveLength(4);
+  expect(html.match(/loading="lazy"/g)).toHaveLength(2);
+  expect(html).toContain('aria-label="Foto sebelumnya" disabled=""');
+});
